@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7786c4e687a3c2245a4c8220edcdcdfa, type: 3}
+  m_Name: Data_ChuTeu
+  m_EditorClassIdentifier: Assembly-CSharp::PuppetData
+  puppetId: puppet_01
+  puppetName: "Ch\xFA T\u1EC5u"
+  description: "C\xF3 n\u0103m l\xE0ng n\u1ECD m\u1EA5t m\xF9a, \u0111\xEAm h\u1ED9i m\xE0 ai n\u1EA5y ng\u1ED3i \u1EE7 r\u0169 b\xEAn b\u1EDD ao. C\u1EADu b\xE9 ch\u0103n tr\xE2u b\u1EE5ng tr\xF2n nh\u01B0 c\xE1i tr\u1ED1ng b\u1ED7ng nh\u1EA3y t\xF2m xu\u1ED1ng n\u01B0\u1EDBc, ng\xE3 s\u1EA5p m\u1EB7t, r\u1ED3i n\u1ED5i l\xEAn v\u1EDBi chi\u1EBFc l\xE1 sen \u0111\u1ED9i \u0111\u1EA7u. C\u1EA3 l\xE0ng ph\xE1 l\xEAn c\u01B0\u1EDDi, l\u1EA7n \u0111\u1EA7u ti\xEAn sau bao th\xE1ng. T\u1EEB \u0111\xF3, bu\u1ED5i di\u1EC5n n\xE0o c\u0169ng b\u1EAFt \u0111\u1EA7u b\u1EB1ng ch\xFA, v\xEC l\xE0ng tin r\u1EB1ng: c\u01B0\u1EDDi tr\u01B0\u1EDBc th\xEC h\xE1t sau, v\xE0 \u0111\u01B0\u1EE3c m\xF9a sau c\xF9ng."
+  scenarioId: 1
+  scenarioName: "L\xE0ng Qu\xEA"
+  puppetAvatar: {fileID: 7623014032680181659, guid: b1a9e6a765d89294085a04f657ebbd95, type: 3}
+  puppetIcon: {fileID: 0}
+  avatar: {fileID: 0}
+  puppetCropMaterial: {fileID: 2100000, guid: 45b80f09a06ad0b45a060fcea1b4bd7d, type: 2}
+  puppetPrefab: {fileID: 0}
+  isUnlocked: 1
+  isEquipped: 0
+  unlockPrice: 500000
+  price: 100000
+  currentLevel: 1
+  level: 1
+  currentStars: 1
+  stars: 1
+  upgradePrice: 50000
+  bonusIncomePercent: 2
+  bonusTipRatePercent: 2
+  buffStats:
+    ticketBonusPercent: 0.1
+    tipChanceBonus: 0.1
+    tipAmountBonusPercent: 0
+    serviceTimeReduction: 0
+    extraCapacity: 0

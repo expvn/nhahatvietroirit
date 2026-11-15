@@ -1,0 +1,912 @@
+fileFormatVersion: 2
+guid: 152b6216eabb5524e8ad975c2f74fc8f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7501988451461654342
+    second: icon nc-13_0
+  - first:
+      213: 7588293711097075506
+    second: icon nc-13_1
+  - first:
+      213: -6623266292136315813
+    second: icon nc-13_2
+  - first:
+      213: -1336959244863631972
+    second: icon nc-13_3
+  - first:
+      213: 2516760534449471912
+    second: icon nc-13_4
+  - first:
+      213: -2022414441342564727
+    second: icon nc-13_5
+  - first:
+      213: 2506712618549974817
+    second: icon nc-13_6
+  - first:
+      213: 7631900032031650375
+    second: icon nc-13_7
+  - first:
+      213: 9044041822555989246
+    second: icon nc-13_8
+  - first:
+      213: -3517196897010606038
+    second: icon nc-13_9
+  - first:
+      213: -1001021542092508045
+    second: icon nc-13_10
+  - first:
+      213: 2781842257812840264
+    second: icon nc-13_11
+  - first:
+      213: -8592393233911074633
+    second: icon nc-13_12
+  - first:
+      213: 1503432005541032405
+    second: icon nc-13_13
+  - first:
+      213: 2397543163282806718
+    second: icon nc-13_14
+  - first:
+      213: -2427299524459470603
+    second: icon nc-13_15
+  - first:
+      213: 7878760914342070760
+    second: icon nc-13_16
+  - first:
+      213: 2119115205611839694
+    second: icon nc-13_17
+  - first:
+      213: -3793080398023647586
+    second: icon nc-13_18
+  - first:
+      213: -4544952279700865063
+    second: icon nc-13_19
+  - first:
+      213: -113087290379121667
+    second: icon nc-13_20
+  - first:
+      213: -8161712081949443421
+    second: icon nc-13_21
+  - first:
+      213: -3161613391075222843
+    second: icon nc-13_22
+  - first:
+      213: 8178796248800863769
+    second: icon nc-13_23
+  - first:
+      213: -2212728523005963568
+    second: icon nc-13_24
+  - first:
+      213: -6463330865589979050
+    second: icon nc-13_25
+  - first:
+      213: -1108102757866999696
+    second: icon nc-13_26
+  - first:
+      213: -8225930792955633970
+    second: icon nc-13_27
+  - first:
+      213: -4435079006043813782
+    second: icon nc-13_28
+  - first:
+      213: 1315597169739135291
+    second: icon nc-13_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: icon nc-13_0
+      rect:
+        serializedVersion: 2
+        x: 6763
+        y: 2852
+        width: 352
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab89b89204593e790800000000000000
+      internalID: -7501988451461654342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_1
+      rect:
+        serializedVersion: 2
+        x: 7443
+        y: 2758
+        width: 387
+        height: 383
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237954dfce80f4960800000000000000
+      internalID: 7588293711097075506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_2
+      rect:
+        serializedVersion: 2
+        x: 6763
+        y: 2760
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b54756c166e6514a0800000000000000
+      internalID: -6623266292136315813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_3
+      rect:
+        serializedVersion: 2
+        x: 6797
+        y: 2760
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d8aba76aa227de0800000000000000
+      internalID: -1336959244863631972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_4
+      rect:
+        serializedVersion: 2
+        x: 6836
+        y: 2760
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a145982f545de220800000000000000
+      internalID: 2516760534449471912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_5
+      rect:
+        serializedVersion: 2
+        x: 6872
+        y: 2760
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9860823e7c0fee3e0800000000000000
+      internalID: -2022414441342564727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_6
+      rect:
+        serializedVersion: 2
+        x: 6918
+        y: 2760
+        width: 37
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12719ae68d1a9c220800000000000000
+      internalID: 2506712618549974817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_7
+      rect:
+        serializedVersion: 2
+        x: 6956
+        y: 2760
+        width: 35
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742f982c4a4f9e960800000000000000
+      internalID: 7631900032031650375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_8
+      rect:
+        serializedVersion: 2
+        x: 7006
+        y: 2796
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4e937ce14e28d70800000000000000
+      internalID: 9044041822555989246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_9
+      rect:
+        serializedVersion: 2
+        x: 7069
+        y: 2760
+        width: 35
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20a39c9e08603fc0800000000000000
+      internalID: -3517196897010606038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_10
+      rect:
+        serializedVersion: 2
+        x: 6996
+        y: 2760
+        width: 32
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374ff0b0638ab12f0800000000000000
+      internalID: -1001021542092508045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_11
+      rect:
+        serializedVersion: 2
+        x: 7032
+        y: 2760
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84fda1e6bc61b9620800000000000000
+      internalID: 2781842257812840264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_12
+      rect:
+        serializedVersion: 2
+        x: 6849
+        y: 2748
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b0b242d0efa1c880800000000000000
+      internalID: -8592393233911074633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_13
+      rect:
+        serializedVersion: 2
+        x: 6922
+        y: 2206
+        width: 62
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d1f93a81734dd410800000000000000
+      internalID: 1503432005541032405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_14
+      rect:
+        serializedVersion: 2
+        x: 6941
+        y: 2183
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb75325edc8c54120800000000000000
+      internalID: 2397543163282806718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_15
+      rect:
+        serializedVersion: 2
+        x: 7472
+        y: 1843
+        width: 331
+        height: 359
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f06e1161ff705ed0800000000000000
+      internalID: -2427299524459470603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_16
+      rect:
+        serializedVersion: 2
+        x: 6747
+        y: 2099
+        width: 148
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e94791ee4bf65d60800000000000000
+      internalID: 7878760914342070760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_17
+      rect:
+        serializedVersion: 2
+        x: 6867
+        y: 1938
+        width: 241
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec06f9c4d0c986d10800000000000000
+      internalID: 2119115205611839694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_18
+      rect:
+        serializedVersion: 2
+        x: 6777
+        y: 2068
+        width: 118
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e9d4f79754c5bc0800000000000000
+      internalID: -3793080398023647586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_19
+      rect:
+        serializedVersion: 2
+        x: 6807
+        y: 2037
+        width: 89
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dff3575bf51de0c0800000000000000
+      internalID: -4544952279700865063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_20
+      rect:
+        serializedVersion: 2
+        x: 6783
+        y: 1979
+        width: 113
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb475465bb3e6ef0800000000000000
+      internalID: -113087290379121667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_21
+      rect:
+        serializedVersion: 2
+        x: 6830
+        y: 1843
+        width: 38
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aab364aa16cbbe80800000000000000
+      internalID: -8161712081949443421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_22
+      rect:
+        serializedVersion: 2
+        x: 6870
+        y: 1879
+        width: 36
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cad7db2f51bf14d0800000000000000
+      internalID: -3161613391075222843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_23
+      rect:
+        serializedVersion: 2
+        x: 6955
+        y: 1843
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916a21ceadbe08170800000000000000
+      internalID: 8178796248800863769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_24
+      rect:
+        serializedVersion: 2
+        x: 7001
+        y: 1879
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2dad1c12fca41e0800000000000000
+      internalID: -2212728523005963568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_25
+      rect:
+        serializedVersion: 2
+        x: 7492
+        y: 1842
+        width: 42
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658f0ba62d2ad46a0800000000000000
+      internalID: -6463330865589979050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_26
+      rect:
+        serializedVersion: 2
+        x: 6865
+        y: 1843
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070f4b6a96a3f90f0800000000000000
+      internalID: -1108102757866999696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_27
+      rect:
+        serializedVersion: 2
+        x: 6904
+        y: 1843
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece9ee2d68f97dd80800000000000000
+      internalID: -8225930792955633970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_28
+      rect:
+        serializedVersion: 2
+        x: 6996
+        y: 1843
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6847fd542f6372c0800000000000000
+      internalID: -4435079006043813782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icon nc-13_29
+      rect:
+        serializedVersion: 2
+        x: 7009
+        y: 1831
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b397fc1d7a0f14210800000000000000
+      internalID: 1315597169739135291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      icon nc-13_0: -7501988451461654342
+      icon nc-13_1: 7588293711097075506
+      icon nc-13_10: -1001021542092508045
+      icon nc-13_11: 2781842257812840264
+      icon nc-13_12: -8592393233911074633
+      icon nc-13_13: 1503432005541032405
+      icon nc-13_14: 2397543163282806718
+      icon nc-13_15: -2427299524459470603
+      icon nc-13_16: 7878760914342070760
+      icon nc-13_17: 2119115205611839694
+      icon nc-13_18: -3793080398023647586
+      icon nc-13_19: -4544952279700865063
+      icon nc-13_2: -6623266292136315813
+      icon nc-13_20: -113087290379121667
+      icon nc-13_21: -8161712081949443421
+      icon nc-13_22: -3161613391075222843
+      icon nc-13_23: 8178796248800863769
+      icon nc-13_24: -2212728523005963568
+      icon nc-13_25: -6463330865589979050
+      icon nc-13_26: -1108102757866999696
+      icon nc-13_27: -8225930792955633970
+      icon nc-13_28: -4435079006043813782
+      icon nc-13_29: 1315597169739135291
+      icon nc-13_3: -1336959244863631972
+      icon nc-13_4: 2516760534449471912
+      icon nc-13_5: -2022414441342564727
+      icon nc-13_6: 2506712618549974817
+      icon nc-13_7: 7631900032031650375
+      icon nc-13_8: 9044041822555989246
+      icon nc-13_9: -3517196897010606038
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
