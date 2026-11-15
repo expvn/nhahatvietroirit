@@ -26,7 +26,7 @@ namespace RoiRit.World
         public float hoverScaleMultiplier = 1.05f;
 
         private Vector3 originalScale;
-        private bool isHovered = false;
+        public bool isHovered { get; private set; } = false;
 
         private void Awake()
         {

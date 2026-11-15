@@ -466,7 +466,7 @@ GameObject:
   - component: {fileID: 880001014}
   - component: {fileID: 880001015}
   m_Layer: 0
-  m_Name: Asset 1 (6)
+  m_Name: "Stall_TicketBooth [Quay Ve]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -485,7 +485,7 @@ Transform:
   m_LocalScale: {x: 30.794724, y: 30.794724, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1348263113}
+  m_Father: {fileID: 990001007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.19}
 --- !u!212 &23122411
 SpriteRenderer:
@@ -1029,7 +1029,7 @@ GameObject:
   - component: {fileID: 103671059}
   - component: {fileID: 880001025}
   m_Layer: 0
-  m_Name: Slot 1 (1)
+  m_Name: "Slot_02"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1205,7 +1205,7 @@ RectTransform:
   - {fileID: 522386151}
   - {fileID: 1948149397}
   - {fileID: 815354882}
-  m_Father: {fileID: 354114935}
+  m_Father: {fileID: 990001013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -3353,7 +3353,7 @@ GameObject:
   - component: {fileID: 354114935}
   - component: {fileID: 354114936}
   m_Layer: 0
-  m_Name: GamePlayScreen
+  m_Name: "EventSystem"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3377,7 +3377,7 @@ Transform:
   - {fileID: 397882818}
   - {fileID: 899529569}
   - {fileID: 1911105924}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!225 &354114936
 CanvasGroup:
@@ -5942,7 +5942,7 @@ GameObject:
   - component: {fileID: 585691452}
   - component: {fileID: 880001029}
   m_Layer: 0
-  m_Name: Slot 1 (5)
+  m_Name: "Slot_06"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6958,7 +6958,7 @@ GameObject:
   m_Component:
   - component: {fileID: 635802710}
   m_Layer: 0
-  m_Name: ExitGate
+  m_Name: "Gate_Exit"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6977,7 +6977,7 @@ Transform:
   m_LocalScale: {x: 45.33, y: 45.33, z: -2.03}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001009}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &640180041
 GameObject:
@@ -7067,7 +7067,7 @@ GameObject:
   - component: {fileID: 880001016}
   - component: {fileID: 880001017}
   m_Layer: 0
-  m_Name: Asset 1 (7)
+  m_Name: "Stall_ToHe [Quay To He]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7086,7 +7086,7 @@ Transform:
   m_LocalScale: {x: 18.414272, y: 18.414272, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1348263113}
+  m_Father: {fileID: 990001007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.19}
 --- !u!212 &641064184
 SpriteRenderer:
@@ -8187,7 +8187,7 @@ GameObject:
   m_Component:
   - component: {fileID: 705686596}
   m_Layer: 0
-  m_Name: Soundmanager
+  m_Name: "SoundManager_BGM"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8207,7 +8207,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1777486931}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &708829684
 GameObject:
@@ -8314,7 +8314,7 @@ GameObject:
   - component: {fileID: 880001018}
   - component: {fileID: 880001019}
   m_Layer: 0
-  m_Name: Asset 1 (9)
+  m_Name: "Workshop_PuppetRepair [Xuong Roi]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8333,7 +8333,7 @@ Transform:
   m_LocalScale: {x: 14.737986, y: 14.834742, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1348263113}
+  m_Father: {fileID: 990001007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.19}
 --- !u!212 &715882995
 SpriteRenderer:
@@ -8459,8 +8459,8 @@ Transform:
   m_GameObject: {fileID: 730859022}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1952, y: 1942, z: -0.01}
-  m_LocalScale: {x: 846.7, y: 846.7, z: 0}
+  m_LocalPosition: {x: -1952, y: 1815, z: -0.01}
+  m_LocalScale: {x: 150, y: 150, z: 0}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1521488408}
@@ -9033,7 +9033,7 @@ GameObject:
   - component: {fileID: 788222978}
   - component: {fileID: 880001027}
   m_Layer: 0
-  m_Name: Slot 1 (3)
+  m_Name: "Slot_04"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9105,7 +9105,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 128845313}
   - {fileID: 631469275}
   m_Father: {fileID: 122310524}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9353,7 +9352,7 @@ GameObject:
   - component: {fileID: 848198712}
   - component: {fileID: 880001028}
   m_Layer: 0
-  m_Name: Slot 1 (4)
+  m_Name: "Slot_05"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9768,6 +9767,1366 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 876782245}
   m_CullTransparentMesh: 1
+--- !u!212 &880001000
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730859022}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 9d0b59ecaca94317992fcbe893dbad7b, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!95 &880001001
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730859022}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: da270036ea65449fb735cbe4b5786d97, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!212 &880001002
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548630180}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 9d0b59ecaca94317992fcbe893dbad7b, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!95 &880001003
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548630180}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: da270036ea65449fb735cbe4b5786d97, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!212 &880001004
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433435547}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 12
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: a522ec55a1e245a0bac1cbec16c785ea, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!95 &880001005
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433435547}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 21d22de99bc34f74a270b2c53c833c75, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &880001006
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433435547}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 1.5
+--- !u!114 &880001007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433435547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9813025c833e43a8b5c9743ea4b06b41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Animals::AnimalWander
+  animalName: "Ch\xF3 v\xE0ng"
+  wanderRadius: 40
+  moveSpeed: 25
+  minIdleTime: 2
+  maxIdleTime: 6
+--- !u!1 &880001008
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 880001009}
+  - component: {fileID: 880001010}
+  - component: {fileID: 880001011}
+  - component: {fileID: 880001012}
+  - component: {fileID: 880001013}
+  m_Layer: 0
+  m_Name: "Animal_GaTrong [Rooster]"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &880001009
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880001008}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1600, y: 2200, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 990001011}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &880001010
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880001008}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 12
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: c688621ed836447fb921a5ff2821d745, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!95 &880001011
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880001008}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 507bf13d7f434d5ba1dc68db9a626503, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &880001012
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880001008}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 1.2
+--- !u!114 &880001013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880001008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9813025c833e43a8b5c9743ea4b06b41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Animals::AnimalWander
+  animalName: "G\xE0 tr\u1ED1ng"
+  wanderRadius: 35
+  moveSpeed: 20
+  minIdleTime: 2
+  maxIdleTime: 5
+--- !u!61 &880001014
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23122409}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 22.212822, y: 20.140001}
+    newSize: {x: 61.470005, y: 40.969997}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 35, y: 35}
+  m_EdgeRadius: 0
+--- !u!114 &880001015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23122409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
+  facilityType: 3
+  facilityName: "Qu\u1EA7y v\xE9"
+  visualTransform: {fileID: 0}
+  hoverIndicator: {fileID: 0}
+  hoverScaleMultiplier: 1.05
+--- !u!61 &880001016
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641064182}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 20.16, y: 20.789999}
+    newSize: {x: 61.470005, y: 40.969997}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 25, y: 25}
+  m_EdgeRadius: 0
+--- !u!114 &880001017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641064182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
+  facilityType: 0
+  facilityName: "Qu\u1EA7y t\xF2 he"
+  visualTransform: {fileID: 0}
+  hoverIndicator: {fileID: 0}
+  hoverScaleMultiplier: 1.05
+--- !u!61 &880001018
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715882993}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 28.050001, y: 17.161484}
+    newSize: {x: 61.470005, y: 40.969997}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 25, y: 25}
+  m_EdgeRadius: 0
+--- !u!114 &880001019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715882993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
+  facilityType: 1
+  facilityName: "X\u01B0\u1EDFng r\u1ED1i"
+  visualTransform: {fileID: 0}
+  hoverIndicator: {fileID: 0}
+  hoverScaleMultiplier: 1.05
+--- !u!61 &880001020
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481515983}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 19.61, y: 20.93}
+    newSize: {x: 61.470005, y: 40.969997}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 25, y: 25}
+  m_EdgeRadius: 0
+--- !u!114 &880001021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481515983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
+  facilityType: 4
+  facilityName: "Qu\u1EA7y l\u01B0u ni\u1EC7m"
+  visualTransform: {fileID: 0}
+  hoverIndicator: {fileID: 0}
+  hoverScaleMultiplier: 1.05
+--- !u!61 &880001022
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734587353}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 80, y: 60}
+  m_EdgeRadius: 0
+--- !u!114 &880001023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734587353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
+  facilityType: 2
+  facilityName: "Th\u1EE7y \u0111\xECnh"
+  visualTransform: {fileID: 0}
+  hoverIndicator: {fileID: 0}
+  hoverScaleMultiplier: 1.05
+--- !u!114 &880001024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552581252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
+  slotIndex: 0
+  waterRippleEffect: {fileID: 0}
+  puppetMountPoint: {fileID: 0}
+  sortingOrder: 15
+  sortingLayerName: Default
+  isUnlocked: 1
+  currentPuppet: {fileID: 0}
+  spawnedPuppetInstance: {fileID: 0}
+--- !u!114 &880001025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 103671053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
+  slotIndex: 1
+  waterRippleEffect: {fileID: 0}
+  puppetMountPoint: {fileID: 0}
+  sortingOrder: 15
+  sortingLayerName: Default
+  isUnlocked: 0
+  currentPuppet: {fileID: 0}
+  spawnedPuppetInstance: {fileID: 0}
+--- !u!114 &880001026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672075535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
+  slotIndex: 2
+  waterRippleEffect: {fileID: 0}
+  puppetMountPoint: {fileID: 0}
+  sortingOrder: 15
+  sortingLayerName: Default
+  isUnlocked: 0
+  currentPuppet: {fileID: 0}
+  spawnedPuppetInstance: {fileID: 0}
+--- !u!114 &880001027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788222972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
+  slotIndex: 3
+  waterRippleEffect: {fileID: 0}
+  puppetMountPoint: {fileID: 0}
+  sortingOrder: 15
+  sortingLayerName: Default
+  isUnlocked: 0
+  currentPuppet: {fileID: 0}
+  spawnedPuppetInstance: {fileID: 0}
+--- !u!114 &880001028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 848198706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
+  slotIndex: 4
+  waterRippleEffect: {fileID: 0}
+  puppetMountPoint: {fileID: 0}
+  sortingOrder: 15
+  sortingLayerName: Default
+  isUnlocked: 0
+  currentPuppet: {fileID: 0}
+  spawnedPuppetInstance: {fileID: 0}
+--- !u!114 &880001029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585691446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
+  slotIndex: 5
+  waterRippleEffect: {fileID: 0}
+  puppetMountPoint: {fileID: 0}
+  sortingOrder: 15
+  sortingLayerName: Default
+  isUnlocked: 0
+  currentPuppet: {fileID: 0}
+  spawnedPuppetInstance: {fileID: 0}
+--- !u!114 &880001030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715092956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91d1bc224554fc194d5d8060c5cae73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.World::CameraPanningController
+  moveSpeed: 400
+  dragSpeed: 1
+  smoothTime: 0.1
+  minZoom: 250
+  maxZoom: 900
+  zoomSpeed: 80
+  boundsCollider: {fileID: 7584361}
+--- !u!114 &880001031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 293622869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 665cd7930713473ca507ae49fc8ace30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.UI::ContextualPanelTicketBooth
+  capacityUI:
+    txtLevel: {fileID: 2001110778}
+    txtCost: {fileID: 0}
+    btnUpgrade: {fileID: 780011175}
+  ticketPriceUI:
+    txtLevel: {fileID: 1319990957}
+    txtCost: {fileID: 1382536044}
+    btnUpgrade: {fileID: 130691443}
+  speedUI:
+    txtLevel: {fileID: 0}
+    txtCost: {fileID: 0}
+    btnUpgrade: {fileID: 866590853}
+  slotUI:
+    txtLevel: {fileID: 0}
+    txtCost: {fileID: 0}
+    btnUpgrade: {fileID: 1924254447}
+  btnClose: {fileID: 0}
+--- !u!114 &880001032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f4810e36a5a413c8e2d28cf2d612cfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Managers::EconomyManager
+  currentMoney: 100000
+  baseTicketPrice: 1000
+--- !u!114 &880001033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbce1a86042c48f6a0864b0307eedaf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Managers::ShowManager
+  isGameStarted: 1
+  currentLevel: 1
+  audiencePerLevel: 5
+  currentTicketPrice: 1000
+  serviceInterval: 0.6
+  spawnInterval: 1.2
+  spawnPoint: {fileID: 1030945733}
+  ticketCounter: {fileID: 1210686222}
+  entranceGate: {fileID: 1469185685}
+  exitGate: {fileID: 635802710}
+  watchArea: {fileID: 688903590}
+  queueDirection: {x: -1, y: 0}
+  queueSpacing: 35
+--- !u!114 &880001034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f30395f7f05c4c6194268d14220b7363, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Managers::PuppetStageManager
+  stageSlots:
+  - {fileID: 880001024}
+  - {fileID: 880001025}
+  - {fileID: 880001026}
+  - {fileID: 880001027}
+  - {fileID: 880001028}
+  - {fileID: 880001029}
+  currentUnlockedSlots: 1
+  slotUnlockPrices:
+  - 1000
+  - 5000
+  - 15000
+  - 50000
+  - 150000
+  - 500000
+  activePuppets: []
+  totalTicketMultiplier: 1
+  totalTipChanceBonus: 0
+  totalTipAmountMultiplier: 1
+  totalServiceTimeReduction: 0
+  totalExtraCapacity: 0
+--- !u!114 &880001035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62ef032aca744d608ecb7d9af0939cd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Managers::WorkshopManager
+  baseSellDuration: 300
+  reductionPerAudience: 5
+  minSellDuration: 60
+  craftBonusReward: 20000
+  payoutInterval: 5
+  basePricePercent: 0.3
+  bonusPercentPer2Audience: 0.05
+  maxPricePercent: 0.67
+  currentToHeStock: 0
+  totalDurabilitySeconds: 300
+  currentPuppetDurability: 1
+  isPuppetBroken: 0
+--- !u!114 &880001036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99c9030505cd4c4882c29107ba6efe92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Managers::StaffManager
+  toHeHireCost: 15000
+  puppetHireCost: 25000
+  souvenirHireCost: 20000
+  isToHeHired: 0
+  isPuppetHired: 0
+  isSouvenirHired: 0
+  baseToHeDelay: 60
+  toHeLevel: 0
+  basePuppetDelay: 60
+  puppetRepairLevel: 0
+  souvenirLevel: 0
+--- !u!114 &880001037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20548635a6bc4868875d88fa92d73e79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Managers::StageUpgradeManager
+  capacityUpgrade:
+    branchName: "L\u01B0\u1EE3t kh\xE1ch"
+    currentLevel: 0
+    maxLevel: 10
+    upgradeCosts:
+    - 5000
+    - 15000
+    - 35000
+    - 70000
+    - 120000
+    - 200000
+    - 350000
+    - 600000
+    - 1000000
+    - 2000000
+    statValues:
+    - 5
+    - 8
+    - 12
+    - 16
+    - 22
+    - 30
+    - 40
+    - 55
+    - 75
+    - 100
+  ticketPriceUpgrade:
+    branchName: "Gi\xE1 v\xE9"
+    currentLevel: 0
+    maxLevel: 10
+    upgradeCosts:
+    - 3000
+    - 8000
+    - 18000
+    - 40000
+    - 80000
+    - 150000
+    - 280000
+    - 500000
+    - 900000
+    - 1800000
+    statValues:
+    - 1000
+    - 1500
+    - 2200
+    - 3200
+    - 4500
+    - 6500
+    - 9000
+    - 13000
+    - 18000
+    - 25000
+  speedUpgrade:
+    branchName: "T\u1ED1c \u0111\u1ED9"
+    currentLevel: 0
+    maxLevel: 10
+    upgradeCosts:
+    - 2000
+    - 6000
+    - 14000
+    - 30000
+    - 65000
+    - 120000
+    - 220000
+    - 400000
+    - 750000
+    - 1500000
+    statValues:
+    - 0.8
+    - 0.72
+    - 0.65
+    - 0.58
+    - 0.52
+    - 0.46
+    - 0.4
+    - 0.35
+    - 0.3
+    - 0.25
+  slotUpgrade:
+    branchName: "Ch\u1ED7 di\u1EC5n"
+    currentLevel: 0
+    maxLevel: 5
+    upgradeCosts:
+    - 10000
+    - 50000
+    - 200000
+    - 800000
+    - 2500000
+    statValues:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+--- !u!114 &880001038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d10d648a83e0471faafa319fcd649c07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Pooling::AudiencePoolManager
+  audienceConfigs:
+  - typeName: Audience_BaCu
+    prefab: {fileID: 11400000, guid: 656fdc4b89cd4deebb9103550e8be45b, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_ChangTrai
+    prefab: {fileID: 11400000, guid: 4e44e710f74c490b8f150d317f9b3474, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_Taybalo
+    prefab: {fileID: 11400000, guid: 88904aeda4a84f6a879f347b2f7adbf8, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_Khachnu
+    prefab: {fileID: 11400000, guid: d20e99c7141b448cb0e6961ae399faa3, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_Phuong
+    prefab: {fileID: 11400000, guid: 729825aa91de464ca3efe77f8357a058, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_BeTrai
+    prefab: {fileID: 11400000, guid: 0a2d73d8c75347cf8ad4d68384439761, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_BeGai
+    prefab: {fileID: 11400000, guid: b329a30256a8416ca5ae3e3681f3324b, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_OngCu
+    prefab: {fileID: 11400000, guid: 56973814c4524d3d8e010bd62440ee58, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_ThieuNu
+    prefab: {fileID: 11400000, guid: 0255f84447de4200a5e5ee10e085b079, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  - typeName: Audience_Banhang
+    prefab: {fileID: 11400000, guid: 153c8a7f58c44bd1af57e93d1406947e, type: 3}
+    weightsByStars:
+    - 50
+    - 40
+    - 30
+    - 20
+    - 10
+    - 5
+    baseTipChance: 0.35
+    minTipPercent: 0.2
+    maxTipPercent: 0.5
+  prewarmPerType: 3
+--- !u!114 &880001039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 237fbb3ae50e43d59360ea38c08ff951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.Pooling::CoinPoolManager
+  coinPrefab: {fileID: 3471503047350249907, guid: bb610b3cd0674232917a6cf7ebee6a2c, type: 3}
+  initialCapacity: 20
+--- !u!114 &880001040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433002664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f44d61a35cbe4c02ab049c1ffaa44872, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoiRit.UI::UIManager
+  txtMoney: {fileID: 511603857}
+  txtIncomeRate: {fileID: 1162064418}
+  txtStarRating: {fileID: 1223166798}
+  txtStageTitle: {fileID: 1125201547}
+  imgStarsFill: {fileID: 1855096369}
+  imgProgressFill: {fileID: 0}
+  txtProgressPercent: {fileID: 0}
+  btnPause: {fileID: 0}
+  modalBackdrop: {fileID: 0}
+  modalToHe: {fileID: 44142667}
+  modalPuppetRepair: {fileID: 2131767108}
+  modalStage: {fileID: 1105992979}
+  modalTicketBooth: {fileID: 293622869}
+  modalStaff: {fileID: 1911105923}
+  modalPause: {fileID: 1324315817}
+  toHeMiniGamePopup: {fileID: 44142667}
+  puppetRepairMiniGamePopup: {fileID: 2131767108}
+  btnDockTicket: {fileID: 0}
+  btnDockStage: {fileID: 0}
+  btnDockToHe: {fileID: 0}
+  btnDockRepair: {fileID: 0}
+  btnDockStaff: {fileID: 0}
+  baseShowDuration: 10
 --- !u!1 &899529568
 GameObject:
   m_ObjectHideFlags: 0
@@ -11225,7 +12584,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1030945733}
   m_Layer: 0
-  m_Name: SpawnPoint
+  m_Name: "Waypoint_SpawnPoint"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11244,7 +12603,7 @@ Transform:
   m_LocalScale: {x: 45.33, y: 45.33, z: -2.03}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001009}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1034406084
 GameObject:
@@ -11442,7 +12801,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1057547104
 GameObject:
@@ -13151,7 +14510,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1210686222}
   m_Layer: 0
-  m_Name: TicketCounter
+  m_Name: "Waypoint_TicketCounter"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13170,7 +14529,7 @@ Transform:
   m_LocalScale: {x: 45.33, y: 45.33, z: -2.03}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001009}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1219051520
 GameObject:
@@ -14983,7 +16342,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1348263113}
   m_Layer: 0
-  m_Name: World_Root
+  m_Name: "World_Root [Village Map & Lake]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15010,10 +16369,6 @@ Transform:
   - {fileID: 1533153264}
   - {fileID: 1855732599}
   - {fileID: 993824805}
-  - {fileID: 23122410}
-  - {fileID: 641064183}
-  - {fileID: 715882994}
-  - {fileID: 1481515984}
   - {fileID: 2117155083}
   - {fileID: 944151177}
   - {fileID: 1839462026}
@@ -15033,7 +16388,7 @@ Transform:
   - {fileID: 730859023}
   - {fileID: 1548630181}
   - {fileID: 1913379579}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1382536041
 GameObject:
@@ -15630,7 +16985,7 @@ GameObject:
   - component: {fileID: 880001039}
   - component: {fileID: 880001040}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: "--- GameManager [Controllers & Pools] ---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15672,7 +17027,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1433002669
 MonoBehaviour:
@@ -15751,7 +17106,7 @@ GameObject:
   - component: {fileID: 880001006}
   - component: {fileID: 880001007}
   m_Layer: 0
-  m_Name: "Ch\xF3 v\xE0ng"
+  m_Name: "Animal_ChoVang [Dog]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15770,7 +17125,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001011}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1441943647
 GameObject:
@@ -15977,7 +17332,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1469185685}
   m_Layer: 0
-  m_Name: EntranceGate
+  m_Name: "Gate_Entrance"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15996,7 +17351,7 @@ Transform:
   m_LocalScale: {x: 45.33, y: 45.33, z: -2.03}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001009}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1469581700
 GameObject:
@@ -16416,7 +17771,7 @@ GameObject:
   - component: {fileID: 880001020}
   - component: {fileID: 880001021}
   m_Layer: 0
-  m_Name: Asset 1 (10)
+  m_Name: "Stall_Souvenir [Do Luu Niem]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16435,7 +17790,7 @@ Transform:
   m_LocalScale: {x: 18.414272, y: 18.414272, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1348263113}
+  m_Father: {fileID: 990001007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.19}
 --- !u!212 &1481515985
 SpriteRenderer:
@@ -17449,8 +18804,8 @@ Transform:
   m_GameObject: {fileID: 1548630180}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 373, y: 1942, z: -0.01}
-  m_LocalScale: {x: 846.7, y: 846.7, z: 0}
+  m_LocalPosition: {x: 338, y: 1801, z: -0.01}
+  m_LocalScale: {x: 150, y: 150, z: 0}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1750936015}
@@ -17468,7 +18823,7 @@ GameObject:
   - component: {fileID: 1552581258}
   - component: {fileID: 880001024}
   m_Layer: 0
-  m_Name: Slot 1
+  m_Name: "Slot_01"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19199,7 +20554,7 @@ GameObject:
   - component: {fileID: 1672075541}
   - component: {fileID: 880001026}
   m_Layer: 0
-  m_Name: Slot 1 (2)
+  m_Name: "Slot_03"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19862,7 +21217,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001003}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1723791522
 GameObject:
@@ -20202,7 +21557,7 @@ GameObject:
   - component: {fileID: 880001022}
   - component: {fileID: 880001023}
   m_Layer: 0
-  m_Name: "PuppetStageSl\xF3t"
+  m_Name: "Stage_ThuyDinh [Water Puppet Stage]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20222,7 +21577,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1288524838}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1734587355
 BoxCollider2D:
@@ -21718,7 +23073,7 @@ GameObject:
   - component: {fileID: 1819987718}
   - component: {fileID: 1819987717}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: "Canvas_MainMenu [Splash & Title]"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21801,7 +23156,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1247627723}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -21911,7 +23266,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7110919051914597144}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1839462025
 GameObject:
@@ -25058,7 +26413,7 @@ Transform:
   m_LocalScale: {x: 0.13924883, y: 0.08657447, z: 0.8360103}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1925472160}
+  m_Father: {fileID: 990001015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2085838815
 SpriteRenderer:
@@ -25454,7 +26809,7 @@ GameObject:
   - component: {fileID: 2108261059}
   - component: {fileID: 2108261058}
   m_Layer: 5
-  m_Name: Canvas (1)
+  m_Name: "Canvas_LoadingScreen"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25537,7 +26892,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 997649024}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 990001013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -26080,233 +27435,15 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 629755230}
-  - {fileID: 1819987720}
-  - {fileID: 1715092959}
-  - {fileID: 354114935}
-  - {fileID: 2108261061}
-  - {fileID: 1433002666}
-  - {fileID: 1562292246}
-  - {fileID: 1348263113}
-  - {fileID: 1030945733}
-  - {fileID: 1469185685}
-  - {fileID: 635802710}
-  - {fileID: 1210686222}
-  - {fileID: 1734587354}
-  - {fileID: 705686596}
-  - {fileID: 1053674336}
-  - {fileID: 1824075190}
-  - {fileID: 2321142658194538803}
-  - {fileID: 1433435549}
-  - {fileID: 880001009}
---- !u!212 &880001000
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 730859022}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 9d0b59ecaca94317992fcbe893dbad7b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
---- !u!95 &880001001
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 730859022}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: da270036ea65449fb735cbe4b5786d97, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!212 &880001002
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1548630180}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 9d0b59ecaca94317992fcbe893dbad7b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
---- !u!95 &880001003
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1548630180}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: da270036ea65449fb735cbe4b5786d97, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!212 &880001004
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433435547}
-  m_Enabled: 1
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 12
-  m_Sprite: {fileID: 21300000, guid: a522ec55a1e245a0bac1cbec16c785ea, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
---- !u!95 &880001005
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433435547}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 21d22de99bc34f74a270b2c53c833c75, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!58 &880001006
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433435547}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1.5
---- !u!114 &880001007
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433435547}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9813025c833e43a8b5c9743ea4b06b41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Animals::AnimalWander
-  animalName: "Chó vàng"
-  wanderRadius: 40
-  moveSpeed: 25
-  minIdleTime: 2
-  maxIdleTime: 6
---- !u!1 &880001008
+  - {fileID: 990001001}
+  - {fileID: 990001003}
+  - {fileID: 990001005}
+  - {fileID: 990001007}
+  - {fileID: 990001009}
+  - {fileID: 990001011}
+  - {fileID: 990001013}
+  - {fileID: 990001015}
+--- !u!1 &990001000
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -26314,973 +27451,265 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 880001009}
-  - component: {fileID: 880001010}
-  - component: {fileID: 880001011}
-  - component: {fileID: 880001012}
-  - component: {fileID: 880001013}
+  - component: {fileID: 990001001}
   m_Layer: 0
-  m_Name: "Gà trống"
+  m_Name: "--- [MANAGERS] ---"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &880001009
+--- !u!4 &990001001
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880001008}
+  m_GameObject: {fileID: 990001000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1600, y: 2200, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1433002666}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &880001010
-SpriteRenderer:
+--- !u!1 &990001002
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880001008}
-  m_Enabled: 1
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 12
-  m_Sprite: {fileID: 21300000, guid: c688621ed836447fb921a5ff2821d745, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
---- !u!95 &880001011
-Animator:
-  serializedVersion: 7
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990001003}
+  m_Layer: 0
+  m_Name: "--- [CAMERAS & LIGHTING] ---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990001003
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880001008}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 507bf13d7f434d5ba1dc68db9a626503, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!58 &880001012
-CircleCollider2D:
+  m_GameObject: {fileID: 990001002}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1715092959}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990001004
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880001008}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1.2
---- !u!114 &880001013
-MonoBehaviour:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990001005}
+  m_Layer: 0
+  m_Name: "--- [WORLD & SCENERY] ---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990001005
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880001008}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9813025c833e43a8b5c9743ea4b06b41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Animals::AnimalWander
-  animalName: "Gà trống"
-  wanderRadius: 35
-  moveSpeed: 20
-  minIdleTime: 2
-  maxIdleTime: 5
---- !u!61 &880001014
-BoxCollider2D:
+  m_GameObject: {fileID: 990001004}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1348263113}
+  - {fileID: 1824075190}
+  - {fileID: 1053674336}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990001006
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23122409}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 35, y: 35}
-  m_EdgeRadius: 0
---- !u!114 &880001015
-MonoBehaviour:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990001007}
+  m_Layer: 0
+  m_Name: "--- [BUILDINGS & STALLS] ---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990001007
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23122409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
-  facilityType: 3
-  facilityName: "Quầy vé"
-  visualTransform: {fileID: 0}
-  hoverIndicator: {fileID: 0}
-  hoverScaleMultiplier: 1.05
---- !u!61 &880001016
-BoxCollider2D:
+  m_GameObject: {fileID: 990001006}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1734587354}
+  - {fileID: 23122410}
+  - {fileID: 641064183}
+  - {fileID: 715882994}
+  - {fileID: 1481515984}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990001008
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 641064182}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 25, y: 25}
-  m_EdgeRadius: 0
---- !u!114 &880001017
-MonoBehaviour:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990001009}
+  m_Layer: 0
+  m_Name: "--- [WAYPOINTS & GATES] ---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990001009
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 641064182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
-  facilityType: 0
-  facilityName: "Quầy tò he"
-  visualTransform: {fileID: 0}
-  hoverIndicator: {fileID: 0}
-  hoverScaleMultiplier: 1.05
---- !u!61 &880001018
-BoxCollider2D:
+  m_GameObject: {fileID: 990001008}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1030945733}
+  - {fileID: 1210686222}
+  - {fileID: 1469185685}
+  - {fileID: 635802710}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990001010
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 715882993}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 25, y: 25}
-  m_EdgeRadius: 0
---- !u!114 &880001019
-MonoBehaviour:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990001011}
+  m_Layer: 0
+  m_Name: "--- [ANIMALS] ---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990001011
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 715882993}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
-  facilityType: 1
-  facilityName: "Xưởng rối"
-  visualTransform: {fileID: 0}
-  hoverIndicator: {fileID: 0}
-  hoverScaleMultiplier: 1.05
---- !u!61 &880001020
-BoxCollider2D:
+  m_GameObject: {fileID: 990001010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1433435549}
+  - {fileID: 880001009}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990001012
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1481515983}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 25, y: 25}
-  m_EdgeRadius: 0
---- !u!114 &880001021
-MonoBehaviour:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990001013}
+  m_Layer: 0
+  m_Name: "--- [UI & HUD CANVAS] ---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990001013
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1481515983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
-  facilityType: 4
-  facilityName: "Quầy lưu niệm"
-  visualTransform: {fileID: 0}
-  hoverIndicator: {fileID: 0}
-  hoverScaleMultiplier: 1.05
---- !u!61 &880001022
-BoxCollider2D:
+  m_GameObject: {fileID: 990001012}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1819987720}
+  - {fileID: 2108261061}
+  - {fileID: 354114935}
+  - {fileID: 122310524}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &990001014
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1734587353}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 80, y: 60}
-  m_EdgeRadius: 0
---- !u!114 &880001023
-MonoBehaviour:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990001015}
+  m_Layer: 0
+  m_Name: "--- [AUDIO] ---"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990001015
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1734587353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 027338920fc54440a71b3336cb941d4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.World::WorldInteractable
-  facilityType: 2
-  facilityName: "Thủy đình"
-  visualTransform: {fileID: 0}
-  hoverIndicator: {fileID: 0}
-  hoverScaleMultiplier: 1.05
---- !u!114 &880001024
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1552581252}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
-  slotIndex: 0
-  waterRippleEffect: {fileID: 0}
-  puppetMountPoint: {fileID: 0}
-  sortingOrder: 15
-  sortingLayerName: Default
-  isUnlocked: 1
-  currentPuppet: {fileID: 0}
-  spawnedPuppetInstance: {fileID: 0}
---- !u!114 &880001025
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103671053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
-  slotIndex: 1
-  waterRippleEffect: {fileID: 0}
-  puppetMountPoint: {fileID: 0}
-  sortingOrder: 15
-  sortingLayerName: Default
-  isUnlocked: 0
-  currentPuppet: {fileID: 0}
-  spawnedPuppetInstance: {fileID: 0}
---- !u!114 &880001026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1672075535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
-  slotIndex: 2
-  waterRippleEffect: {fileID: 0}
-  puppetMountPoint: {fileID: 0}
-  sortingOrder: 15
-  sortingLayerName: Default
-  isUnlocked: 0
-  currentPuppet: {fileID: 0}
-  spawnedPuppetInstance: {fileID: 0}
---- !u!114 &880001027
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 788222972}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
-  slotIndex: 3
-  waterRippleEffect: {fileID: 0}
-  puppetMountPoint: {fileID: 0}
-  sortingOrder: 15
-  sortingLayerName: Default
-  isUnlocked: 0
-  currentPuppet: {fileID: 0}
-  spawnedPuppetInstance: {fileID: 0}
---- !u!114 &880001028
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 848198706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
-  slotIndex: 4
-  waterRippleEffect: {fileID: 0}
-  puppetMountPoint: {fileID: 0}
-  sortingOrder: 15
-  sortingLayerName: Default
-  isUnlocked: 0
-  currentPuppet: {fileID: 0}
-  spawnedPuppetInstance: {fileID: 0}
---- !u!114 &880001029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 585691446}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6045ed032946068bd945f9dc64e213, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Puppets::PuppetSlot
-  slotIndex: 5
-  waterRippleEffect: {fileID: 0}
-  puppetMountPoint: {fileID: 0}
-  sortingOrder: 15
-  sortingLayerName: Default
-  isUnlocked: 0
-  currentPuppet: {fileID: 0}
-  spawnedPuppetInstance: {fileID: 0}
---- !u!114 &880001030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1715092956}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a91d1bc224554fc194d5d8060c5cae73, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.World::CameraPanningController
-  moveSpeed: 400
-  dragSpeed: 1
-  smoothTime: 0.1
-  minZoom: 250
-  maxZoom: 900
-  zoomSpeed: 80
-  boundsCollider: {fileID: 7584361}
---- !u!114 &880001031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 293622869}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 665cd7930713473ca507ae49fc8ace30, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.UI::ContextualPanelTicketBooth
-  capacityUI:
-    txtLevel: {fileID: 2001110778}
-    txtCost: {fileID: 830303882}
-    btnUpgrade: {fileID: 780011175}
-  ticketPriceUI:
-    txtLevel: {fileID: 1319990957}
-    txtCost: {fileID: 1382536044}
-    btnUpgrade: {fileID: 130691443}
-  speedUI:
-    txtLevel: {fileID: 894361288}
-    txtCost: {fileID: 955371508}
-    btnUpgrade: {fileID: 866590853}
-  slotUI:
-    txtLevel: {fileID: 978926978}
-    txtCost: {fileID: 1228266205}
-    btnUpgrade: {fileID: 1924254447}
-  btnClose: {fileID: 0}
---- !u!114 &880001032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f4810e36a5a413c8e2d28cf2d612cfe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Managers::EconomyManager
-  currentMoney: 100000
-  baseTicketPrice: 1000
---- !u!114 &880001033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbce1a86042c48f6a0864b0307eedaf6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Managers::ShowManager
-  isGameStarted: 1
-  currentLevel: 1
-  audiencePerLevel: 5
-  currentTicketPrice: 1000
-  serviceInterval: 0.6
-  spawnInterval: 1.2
-  spawnPoint: {fileID: 1030945733}
-  ticketCounter: {fileID: 1210686222}
-  entranceGate: {fileID: 1469185685}
-  exitGate: {fileID: 635802710}
-  watchArea: {fileID: 688903590}
-  queueDirection: {x: -1, y: 0}
-  queueSpacing: 35
---- !u!114 &880001034
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f30395f7f05c4c6194268d14220b7363, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Managers::PuppetStageManager
-  stageSlots:
-  - {fileID: 880001024}
-  - {fileID: 880001025}
-  - {fileID: 880001026}
-  - {fileID: 880001027}
-  - {fileID: 880001028}
-  - {fileID: 880001029}
-  currentUnlockedSlots: 1
-  slotUnlockPrices:
-  - 1000
-  - 5000
-  - 15000
-  - 50000
-  - 150000
-  - 500000
-  activePuppets: []
-  totalTicketMultiplier: 1
-  totalTipChanceBonus: 0
-  totalTipAmountMultiplier: 1
-  totalServiceTimeReduction: 0
-  totalExtraCapacity: 0
---- !u!114 &880001035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62ef032aca744d608ecb7d9af0939cd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Managers::WorkshopManager
-  baseSellDuration: 300
-  reductionPerAudience: 5
-  minSellDuration: 60
-  craftBonusReward: 20000
-  payoutInterval: 5
-  basePricePercent: 0.3
-  bonusPercentPer2Audience: 0.05
-  maxPricePercent: 0.67
-  currentToHeStock: 0
-  totalDurabilitySeconds: 300
-  currentPuppetDurability: 1
-  isPuppetBroken: 0
---- !u!114 &880001036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99c9030505cd4c4882c29107ba6efe92, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Managers::StaffManager
-  toHeHireCost: 15000
-  puppetHireCost: 25000
-  souvenirHireCost: 20000
-  isToHeHired: 0
-  isPuppetHired: 0
-  isSouvenirHired: 0
-  baseToHeDelay: 60
-  toHeLevel: 0
-  basePuppetDelay: 60
-  puppetRepairLevel: 0
-  souvenirLevel: 0
---- !u!114 &880001037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 20548635a6bc4868875d88fa92d73e79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Managers::StageUpgradeManager
-  capacityUpgrade:
-    branchName: "Lượt khách"
-    currentLevel: 0
-    maxLevel: 10
-    upgradeCosts:
-    - 5000
-    - 15000
-    - 35000
-    - 70000
-    - 120000
-    - 200000
-    - 350000
-    - 600000
-    - 1000000
-    - 2000000
-    statValues:
-    - 5
-    - 8
-    - 12
-    - 16
-    - 22
-    - 30
-    - 40
-    - 55
-    - 75
-    - 100
-  ticketPriceUpgrade:
-    branchName: "Giá vé"
-    currentLevel: 0
-    maxLevel: 10
-    upgradeCosts:
-    - 3000
-    - 8000
-    - 18000
-    - 40000
-    - 80000
-    - 150000
-    - 280000
-    - 500000
-    - 900000
-    - 1800000
-    statValues:
-    - 1000
-    - 1500
-    - 2200
-    - 3200
-    - 4500
-    - 6500
-    - 9000
-    - 13000
-    - 18000
-    - 25000
-  speedUpgrade:
-    branchName: "Tốc độ"
-    currentLevel: 0
-    maxLevel: 10
-    upgradeCosts:
-    - 2000
-    - 6000
-    - 14000
-    - 30000
-    - 65000
-    - 120000
-    - 220000
-    - 400000
-    - 750000
-    - 1500000
-    statValues:
-    - 0.8
-    - 0.72
-    - 0.65
-    - 0.58
-    - 0.52
-    - 0.46
-    - 0.4
-    - 0.35
-    - 0.3
-    - 0.25
-  slotUpgrade:
-    branchName: "Chỗ diễn"
-    currentLevel: 0
-    maxLevel: 5
-    upgradeCosts:
-    - 10000
-    - 50000
-    - 200000
-    - 800000
-    - 2500000
-    statValues:
-    - 2
-    - 3
-    - 4
-    - 5
-    - 6
---- !u!114 &880001038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d10d648a83e0471faafa319fcd649c07, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Pooling::AudiencePoolManager
-  audienceConfigs:
-  - typeName: Audience_BaCu
-    prefab: {fileID: 11400000, guid: 656fdc4b89cd4deebb9103550e8be45b, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_ChangTrai
-    prefab: {fileID: 11400000, guid: 4e44e710f74c490b8f150d317f9b3474, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_Taybalo
-    prefab: {fileID: 11400000, guid: 88904aeda4a84f6a879f347b2f7adbf8, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_Khachnu
-    prefab: {fileID: 11400000, guid: d20e99c7141b448cb0e6961ae399faa3, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_Phuong
-    prefab: {fileID: 11400000, guid: 729825aa91de464ca3efe77f8357a058, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_BeTrai
-    prefab: {fileID: 11400000, guid: 0a2d73d8c75347cf8ad4d68384439761, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_BeGai
-    prefab: {fileID: 11400000, guid: b329a30256a8416ca5ae3e3681f3324b, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_OngCu
-    prefab: {fileID: 11400000, guid: 56973814c4524d3d8e010bd62440ee58, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_ThieuNu
-    prefab: {fileID: 11400000, guid: 0255f84447de4200a5e5ee10e085b079, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  - typeName: Audience_Banhang
-    prefab: {fileID: 11400000, guid: 153c8a7f58c44bd1af57e93d1406947e, type: 3}
-    weightsByStars:
-    - 50
-    - 40
-    - 30
-    - 20
-    - 10
-    - 5
-    baseTipChance: 0.35
-    minTipPercent: 0.2
-    maxTipPercent: 0.5
-  prewarmPerType: 3
---- !u!114 &880001039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 237fbb3ae50e43d59360ea38c08ff951, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.Pooling::CoinPoolManager
-  coinPrefab: {fileID: 3471503047350249907, guid: bb610b3cd0674232917a6cf7ebee6a2c, type: 3}
-  initialCapacity: 20
---- !u!114 &880001040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1433002664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f44d61a35cbe4c02ab049c1ffaa44872, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RoiRit.UI::UIManager
-  txtMoney: {fileID: 511603857}
-  txtIncomeRate: {fileID: 1162064418}
-  txtStarRating: {fileID: 1223166798}
-  txtStageTitle: {fileID: 1125201547}
-  imgStarsFill: {fileID: 1855096369}
-  imgProgressFill: {fileID: 1475850974}
-  txtProgressPercent: {fileID: 479904944}
-  btnPause: {fileID: 0}
-  modalBackdrop: {fileID: 0}
-  modalToHe: {fileID: 44142667}
-  modalPuppetRepair: {fileID: 2131767108}
-  modalStage: {fileID: 1105992979}
-  modalTicketBooth: {fileID: 293622869}
-  modalStaff: {fileID: 1911105923}
-  modalPause: {fileID: 1324315817}
-  toHeMiniGamePopup: {fileID: 44142667}
-  puppetRepairMiniGamePopup: {fileID: 2131767108}
-  btnDockTicket: {fileID: 0}
-  btnDockStage: {fileID: 0}
-  btnDockToHe: {fileID: 0}
-  btnDockRepair: {fileID: 0}
-  btnDockStaff: {fileID: 0}
-  baseShowDuration: 10
+  m_GameObject: {fileID: 990001014}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 705686596}
+  - {fileID: 2085838814}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

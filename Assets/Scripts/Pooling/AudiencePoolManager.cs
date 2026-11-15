@@ -17,7 +17,7 @@ namespace RoiRit.Pooling
         public float minTipPercent = 0.2f;
         public float maxTipPercent = 0.5f;
 
-        [HideInInspector] public ObjectPool<AudienceController> pool;
+        [System.NonSerialized] public ObjectPool<AudienceController> pool;
 
         public float GetWeight(int stars)
         {

@@ -13,7 +13,7 @@ namespace RoiRit.Animals
 
         private Vector3 startOrigin;
         private Vector3 targetPos;
-        private bool isMoving = false;
+        public bool isMoving { get; private set; } = false;
         private SpriteRenderer sr;
 
         private void Awake()

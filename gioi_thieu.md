@@ -131,11 +131,11 @@ Bạn không cần phải tự tay làm mãi một việc! Khi tích lũy đủ 
 
 Phiên bản mới đã **loại bỏ hoàn toàn 2 thanh menu tĩnh che kín hai bên màn hình**, thay thế bằng **Giao Diện Tương Tác Ngữ Cảnh (Contextual Popups)**:
 
-- 🚪 **Bấm Quầy Vé** (`Asset 1 (6)`): Mở cửa sổ nâng cấp 4 nhánh sân khấu (Sức chứa, Giá vé, Tốc độ, Chỗ diễn).
-- 🐉 **Bấm Quầy Tò He** (`Asset 1 (7)`): Mở cửa sổ theo dõi tồn kho tò he & chơi Mini-game Nặn Tò He.
-- 🪵 **Bấm Xưởng Rối** (`Asset 1 (9)`): Mở cửa sổ theo dõi độ bền rối nước & chơi Mini-game Sửa Rối.
-- 🌊 **Bấm Thủy Đình** (`PuppetStageSlót`): Mở cửa sổ thiết lập bục diễn, gắn/tháo con rối và xem hiệu ứng Combo vở diễn.
-- 🛍️ **Bấm Quầy Lưu Niệm** (`Asset 1 (10)`): Mở Sổ tay Thợ Nghề (thuê và nâng cấp 3 nghệ nhân).
+- 🚪 **Bấm Quầy Vé** (`Stall_TicketBooth`): Mở cửa sổ nâng cấp 4 nhánh sân khấu (Sức chứa, Giá vé, Tốc độ, Chỗ diễn).
+- 🐉 **Bấm Quầy Tò He** (`Stall_ToHe`): Mở cửa sổ theo dõi tồn kho tò he & chơi Mini-game Nặn Tò He.
+- 🪵 **Bấm Xưởng Rối** (`Workshop_PuppetRepair`): Mở cửa sổ theo dõi độ bền rối nước & chơi Mini-game Sửa Rối.
+- 🌊 **Bấm Thủy Đình** (`Stage_ThuyDinh`): Mở cửa sổ thiết lập bục diễn, gắn/tháo con rối và xem hiệu ứng Combo vở diễn.
+- 🛍️ **Bấm Quầy Lưu Niệm** (`Stall_Souvenir`): Mở Sổ tay Thợ Nghề (thuê và nâng cấp 3 nghệ nhân).
 - 📊 **Thanh HUD Đỉnh Màn Hình (Topbar)**: Tinh tế, gọn gàng, hiển thị số tiền hiện có, tốc độ thu nhập, cấp sao danh tiếng và thanh tiến trình buổi diễn.
 - 🧭 **Thanh Điều Hướng Đáy (Bottom Quick Dock)**: Gồm 5 nút tắt nhanh giúp người chơi mở ngay các bảng điều khiển kể cả khi đang zoom sát camera ở một góc khác.
 
@@ -171,6 +171,68 @@ Dự án đã được tái cấu trúc toàn diện theo các nguyên lý Clean
    - Quản lý trạng thái khán giả chặt chẽ: `Spawning` ➔ `Queuing` ➔ `BuyingTicket` ➔ `Entering` ➔ `Watching` ➔ `Tipping` ➔ `Exiting`.
 5. **Generic Singleton (`Singleton<T>`)**:
    - Khởi tạo an toàn, kiểm soát truy cập tập trung cho các hệ thống cốt lõi.
+
+---
+
+## 📁 8. Tổ Chức Cấu Trúc Dự Án & Hierarchy Chuẩn Mực
+
+Dự án đã được dọn dẹp sạch sẽ toàn bộ các thư mục lộn xộn (`New Folder`, `Khán giả`, `Minigame`, các file trôi nổi ngoài thư mục gốc), đồng thời thiết lập hệ thống thư mục và Hierarchy chuyên nghiệp theo chuẩn dự án Unity thương mại:
+
+### 8.1. Cấu Trúc Thư Mục Chuẩn (Project Layout)
+- 🎨 `Assets/Art/`: Toàn bộ sprite và đồ họa được phân loại chi tiết theo ngữ cảnh:
+  - `Backgrounds/`: Nền cỏ, hình ảnh ao làng, texture môi trường.
+  - `Buildings/`: Các công trình (Thủy đình, Quầy vé, Gian hàng tò he, Xưởng sửa rối, Quầy lưu niệm).
+  - `Environment/`: Cây cối, rào tre, khóm trúc, cổng làng.
+  - `Minigames/`: Đồ họa cho các mini-game (bột nặn, khớp gỗ, dụng cụ gọt giũa).
+  - `Puppets/`: Sprites các nhân vật múa rối nước.
+  - `UI/`: Khung bảng, nút bấm, biểu tượng icon, thẻ bài.
+- 🎬 `Assets/Animations/`: Chứa tất cả Animation Clips và Animator Controllers chuẩn 2D Sprite.
+- 🎵 `Assets/Audio/`: File âm thanh nhạc nền (BGM) và hiệu ứng (SFX).
+- 📜 `Assets/Data/`: ScriptableObjects cấu hình dữ liệu con rối (`Data_*.asset`).
+- 📦 `Assets/Prefabs/`: Prefab chuẩn cho Khán giả (`Audience`), Sân khấu, Môi trường, UI và Minigame.
+- 🗺️ `Assets/Scenes/`: Chứa scene chính `Play.unity` và scene gốc `Main.unity`.
+- 💻 `Assets/Scripts/`: Mã nguồn C# phân nhóm mạch lạc theo Domain-Driven Design:
+  - `Animals/`: Hành vi di chuyển tự do của vật nuôi trong làng.
+  - `Audience/`: Bộ điều khiển trạng thái, hành vi và di chuyển của khán giả.
+  - `Audio/`: Quản lý phát nhạc và âm thanh.
+  - `Core/`: Các hệ thống cốt lõi, Singleton generic, Event Bus.
+  - `Effects/`: Hiệu ứng đồ họa, xoay nút, di chuyển mây bóng râm.
+  - `Legacy/`: Chứa các script nguyên bản cũ được bảo lưu trong namespace riêng biệt (`RoiRit.Legacy`).
+  - `Managers/`: Toàn bộ 10 hệ thống quản lý game (Economy, Show, Workshop, Staff, StageUpgrade, PuppetStage, FloatingText...).
+  - `Minigames/`: Logic mini-game nặn tò he và sửa chữa rối.
+  - `Pooling/`: Các bộ điều khiển Generic Object Pooling.
+  - `Puppets/`: Cấu trúc dữ liệu và điều khiển các con rối nước.
+  - `UI/`: Các bảng giao diện tương tác, thanh HUD và menu.
+  - `World/`: Tương tác chạm vào các công trình thế giới và bóng mây trôi.
+- ⚙️ `Assets/Settings/`: Cấu hình URP 2D Render Pipeline.
+
+### 8.2. Bố Cục Hierarchy Scene `Play.unity` (8 Nhóm Root Khoa Học)
+Hierarchy của scene `Play.unity` đã được tổ chức lại thành 8 danh mục root rõ ràng, đánh dấu bằng header trực quan tại tọa độ gốc `(0, 0, 0)`:
+
+1. `--- [MANAGERS] ---`:
+   - Chứa `GameManager` tập trung toàn bộ 10 hệ thống cốt lõi (`EconomyManager`, `ShowManager`, `PuppetStageManager`, `WorkshopManager`, `StaffManager`, `StageUpgradeManager`, `AudiencePoolManager`, `CoinPoolManager`, `FloatingTextManager`, `UIManager`).
+2. `--- [CAMERAS & LIGHTING] ---`:
+   - `Main Camera` tích hợp `CameraPanningController` và `AudioListener`.
+3. `--- [WORLD & SCENERY] ---`:
+   - `World_Root`: Nền cỏ, bờ ao, khóm trúc, rặng liễu, rào chắn.
+   - Các vùng sinh bóng mây trôi `Cloud_Zone_Area`.
+4. `--- [BUILDINGS & STALLS] ---`:
+   - `Stage_ThuyDinh`: Sân khấu múa rối nước cùng 6 bục diễn (`Slot_01` ➔ `Slot_06`).
+   - `Stall_TicketBooth`: Quầy vé đón khách.
+   - `Stall_ToHe`: Gian hàng tò he làng nghề.
+   - `Workshop_PuppetRepair`: Xưởng đục và bảo trì con rối.
+   - `Stall_Souvenir`: Quầy lưu niệm văn hóa làng quê.
+5. `--- [WAYPOINTS & GATES] ---`:
+   - Các điểm mốc điều hướng AI khán giả: `Waypoint_SpawnPoint`, `Waypoint_TicketCounter`, `Gate_Entrance`, `Gate_Exit`.
+6. `--- [ANIMALS] ---`:
+   - Chú chó vàng vẫy đuôi (`Animal_ChoVang`) và chú gà trống gáy sáng (`Animal_GaTrong`).
+7. `--- [UI & HUD CANVAS] ---`:
+   - `Canvas_GamePlay`: HUD Topbar, Dock nút nhanh, các Popup tương tác công trình.
+   - `Canvas_MainMenu`: Giao diện mở đầu trò chơi.
+   - `Canvas_LoadingScreen`: Màn hình chờ.
+   - `EventSystem`: Xử lý input sự kiện UI.
+8. `--- [AUDIO] ---`:
+   - Hệ thống phát nhạc nền lễ hội làng và âm thanh tương tác.
 
 ---
 
