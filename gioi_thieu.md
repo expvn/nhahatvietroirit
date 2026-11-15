@@ -250,7 +250,7 @@ Hierarchy của scene `Play.unity` đã được tổ chức lại thành 8 danh
 - **Nguồn Video**: Video gốc `gemini_generated_video_0b23461f.mp4` được giải mã và phân tích chu kỳ tuần hoàn gợn sóng/cờ bay (chu kỳ ~2.2s).
 - **Tách 16 Frame Trong Suốt Chuẩn**:
   - Trích xuất 16 frame đại diện (`Stage_Theater_00.png` ➔ `Stage_Theater_15.png`) lưu tại `Assets/Animations/Environment/Stage_Theater/`.
-  - Áp dụng thuật toán biên flood-fill khử màu trắng chroma key kết hợp làm mềm viền (feathering), giữ lại nguyên vẹn các chi tiết phức tạp như hoa sen trắng, đèn lồng ngũ sắc và nhạc cụ truyền thống.
+  - Áp dụng thuật toán phân tích thành phần liên thông (Connected Components) kết hợp khử viền màu (De-fringing & Unmixing Alpha), loại bỏ triệt để 100% các mảng nền trắng bọc kín bên trong khung đèn lồng, kẽ cờ lễ hội, dải lụa buồng trò và chân đế rạp thủy đình mà không làm suy hao màu sắc hay chi tiết kiến trúc.
 - **Animation Clip & Controller**:
   - `Stage_Theater_Anim.anim`: Chạy vòng lặp 16 frame ở tần số 8 fps (chu kỳ 2.0s) tạo cảm giác nước dập dềnh và cờ bay tự nhiên.
   - `Stage_Theater_Controller.controller`: Điều khiển trạng thái mặc định của Thủy Đình.
