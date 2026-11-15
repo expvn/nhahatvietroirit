@@ -229,7 +229,7 @@ Hierarchy của scene `Play.unity` đã được tổ chức lại thành 8 danh
    - `Stall_Souvenir`: Quầy lưu niệm văn hóa làng quê.
 5. `--- [WAYPOINTS & GATES] ---`:
    - Các điểm mốc điều hướng AI khán giả: `Waypoint_SpawnPoint`, `Waypoint_TicketCounter`, `Gate_Entrance`, `Gate_Exit`.
-   - `Audience_Village_Live`: Nhóm khán giả 2D Sprite sống động hoạt động trực tiếp trong làng tại các khu vực quầy vé, quán tò he, bờ ao ngắm rối và quầy lưu niệm.
+   - `Audience_Village_Live`: Nhóm 10 khán giả 2D Sprite sống động hoạt động trực tiếp trong làng gồm đầy đủ 10 loại nhân vật trong project: Bà cụ (`Audience_BaCu`), Bé gái (`Audience_BeGai`), Bé trai (`Audience_BeTrai`), Chàng trai (`Audience_ChangTrai`), Thiếu nữ (`Audience_ThieuNu`), Khách nữ (`Audience_Khachnu`), Ông cụ (`Audience_OngCu`), Phú ông (`Audience_Phuong`), Tây ba lô (`Audience_Taybalo`), Bà bán hàng (`Audience_Banhang`).
 6. `--- [ANIMALS] ---`:
    - Chú chó vàng vẫy đuôi (`Animal_ChoVang`, scale 40) và chú gà trống gáy sáng (`Animal_GaTrong`, scale 35).
 7. `--- [UI & HUD CANVAS] ---`:
