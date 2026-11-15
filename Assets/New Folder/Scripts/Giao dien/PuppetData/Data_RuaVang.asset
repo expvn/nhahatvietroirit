@@ -21,7 +21,7 @@ MonoBehaviour:
   puppetIcon: {fileID: 0}
   avatar: {fileID: 0}
   puppetCropMaterial: {fileID: 2100000, guid: 36b81c65954c66e4890a09807f2f5b15, type: 2}
-  puppetPrefab: {fileID: 0}
+  puppetPrefab: {fileID: 100000, guid: db51ac2903f64e5eb13b3668c0161b54, type: 3}
   isUnlocked: 0
   isEquipped: 0
   unlockPrice: 1200000

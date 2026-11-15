@@ -1,0 +1,177 @@
+# 🎭 Nhà Hát Việt Rối Rít - Sổ Tay Hướng Dẫn & Giới Thiệu Trò Chơi
+
+---
+
+## 📌 1. Tổng Quan Trò Chơi (Game Overview)
+
+**"Nhà Hát Việt Rối Rít"** là tựa game mô phỏng quản lý nhà hát dân gian (Tycoon / Idle Simulation) kết hợp các mini-game truyền thống, lấy cảm hứng sâu sắc từ văn hóa dân gian Việt Nam, đặc biệt là nghệ thuật **Múa rối nước Bắc Bộ** và nghề nặn **Tò he Xuân La**.
+
+Trong game, bạn vào vai người quản lý khu thủy đình của một làng quê thanh bình. Nhiệm vụ của bạn là xây dựng, nâng cấp cơ sở vật chất, sắp xếp các con rối nước biểu diễn theo các tích trò nổi tiếng, đón tiếp các đoàn khán giả trong và ngoài nước, đồng thời duy trì và phát triển các gian hàng làng nghề truyền thống.
+
+---
+
+## 🌾 2. Bối Cảnh & Không Gian Nghệ Thuật Dân Gian
+
+Không gian trong game được tái hiện đậm chất làng quê đồng bằng Bắc Bộ:
+- **Thủy Đình Cổ Kính**: Sân khấu múa rối nước nằm giữa lòng ao làng với mái ngói cong, rèm mây che buồng trò và làn nước lăn tăn gợn sóng.
+- **Quầy Vé Cổng Làng**: Nơi đón tiếp từng đoàn khách thập phương đến trẩy hội.
+- **Gian Hàng Tò He**: Nơi lưu giữ nét đẹp tinh hoa từ bột gạo ngũ sắc của làng nghề Tò he Xuân La.
+- **Xưởng Mộc Rối Nước**: Nơi bảo trì, đục đẽo và tô sơn lại các con rối gỗ sung ngâm nước sau mỗi buổi diễn.
+- **Gian Hàng Quà Lưu Niệm**: Bán các món quà truyền thống (quạt nan, nón lá, rối gỗ mini) cho du khách.
+- **Động Vật Thân Thuộc**: Chú chó vàng tung tăng vẫy đuôi bên hiên nhà và chú gà trống gáy sáng đầu ngõ tạo nên không khí hội làng sinh động.
+
+---
+
+## 🔄 3. Vòng Lặp Trò Chơi (Core Gameplay Loop)
+
+```
+       [ Khán Giả Đến Cổng Làng ]
+                   │
+                   ▼
+       [ Mua Vé Tại Quầy Vé ] ───► (Thu Tiền Vé)
+                   │
+                   ▼
+     [ Vào Khán Đài Thủy Đình ]
+                   │
+                   ▼
+     [ Thưởng Thức Kịch Rối Nước ]
+        │                       │
+        ▼                       ▼
+  [ Ném Tiền Tip ]      [ Mua Tò He & Lưu Niệm ]
+        │                       │
+        ▼                       ▼
+ (Di chuột nhặt tiền)     (Doanh thu dịch vụ)
+        │                       │
+        └───────────┬───────────┘
+                    ▼
+          [ Tái Đầu Tư Lợi Nhuận ]
+  ┌─────────────────┴─────────────────┐
+  ▼                                   ▼
+[ Nâng Cấp Sân Khấu / Mở Rộng ]   [ Mua Rối & Kích Hoạt Combo ]
+```
+
+1. **Đón khách & Bán vé**: Khán giả xuất hiện tại cổng làng (`SpawnPoint`), di chuyển đến Quầy vé để mua vé. Mỗi lượt mua vé cộng trực tiếp tiền vào quỹ nhà hát.
+2. **Khán đài Thủy đình**: Khán giả sau khi soát vé sẽ vào vị trí quanh bờ ao, hào hứng theo dõi các con rối biểu diễn dưới nước.
+3. **Tiền Tip (Tiền thưởng)**: Khán giả thích thú sẽ ném tiền tip ra sân. Người chơi rê chuột qua các đồng xu để thu lượm.
+   > [!WARNING]
+   > **Cơ chế rủi ro**: Nếu trên sân xuất hiện quá 10 đồng xu mà bạn không nhặt kịp, các đồng xu mới rơi sẽ bị trôi mất hoặc bị trừ phạt! Hãy chú ý thu tiền đều đặn.
+4. **Bán Tò He & Đồ Lưu Niệm**: Khán giả đang xem diễn sẽ tiêu thụ tò he tại gian hàng và mua quà lưu niệm, tạo nguồn thu thụ động rất lớn.
+5. **Bảo dưỡng rối**: Rối nước diễn liên tục 5 phút sẽ bị ngấm nước, hỏng hóc và giảm doanh thu. Cần đưa vào xưởng sửa chữa kịp thời!
+6. **Mở rộng & Nâng sao**: Nâng cấp đủ 4 nhánh để tăng sao danh tiếng (0 ⭐ đến 5 ⭐), mở khóa thêm nhiều loại khán giả cao cấp (Tây ba lô, Phú ông...).
+
+---
+
+## 🏢 4. Các Hệ Thống & Cơ Chế Chuyên Sâu
+
+### 4.1. Hệ Thống 4 Nhánh Nâng Cấp Sân Khấu (Stage Upgrades)
+
+| Nhánh Nâng Cấp | Tác Dụng Trong Game | Chỉ Số Cấp Độ (Level 1 ➔ 10) |
+| :--- | :--- | :--- |
+| **1. Lượt Khách (Capacity)** | Tăng sức chứa tối đa khán giả trong khu vực khán đài xem múa rối. | Từ 5 khách ➔ 100 khách |
+| **2. Giá Vé (Ticket Price)** | Tăng giá vé vào cửa, nâng cao trực tiếp doanh thu mỗi lượt khách. | Từ 1.000đ ➔ 25.000đ |
+| **3. Tốc Độ (Service Speed)** | Giảm thời gian soát vé tại quầy, tránh tình trạng khách ùn ứ dài hàng. | Từ 0.80s ➔ 0.25s / khách |
+| **4. Chỗ Diễn (Stage Slots)** | Mở khóa thêm bục diễn trên mặt nước (tối đa 6 bục diễn). | Từ 1 bục ➔ 6 bục diễn |
+
+- **Bậc Sao Danh Tiếng (0 - 5 Sao)**:
+  - 0 Sao: Hội làng sơ khai (đón trẻ em, bà cụ).
+  - 1 - 2 Sao: Làng nghề nhộn nhịp (đón thanh niên, thiếu nữ, bà bán hàng).
+  - 3 - 4 Sao: Điểm hẹn văn hóa (đón khách ngoại quốc - Tây ba lô, khách nữ du lịch).
+  - 5 Sao: Nhà hát danh trấn (đón Phú ông với mức tip cực khủng).
+
+---
+
+### 4.2. Hệ Thống Nhân Vật Rối & Bộ Combo Vở Diễn
+
+Game sở hữu 6 nhân vật rối nước truyền thống, được hoạt họa chi tiết bằng Sprite 2D mượt mà:
+
+1. **Chú Tễu**: Nhân vật biểu tượng, bụng tròn, tay vẫy, miệng cười tươi mở màn cho hội làng.
+2. **Vua Lê Lợi**: Tái hiện tích truyện trao trả gươm báu thần cho Rùa Vàng.
+3. **Con Trâu**: Hình ảnh thân thương của đồng quê "con trâu là đầu cơ nghiệp".
+4. **Rùa Vàng (Kim Quy)**: Thần kim quy rẽ sóng nổi lên giữa hồ.
+5. **Cô Gái Nông Thôn**: Duyên dáng trong tà áo tứ thân bên dòng nước.
+6. **Cô Tiên**: Bay lượn mềm mại trong vũ điệu Tiên Sa.
+
+#### 🔥 Kích Hoạt Combo Tích Trò:
+Khi bạn bố trí các nhân vật cùng một vở diễn lên sân khấu cùng lúc, hiệu ứng Combo sẽ tự động kích hoạt:
+- **Combo "Làng Quê"** *(Chú Tễu + Con Trâu + Cô Gái)*:
+  - 💰 `+25% Giá vé` | 🍀 `+15% Tỷ lệ ném tip` | 👥 `+2 Sức chứa khán giả`
+- **Combo "Sự Tích Hồ Gươm"** *(Vua Lê Lợi + Rùa Vàng)*:
+  - 💰 `+40% Giá vé` | 🍀 `+20% Tỷ lệ ném tip` | 👥 `+4 Sức chứa khán giả`
+- **Combo "Tứ Linh / Tiên Cảnh"** *(Cô Tiên + Rùa Vàng + Vua Lê Lợi)*:
+  - 💰 `+50% Giá vé` | 🍀 `+25% Tỷ lệ ném tip` | 👥 `+5 Sức chứa khán giả`
+
+---
+
+### 4.3. Quầy Tò He & Mini-game Nghệ Nhân Nặn Tò He
+
+- **Cơ chế tiêu thụ**: Tò he được bán tự động cho khán giả trong khán đài. Càng đông khách, tốc độ bán tò he càng nhanh (chu kỳ từ 300s rút ngắn xuống tối đa 60s).
+- **Phần thưởng**: Mỗi đợt bán hết tò he thu về khoản tiền lớn tính theo % giá vé.
+- **Mini-game**: Nhấp vào quầy Tò he để tự tay nặn mẻ mới: tham gia mini-game ghép tranh dân gian để nhận ngay **20.000đ** tiền thưởng nóng và làm đầy kho tò he 100%!
+
+---
+
+### 4.4. Xưởng Rối Nước & Mini-game Đục Rối - Phục Hồi Độ Bền
+
+- **Độ bền con rối**: Dưới tác động ngâm nước liên tục, sau **300 giây (5 phút)**, con rối sẽ bị hỏng hóc.
+- **Debuff khi hỏng**: Sân khấu bị giảm **50% doanh thu** và khán giả phàn nàn.
+- **Khắc phục**: Nhấp vào Xưởng rối để khởi động mini-game sửa chữa (ghép khớp gỗ, gọt giũa và sơn phết lại) để phục hồi 100% độ bền cho đoàn rối.
+
+---
+
+### 4.5. Sổ Tay Thợ Nghề & Tự Động Hóa (Staff Handbook)
+
+Bạn không cần phải tự tay làm mãi một việc! Khi tích lũy đủ tài chính, bạn có thể thuê các nghệ nhân:
+1. **Bà Cụ Tò He**: Tự động nhào bột và nặn tò he khi kho gần cạn. Cấp càng cao, tốc độ làm tò he càng nhanh.
+2. **Bác Thợ Mộc Sửa Rối**: Tự động sửa chữa con rối ngay khi phát hiện hỏng hóc, giúp sân khấu luôn diễn liên tục không bị gián đoạn.
+3. **Cô Bán Quà Lưu Niệm**: Bán quạt, nón lá, túi thổ cẩm theo từng đợt định kỳ (từ 30s rút ngắn xuống 10s/đợt), mang lại thêm 10% - 35% giá vé từ mỗi khách.
+
+---
+
+## 🎨 5. Bố Cục Giao Diện Mới (Modern Contextual UI)
+
+Phiên bản mới đã **loại bỏ hoàn toàn 2 thanh menu tĩnh che kín hai bên màn hình**, thay thế bằng **Giao Diện Tương Tác Ngữ Cảnh (Contextual Popups)**:
+
+- 🚪 **Bấm Quầy Vé** (`Asset 1 (6)`): Mở cửa sổ nâng cấp 4 nhánh sân khấu (Sức chứa, Giá vé, Tốc độ, Chỗ diễn).
+- 🐉 **Bấm Quầy Tò He** (`Asset 1 (7)`): Mở cửa sổ theo dõi tồn kho tò he & chơi Mini-game Nặn Tò He.
+- 🪵 **Bấm Xưởng Rối** (`Asset 1 (9)`): Mở cửa sổ theo dõi độ bền rối nước & chơi Mini-game Sửa Rối.
+- 🌊 **Bấm Thủy Đình** (`PuppetStageSlót`): Mở cửa sổ thiết lập bục diễn, gắn/tháo con rối và xem hiệu ứng Combo vở diễn.
+- 🛍️ **Bấm Quầy Lưu Niệm** (`Asset 1 (10)`): Mở Sổ tay Thợ Nghề (thuê và nâng cấp 3 nghệ nhân).
+- 📊 **Thanh HUD Đỉnh Màn Hình (Topbar)**: Tinh tế, gọn gàng, hiển thị số tiền hiện có, tốc độ thu nhập, cấp sao danh tiếng và thanh tiến trình buổi diễn.
+- 🧭 **Thanh Điều Hướng Đáy (Bottom Quick Dock)**: Gồm 5 nút tắt nhanh giúp người chơi mở ngay các bảng điều khiển kể cả khi đang zoom sát camera ở một góc khác.
+
+---
+
+## 🎮 6. Hướng Dẫn Điều Khiển (Controls Guide)
+
+| Thao Tác | Phím / Chuột | Tác Dụng |
+| :--- | :--- | :--- |
+| **Di Chuyển Camera (Pan)** | Phím `W`, `A`, `S`, `D` hoặc `Phím Mũi Tên` | Lướt xem toàn bộ khung cảnh làng quê |
+| **Kéo Thả Bản Đồ** | `Giữ Chuột Phải` và kéo chuột | Kéo màn hình mượt mà tự do |
+| **Phóng To / Thu Nhỏ** | `Cuộn Chuột Giữa (Scroll Wheel)` | Zoom cận cảnh ngắm nhân vật hoặc zoom toàn cảnh |
+| **Thu Lượm Tiền Tip** | `Di Chuột Qua Đồng Xu (Hover)` | Tự động nhặt tiền ném thưởng vào tài khoản |
+| **Mở Bảng Thiết Lập** | `Nhấp Chuột Trái` vào công trình tương ứng | Mở cửa sổ chức năng của công trình đó |
+| **Đóng Bảng Cửa Sổ** | Nhấp nút `[X]` hoặc nhấp vào vùng nền mờ | Đóng cửa sổ đang mở để quay lại trò chơi |
+
+---
+
+## ⚙️ 7. Kiến Trúc Kỹ Thuật Mới & Tối Ưu Hóa (Clean Architecture)
+
+Dự án đã được tái cấu trúc toàn diện theo các nguyên lý Clean Code và Design Patterns chuẩn mực:
+
+1. **Loại bỏ 100% VideoPlayer & Chuyển Sang 2D Sprite Animation**:
+   - Trước đây: Game chạy các video MP4 trên 3D Quads với ChromaKey Shader, gây tiêu tốn cực lớn tài nguyên CPU/GPU, dễ lệch khung hình và lag UI.
+   - Hiện tại: Tất cả 18 nhân vật và cảnh quan (10 khán giả, 6 con rối, 2 con thú, mặt hồ) đã được tách frame thành các chuỗi Sprite PNG trong suốt và điều khiển bằng `Animator` + `SpriteRenderer` chuẩn Unity. Hiệu năng tăng vọt, mượt mà ở 60 FPS ổn định.
+2. **Object Pooling Pattern**:
+   - `AudiencePoolManager`: Tái sử dụng toàn bộ 10 loại khán giả xuất hiện liên tục trong làng, không còn hiện tượng Garbage Collection (GC Alloc) do Instantiate/Destroy liên tục.
+   - `CoinPoolManager`: Tái sử dụng đồng xu tiền tip.
+   - `FloatingTextManager`: Tái sử dụng chữ số sát thương / tiền thưởng bay lên.
+3. **Observer Pattern & Event Aggregator (`GameEvents`)**:
+   - Decouple hoàn toàn giữa các Manager xử lý Logic (`EconomyManager`, `ShowManager`, `PuppetStageManager`...) và Hệ thống Giao diện (`UIManager`, các Panel). Khi số dư tiền hoặc độ bền thay đổi, Event kích hoạt độc lập, loại bỏ triệt để phụ thuộc chéo.
+4. **State Machine (`AudienceController`)**:
+   - Quản lý trạng thái khán giả chặt chẽ: `Spawning` ➔ `Queuing` ➔ `BuyingTicket` ➔ `Entering` ➔ `Watching` ➔ `Tipping` ➔ `Exiting`.
+5. **Generic Singleton (`Singleton<T>`)**:
+   - Khởi tạo an toàn, kiểm soát truy cập tập trung cho các hệ thống cốt lõi.
+
+---
+
+*Chúc bạn có những giây phút thư giãn tuyệt vời và đưa nghệ thuật Múa Rối Nước Việt Nam vươn xa cùng **Nhà Hát Việt Rối Rít**!* 🌟🎭
