@@ -242,4 +242,70 @@ Hierarchy của scene `Play.unity` đã được tổ chức lại thành 8 danh
 
 ---
 
+## ⛩️ 9. Hệ Thống Hoạt Họa Rạp Hát Múa Rối Nước (Thủy Đình) & Kiến Trúc Sắp Xếp Trục X/Y Theo Pivot (Y-Depth Sorting)
+
+Để giải quyết triệt để vấn đề thiếu hụt hình ảnh Thủy Đình và lỗi hiển thị đè lớp (z-sorting) giữa các thực thể 2D, hệ thống đã được tái cấu trúc toàn diện:
+
+### 9.1. Tách Frame Video & Hoạt Họa Rạp Hát Thủy Đình (Stage Theater Animation)
+- **Nguồn Video**: Video gốc `gemini_generated_video_0b23461f.mp4` được giải mã và phân tích chu kỳ tuần hoàn gợn sóng/cờ bay (chu kỳ ~2.2s).
+- **Tách 16 Frame Trong Suốt Chuẩn**:
+  - Trích xuất 16 frame đại diện (`Stage_Theater_00.png` ➔ `Stage_Theater_15.png`) lưu tại `Assets/Animations/Environment/Stage_Theater/`.
+  - Áp dụng thuật toán biên flood-fill khử màu trắng chroma key kết hợp làm mềm viền (feathering), giữ lại nguyên vẹn các chi tiết phức tạp như hoa sen trắng, đèn lồng ngũ sắc và nhạc cụ truyền thống.
+- **Animation Clip & Controller**:
+  - `Stage_Theater_Anim.anim`: Chạy vòng lặp 16 frame ở tần số 8 fps (chu kỳ 2.0s) tạo cảm giác nước dập dềnh và cờ bay tự nhiên.
+  - `Stage_Theater_Controller.controller`: Điều khiển trạng thái mặc định của Thủy Đình.
+- **Bố Trí Vào Cảnh `Play.unity`**:
+  - Đối tượng `Stage_ThuyDinh` được đặt chính xác tại tọa độ thế giới `(X: -5.4, Y: 3506.8, Z: 0)`.
+  - Đối tượng con `Stage_Theater_Visual` mang `SpriteRenderer` kích thước thực `1888 x 1062` units (tỉ lệ scale 147.5 ở PPU 100), bao trùm toàn bộ lòng ao biểu diễn.
+  - Tích hợp `BoxCollider2D` trigger `1888 x 1060` và script `WorldInteractable (FacilityType.WaterStage)` cho phép người chơi bấm vào bất kỳ đâu trên Thủy Đình để mở bảng thiết lập con rối.
+
+---
+
+### 9.2. Sắp Xếp Lưới Trục X - Y Cân Xứng (X/Y Coordinate Alignment)
+Các vị trí biểu diễn trên sân khấu nước đã được căn chỉnh thành lưới 2 hàng đối xứng hoàn hảo:
+- **Hàng sau (Row 1 - Bắc)**:
+  - `Slot_01`: `(X: -300, Y: 3450, Z: -1)` - Biểu diễn `Puppet_ChuTeu`
+  - `Slot_02`: `(X: 0, Y: 3450, Z: -1)` - Biểu diễn `Puppet_VuaLeLoi`
+  - `Slot_03`: `(X: 300, Y: 3450, Z: -1)` - Biểu diễn `Puppet_ConTrau`
+- **Hàng trước (Row 2 - Nam)**:
+  - `Slot_04`: `(X: -300, Y: 3320, Z: -1)` - Biểu diễn `Puppet_RuaVang`
+  - `Slot_05`: `(X: 0, Y: 3320, Z: -1)` - Biểu diễn `Puppet_CoGai`
+  - `Slot_06`: `(X: 300, Y: 3320, Z: -1)` - Biểu diễn `Puppet_CoTien`
+
+Cả 6 con rối đều nổi múa trực tiếp trong lòng ao nước của rạp hát Thủy Đình, không còn tình trạng lệch tọa độ hay trôi ra bãi cỏ.
+
+---
+
+### 9.3. Kiến Trúc Order Theo Pivot Đối Tượng (Y-Axis Pivot Depth Sorting)
+Trong phối cảnh 2D Top-down / Isometric, quy tắc thị giác bất biến là: **Đối tượng ở càng xa (phía Bắc / Y cao hơn) phải vẽ trước và nằm phía sau đối tượng ở gần hơn (phía Nam / Y thấp hơn)**. Hệ thống đã triển khai giải pháp đồng bộ 4 lớp:
+
+1. **Cấu Hình Pipeline Render (URP 2D & GraphicsSettings)**:
+   - `m_TransparencySortMode: 3` (CustomAxis)
+   - `m_TransparencySortAxis: {x: 0, y: 1, z: 0}`
+   - Hệ thống tự động phân loại chiều sâu theo tọa độ Y của Pivot điểm tiếp đất.
+2. **Chuẩn Hóa Pivot Trên 216 Sprite Meta Files**:
+   - Khán giả (`Audience`): Pivot đặt tại vị trí bàn chân `(x: 0.5, y: 0.25)`.
+   - Con rối (`Puppets`): Pivot đặt tại ngấn nước tiếp giáp `(x: 0.5, y: 0.15)`.
+   - Vật nuôi (`Animals`): Pivot đặt tại chân chạm đất `(x: 0.5, y: 0.0)`.
+   - Công trình (`Buildings`): Pivot đặt tại mép đáy chân móng `(x: 0.5, y: 0.0)`.
+   - Thiết lập `m_SpriteSortPoint: 1` (Pivot) trên 100% các `SpriteRenderer` trong scene và prefab.
+3. **Công Thức Tính Toán Thứ Tự Hiển Thị (`sortingOrder`)**:
+   $$\text{sortingOrder} = 5000 - \text{RoundToInt}(Y_{\text{pivot}})$$
+   - Nền cỏ & Ao nước (`Asset 1`, `Mat ho`): `Order = 0 ➔ 1` (Luôn ở dưới cùng).
+   - Rạp Thủy Đình (`Stage_Theater_Visual`, $Y = 3507$): `Order = 1400`
+   - Rối nước Hàng 1 ($Y = 3450$): `Order = 1550` (Nổi phía trước phông nền Thủy Đình).
+   - Rối nước Hàng 2 ($Y = 3320$): `Order = 1680` (Nổi phía trước Hàng 1).
+   - Quầy Vé ($Y = 2655$): `Order = 2345`
+   - Khán giả khu soát vé ($Y = 2620 \rightarrow 2500$): `Order = 2380 ➔ 2500`
+   - Động vật làng ($Y = 2350, 2200$): `Order = 2650, 2800`
+   - Quầy Tò He ($Y = 2057$): `Order = 2943`
+   - Quầy Lưu Niệm ($Y = 1997$): `Order = 3003`
+   - Xưởng Sửa Rối ($Y = 1618$): `Order = 3382`
+   - Khán giả cổng làng ($Y = 1600$): `Order = 3400`
+   - Hiệu ứng rớt tiền & vé (`TipCoin`, `TicketPop`): `Order = 5000 - Y + 10` (Luôn hiển thị nổi bật trên mặt đất phía trước nhân vật).
+4. **Cơ Chế Dynamic Y-Sorting Theo Thời Gian Thực (`DynamicYSorter.cs`)**:
+   - Script `DynamicYSorter` (hoặc logic tích hợp trong `AudienceController` và `AnimalWander`) tự động tính toán lại `sortingOrder` mỗi khi đối tượng bước đi. Khán giả đi vòng qua sau quầy vé sẽ tự động lặn sau mái quầy vé, khi bước xuống trước sân sẽ lập tức hiển thị đè lên trước quầy vé một cách mượt mà và tự nhiên.
+
+---
+
 *Chúc bạn có những giây phút thư giãn tuyệt vời và đưa nghệ thuật Múa Rối Nước Việt Nam vươn xa cùng **Nhà Hát Việt Rối Rít**!* 🌟🎭

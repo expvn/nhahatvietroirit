@@ -62,6 +62,11 @@ namespace RoiRit.Audience
         {
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                spriteRenderer.sortingOrder = 5000 - Mathf.RoundToInt(transform.position.y);
+            }
         }
 
         public void Initialize(ShowManager mgr, Collider2D area, Transform counter, 
@@ -105,6 +110,9 @@ namespace RoiRit.Audience
                         spriteRenderer.flipX = false;
                     else if (target.x < transform.position.x - 0.1f)
                         spriteRenderer.flipX = true;
+
+                    // Dynamically sort by pivot Y
+                    spriteRenderer.sortingOrder = 5000 - Mathf.RoundToInt(transform.position.y);
                 }
 
                 if (Vector2.Distance(transform.position, target) < 2f)

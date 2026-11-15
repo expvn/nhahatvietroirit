@@ -29,7 +29,7 @@ namespace RoiRit.Effects
                 Color c = sr.color;
                 c.a = 1f;
                 sr.color = c;
-                sr.sortingOrder = 60;
+                sr.sortingOrder = 5000 - Mathf.RoundToInt(originPos.y) + 20;
             }
 
             if (activeRoutine != null) StopCoroutine(activeRoutine);

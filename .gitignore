@@ -12,6 +12,9 @@
 # Assets Lỗi backup folder (outside standard Assets)
 /Assets Lỗi/
 
+# Scratch temporary scripts
+scratch/
+
 # Visual Studio / Rider / VS Code cache and project files
 .vscode/
 .vs/

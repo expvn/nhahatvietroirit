@@ -31,9 +31,13 @@ namespace RoiRit.Puppets
                     for (int i = 0; i < mount.childCount; i++)
                     {
                         var child = mount.GetChild(i);
-                        if (child.GetComponent<SpriteRenderer>() != null)
+                        var sr = child.GetComponent<SpriteRenderer>();
+                        if (sr != null)
                         {
                             spawnedPuppetInstance = child.gameObject;
+                            sr.sortingLayerName = sortingLayerName;
+                            sr.sortingOrder = sortingOrder > 0 ? sortingOrder : (5000 - Mathf.RoundToInt(transform.position.y));
+                            sr.spriteSortPoint = SpriteSortPoint.Pivot;
                             break;
                         }
                     }
@@ -85,6 +89,8 @@ namespace RoiRit.Puppets
                 Destroy(spawnedPuppetInstance);
             }
 
+            int targetOrder = sortingOrder > 0 ? sortingOrder : (5000 - Mathf.RoundToInt(transform.position.y));
+
             // Create puppet GameObject with SpriteRenderer & Animator
             if (data.puppetPrefab != null)
             {
@@ -94,6 +100,14 @@ namespace RoiRit.Puppets
                 if (spawnedPuppetInstance.transform.localScale == Vector3.one)
                 {
                     spawnedPuppetInstance.transform.localScale = new Vector3(60f, 60f, 1f);
+                }
+
+                var sr = spawnedPuppetInstance.GetComponentInChildren<SpriteRenderer>();
+                if (sr != null)
+                {
+                    sr.sortingLayerName = sortingLayerName;
+                    sr.sortingOrder = targetOrder;
+                    sr.spriteSortPoint = SpriteSortPoint.Pivot;
                 }
             }
             else
@@ -105,7 +119,8 @@ namespace RoiRit.Puppets
 
                 SpriteRenderer sr = spawnedPuppetInstance.AddComponent<SpriteRenderer>();
                 sr.sortingLayerName = sortingLayerName;
-                sr.sortingOrder = sortingOrder;
+                sr.sortingOrder = targetOrder;
+                sr.spriteSortPoint = SpriteSortPoint.Pivot;
 
                 if (data.puppetAvatar != null)
                 {
