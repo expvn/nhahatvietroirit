@@ -158,9 +158,13 @@ Phiên bản mới đã **loại bỏ hoàn toàn 2 thanh menu tĩnh che kín ha
 
 Dự án đã được tái cấu trúc toàn diện theo các nguyên lý Clean Code và Design Patterns chuẩn mực:
 
-1. **Loại bỏ 100% VideoPlayer & Chuyển Sang 2D Sprite Animation**:
+1. **Loại bỏ 100% VideoPlayer trên Nhân Vật & Chuyển Sang 2D Sprite Animation Hoàn Toàn**:
    - Trước đây: Game chạy các video MP4 trên 3D Quads với ChromaKey Shader, gây tiêu tốn cực lớn tài nguyên CPU/GPU, dễ lệch khung hình và lag UI.
-   - Hiện tại: Tất cả 18 nhân vật và cảnh quan (10 khán giả, 6 con rối, 2 con thú, mặt hồ) đã được tách frame thành các chuỗi Sprite PNG trong suốt và điều khiển bằng `Animator` + `SpriteRenderer` chuẩn Unity. Hiệu năng tăng vọt, mượt mà ở 60 FPS ổn định.
+   - Hiện tại: Tất cả nhân vật (10 loại khán giả, 6 con rối nước, 2 con thú làng quê) đã được chuyển đổi 100% sang `SpriteRenderer` + `Animator` với chuỗi frame PNG trong suốt và AnimatorController mượt mà. Đã loại bỏ hoàn toàn các VideoPlayer và 3D Quads cũ trong scene `Play.unity`.
+   - **Chuẩn hóa tỷ lệ kích thước (Asset Scaling Standards)**:
+     - Khán giả (`Audience`): Kích thước chuẩn `Scale (70, 70, 1)`, chiều cao thực tế ~250 units, tỷ lệ cân đối hoàn hảo với quầy quán (~750-1200 units) và khung nhìn camera (chiều cao 1012 units).
+     - Con rối nước (`Puppets`): Kích thước chuẩn `Scale (60, 60, 1)`, chiều cao ~175 units, vừa vặn trên mặt nước Thủy Đình và giữa các bục diễn (`Slot_01` ➔ `Slot_06`).
+     - Vật nuôi (`Animals`): Chó vàng `Scale (40, 40, 1)` (cao 128 units), Gà trống `Scale (35, 35, 1)` (cao 112 units), sinh động và rõ nét trên nền cỏ làng quê.
 2. **Object Pooling Pattern**:
    - `AudiencePoolManager`: Tái sử dụng toàn bộ 10 loại khán giả xuất hiện liên tục trong làng, không còn hiện tượng Garbage Collection (GC Alloc) do Instantiate/Destroy liên tục.
    - `CoinPoolManager`: Tái sử dụng đồng xu tiền tip.
@@ -217,15 +221,17 @@ Hierarchy của scene `Play.unity` đã được tổ chức lại thành 8 danh
    - `World_Root`: Nền cỏ, bờ ao, khóm trúc, rặng liễu, rào chắn.
    - Các vùng sinh bóng mây trôi `Cloud_Zone_Area`.
 4. `--- [BUILDINGS & STALLS] ---`:
-   - `Stage_ThuyDinh`: Sân khấu múa rối nước cùng 6 bục diễn (`Slot_01` ➔ `Slot_06`).
+   - `Stage_ThuyDinh`: Sân khấu múa rối nước.
+   - `Puppet_Slots_Container`: Chứa 6 bục diễn (`Slot_01` ➔ `Slot_06`) được trang bị sẵn 6 con rối nước 2D animated (`Puppet_ChuTeu`, `Puppet_VuaLeLoi`, `Puppet_ConTrau`, `Puppet_RuaVang`, `Puppet_CoGai`, `Puppet_CoTien`) bơi múa trực tiếp trên mặt nước.
    - `Stall_TicketBooth`: Quầy vé đón khách.
    - `Stall_ToHe`: Gian hàng tò he làng nghề.
    - `Workshop_PuppetRepair`: Xưởng đục và bảo trì con rối.
    - `Stall_Souvenir`: Quầy lưu niệm văn hóa làng quê.
 5. `--- [WAYPOINTS & GATES] ---`:
    - Các điểm mốc điều hướng AI khán giả: `Waypoint_SpawnPoint`, `Waypoint_TicketCounter`, `Gate_Entrance`, `Gate_Exit`.
+   - `Audience_Village_Live`: Nhóm khán giả 2D Sprite sống động hoạt động trực tiếp trong làng tại các khu vực quầy vé, quán tò he, bờ ao ngắm rối và quầy lưu niệm.
 6. `--- [ANIMALS] ---`:
-   - Chú chó vàng vẫy đuôi (`Animal_ChoVang`) và chú gà trống gáy sáng (`Animal_GaTrong`).
+   - Chú chó vàng vẫy đuôi (`Animal_ChoVang`, scale 40) và chú gà trống gáy sáng (`Animal_GaTrong`, scale 35).
 7. `--- [UI & HUD CANVAS] ---`:
    - `Canvas_GamePlay`: HUD Topbar, Dock nút nhanh, các Popup tương tác công trình.
    - `Canvas_MainMenu`: Giao diện mở đầu trò chơi.

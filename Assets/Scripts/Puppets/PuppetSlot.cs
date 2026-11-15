@@ -16,11 +16,35 @@ namespace RoiRit.Puppets
 
         [Header("Current State")]
         public bool isUnlocked = false;
+        public PuppetData defaultPuppet;
         public PuppetData currentPuppet;
         public GameObject spawnedPuppetInstance;
 
         private void Start()
         {
+            if (spawnedPuppetInstance == null)
+            {
+                // Check if there is already a pre-placed child puppet in the scene
+                Transform mount = puppetMountPoint != null ? puppetMountPoint : transform;
+                if (mount.childCount > 0)
+                {
+                    for (int i = 0; i < mount.childCount; i++)
+                    {
+                        var child = mount.GetChild(i);
+                        if (child.GetComponent<SpriteRenderer>() != null)
+                        {
+                            spawnedPuppetInstance = child.gameObject;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (currentPuppet == null && defaultPuppet != null && isUnlocked)
+            {
+                PlacePuppet(defaultPuppet);
+            }
+
             UpdateRippleVisual();
         }
 
@@ -28,6 +52,10 @@ namespace RoiRit.Puppets
         {
             isUnlocked = unlocked;
             gameObject.SetActive(true);
+            if (isUnlocked && currentPuppet == null && defaultPuppet != null)
+            {
+                PlacePuppet(defaultPuppet);
+            }
             UpdateRippleVisual();
         }
 
@@ -61,13 +89,19 @@ namespace RoiRit.Puppets
             if (data.puppetPrefab != null)
             {
                 spawnedPuppetInstance = Instantiate(data.puppetPrefab, mount.position, Quaternion.identity, mount);
+                spawnedPuppetInstance.transform.localPosition = new Vector3(0, 0, -0.5f);
+                spawnedPuppetInstance.transform.localRotation = Quaternion.identity;
+                if (spawnedPuppetInstance.transform.localScale == Vector3.one)
+                {
+                    spawnedPuppetInstance.transform.localScale = new Vector3(60f, 60f, 1f);
+                }
             }
             else
             {
                 spawnedPuppetInstance = new GameObject($"Puppet_{data.puppetName}");
                 spawnedPuppetInstance.transform.SetParent(mount);
                 spawnedPuppetInstance.transform.localPosition = new Vector3(0, 0, -0.5f);
-                spawnedPuppetInstance.transform.localScale = Vector3.one * 1.5f;
+                spawnedPuppetInstance.transform.localScale = new Vector3(60f, 60f, 1f);
 
                 SpriteRenderer sr = spawnedPuppetInstance.AddComponent<SpriteRenderer>();
                 sr.sortingLayerName = sortingLayerName;
