@@ -170,6 +170,13 @@ public class PauseMenuController : MonoBehaviour
             coverImage = menuCoverBackground.GetComponent<Image>();
         }
 
+        SceneLoader activeSceneLoader = FindAnyObjectByType<SceneLoader>();
+        if (activeSceneLoader != null && activeSceneLoader.loadingCG != null)
+        {
+            if (btnPauseHUD != null) btnPauseHUD.gameObject.SetActive(true);
+            return;
+        }
+
         if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
         if (loadingScreenPanel != null) loadingScreenPanel.SetActive(false);
 

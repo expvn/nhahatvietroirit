@@ -12,20 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7786c4e687a3c2245a4c8220edcdcdfa, type: 3}
   m_Name: Data_CoGai
   m_EditorClassIdentifier: Assembly-CSharp::PuppetData
-  puppetId: puppet_01
-  puppetName: "C\xF4 R\u1ED1i"
-  description: "C\xF4 g\xE1i l\xE0ng n\u1ECD c\xF3 gi\u1ECDng h\xE1t khi\u1EBFn c\xE1 ph\u1EA3i ngoi l\xEAn nghe. M\u1ED7i s\xE1ng c\xF4 g\xE1nh r\u1ED5 qua b\u1EDD ao, v\u1EEBa \u0111i v\u1EEBa h\xE1t. M\u1ED9t ngh\u1EC7 nh\xE2n tr\xF4ng th\u1EA5y b\xE8n t\u1EA1c c\xF4 t\u1EEB g\u1ED7 sung, r\u1ED3i \u0111\u1EC3 l\u1EA1i trong chi\u1EBFc r\u1ED5 nh\u1ECF m\u1ED9t c\xE1nh sen. Ng\u01B0\u1EDDi ta k\u1EC3 r\u1EB1ng m\u1ED7i khi C\xF4 R\u1ED1i xu\u1EA5t hi\u1EC7n, ti\u1EBFng c\u01B0\u1EDDi r\u1ED9 l\xEAn v\xE0 \u0111\xE0n c\xE1 b\u01A1i \u0111\u1EBFn g\u1EA7n m\xE9p s\xE2n kh\u1EA5u."
+  puppetId: puppet_04
+  puppetName: "C\xF4 T\u1EA5m"
+  description: "C\xF4 g\xE1i l\xE0ng n\u1ECD c\xF3 gi\u1ECDng h\xE1t khi\u1EBFn c\xE1 ph\u1EA3i ngoi l\xEAn nghe. M\u1ED7i s\xE1ng c\xF4 g\xE1nh r\u1ED5 qua b\u1EDD ao, v\u1EEBa \u0111i v\u1EEBa h\xE1t. M\u1ED9t ngh\u1EC7 nh\xE2n tr\xF4ng th\u1EA5y b\xE8n t\u1EA1c c\xF4 t\u1EEB g\u1ED7 sung, r\u1ED3i \u0111\u1EC3 l\u1EA1i trong chi\u1EBFc r\u1ED5 nh\u1ECF m\u1ED9t c\xE1nh sen. Ng\u01B0\u1EDDi ta k\u1EC3 r\u1EB1ng m\u1ED7i khi C\xF4 T\u1EA5m xu\u1EA5t hi\u1EC7n, ti\u1EBFng c\u01B0\u1EDDi r\u1ED9 l\xEAn v\xE0 \u0111\xE0n c\xE1 b\u01A1i \u0111\u1EBFn g\u1EA7n m\xE9p s\xE2n kh\u1EA5u."
   scenarioId: 1
   scenarioName: "L\xE0ng Qu\xEA"
-  puppetAvatar: {fileID: 2726978381456740997, guid: 4bd075c13ceba38459f56581ff0d71a7, type: 3}
+  puppetAvatar: {fileID: 21300000, guid: a09f94a093a70600c482e934bf79b0b1, type: 3}
   puppetIcon: {fileID: 0}
   avatar: {fileID: 0}
   puppetCropMaterial: {fileID: 2100000, guid: c0da3511b222b7e4ab76416ddfcbb4a2, type: 2}
   puppetPrefab: {fileID: 100000, guid: c0efdaa2f2aa4009ab91ff6397c5c427, type: 3}
-  isUnlocked: 0
+  performCost: 100
+  performDurationSeconds: 60
+  guestBatchCount: 5
+  guestCallIntervalSeconds: 6
+  isUnlocked: 1
   isEquipped: 0
-  unlockPrice: 50000
-  price: 100000
+  unlockPrice: 100
+  price: 100
   currentLevel: 1
   level: 1
   currentStars: 1

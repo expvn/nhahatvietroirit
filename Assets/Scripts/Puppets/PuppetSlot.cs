@@ -11,44 +11,37 @@ namespace RoiRit.Puppets
         [Header("Effects & Display")]
         public GameObject waterRippleEffect;
         public Transform puppetMountPoint;
-        public int sortingOrder = 15;
         public string sortingLayerName = "Default";
 
         [Header("Current State")]
-        public bool isUnlocked = false;
-        public PuppetData defaultPuppet;
+        public bool isUnlocked = true;
         public PuppetData currentPuppet;
         public GameObject spawnedPuppetInstance;
 
-        private void Start()
+        private void Awake()
         {
-            if (spawnedPuppetInstance == null)
+            isUnlocked = true;
+            ClearAnyPreplacedChildren();
+        }
+
+        private void ClearAnyPreplacedChildren()
+        {
+            Transform mount = puppetMountPoint != null ? puppetMountPoint : transform;
+            var toRemove = new System.Collections.Generic.List<GameObject>();
+            for (int i = 0; i < mount.childCount; i++)
             {
-                // Check if there is already a pre-placed child puppet in the scene
-                Transform mount = puppetMountPoint != null ? puppetMountPoint : transform;
-                if (mount.childCount > 0)
-                {
-                    for (int i = 0; i < mount.childCount; i++)
-                    {
-                        var child = mount.GetChild(i);
-                        var sr = child.GetComponent<SpriteRenderer>();
-                        if (sr != null)
-                        {
-                            spawnedPuppetInstance = child.gameObject;
-                            sr.sortingLayerName = sortingLayerName;
-                            sr.sortingOrder = sortingOrder > 0 ? sortingOrder : (5000 - Mathf.RoundToInt(transform.position.y));
-                            sr.spriteSortPoint = SpriteSortPoint.Pivot;
-                            break;
-                        }
-                    }
-                }
+                var child = mount.GetChild(i).gameObject;
+                if (waterRippleEffect != null && child == waterRippleEffect) continue;
+                toRemove.Add(child);
             }
 
-            if (currentPuppet == null && defaultPuppet != null && isUnlocked)
+            foreach (var obj in toRemove)
             {
-                PlacePuppet(defaultPuppet);
+                Destroy(obj);
             }
 
+            spawnedPuppetInstance = null;
+            currentPuppet = null;
             UpdateRippleVisual();
         }
 
@@ -56,10 +49,6 @@ namespace RoiRit.Puppets
         {
             isUnlocked = unlocked;
             gameObject.SetActive(true);
-            if (isUnlocked && currentPuppet == null && defaultPuppet != null)
-            {
-                PlacePuppet(defaultPuppet);
-            }
             UpdateRippleVisual();
         }
 
@@ -78,24 +67,24 @@ namespace RoiRit.Puppets
 
         public void PlacePuppet(PuppetData data)
         {
-            currentPuppet = data;
             if (data == null) return;
 
             Transform mount = puppetMountPoint != null ? puppetMountPoint : transform;
-
-            // Clean previous instance
             if (spawnedPuppetInstance != null)
             {
                 Destroy(spawnedPuppetInstance);
+                spawnedPuppetInstance = null;
             }
 
-            int targetOrder = sortingOrder > 0 ? sortingOrder : (5000 - Mathf.RoundToInt(transform.position.y));
+            currentPuppet = data;
 
-            // Create puppet GameObject with SpriteRenderer & Animator
+            // Sort order based on world Y (Stage_Theater_Visual is 1400, Row 1 y=3320 -> 1680, Row 2 y=3170 -> 1830)
+            int targetOrder = 5000 - Mathf.RoundToInt(mount.position.y);
+
             if (data.puppetPrefab != null)
             {
                 spawnedPuppetInstance = Instantiate(data.puppetPrefab, mount.position, Quaternion.identity, mount);
-                spawnedPuppetInstance.transform.localPosition = new Vector3(0, 0, -0.5f);
+                spawnedPuppetInstance.transform.localPosition = new Vector3(0f, 0f, -0.5f);
                 spawnedPuppetInstance.transform.localRotation = Quaternion.identity;
                 if (spawnedPuppetInstance.transform.localScale == Vector3.one)
                 {
@@ -113,19 +102,15 @@ namespace RoiRit.Puppets
             else
             {
                 spawnedPuppetInstance = new GameObject($"Puppet_{data.puppetName}");
-                spawnedPuppetInstance.transform.SetParent(mount);
-                spawnedPuppetInstance.transform.localPosition = new Vector3(0, 0, -0.5f);
+                spawnedPuppetInstance.transform.SetParent(mount, false);
+                spawnedPuppetInstance.transform.localPosition = new Vector3(0f, 0f, -0.5f);
                 spawnedPuppetInstance.transform.localScale = new Vector3(60f, 60f, 1f);
 
                 SpriteRenderer sr = spawnedPuppetInstance.AddComponent<SpriteRenderer>();
                 sr.sortingLayerName = sortingLayerName;
                 sr.sortingOrder = targetOrder;
                 sr.spriteSortPoint = SpriteSortPoint.Pivot;
-
-                if (data.puppetAvatar != null)
-                {
-                    sr.sprite = data.puppetAvatar;
-                }
+                if (data.puppetAvatar != null) sr.sprite = data.puppetAvatar;
             }
 
             UpdateRippleVisual();

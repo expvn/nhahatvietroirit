@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using RoiRit.Core;
@@ -5,60 +6,128 @@ using RoiRit.Puppets;
 
 namespace RoiRit.Managers
 {
-    [System.Serializable]
-    public class ScenarioDefinition
+    public class ActivePuppetPerformance
     {
-        public int scenarioId = 1;
-        public string scenarioName = "Làng Quê";
-        public float comboTicketBonus = 0.3f;
-        public float comboTipChanceBonus = 0.15f;
-        public float comboTipAmountBonus = 0.35f;
-        public int comboExtraCapacity = 3;
-        public float comboServiceReduction = 0.15f;
+        public PuppetData puppetData;
+        public PuppetSlot slot;
+        public float remainingSeconds;
+        public float totalDuration;
+        public float waveCooldown;
+        public Coroutine waveCoroutine;
     }
 
     public class PuppetStageManager : Singleton<PuppetStageManager>
     {
-        [Header("Stage Slots (6 Slots)")]
-        public PuppetSlot[] stageSlots = new PuppetSlot[6];
-
-        [Header("Unlocked Slots")]
-        public int currentUnlockedSlots = 1;
         public const int MAX_SLOTS = 6;
 
-        [Header("Slot Unlock Prices")]
-        public double[] slotUnlockPrices = new double[6] { 1000, 5000, 15000, 50000, 150000, 500000 };
+        [Header("Stage Slots (6 Children of Puppet_Slots_Container)")]
+        public PuppetSlot[] stageSlots = new PuppetSlot[MAX_SLOTS];
 
-        [Header("Active Performing Puppets")]
+        [Header("Catalog: 6 Water Puppets")]
+        public List<PuppetData> puppetCatalog = new List<PuppetData>();
+
+        [Header("Catalog: 3 Special Stage Plays (300 coin / 3 min)")]
+        public List<SpecialPlayDefinition> specialPlays = new List<SpecialPlayDefinition>();
+
+        [Header("Active State")]
         public List<PuppetData> activePuppets = new List<PuppetData>();
+        public int currentUnlockedSlots = MAX_SLOTS;
 
-        [Header("Scenario Combo Definitions")]
-        public List<ScenarioDefinition> availableScenarios = new List<ScenarioDefinition>
-        {
-            new ScenarioDefinition { scenarioId = 1, scenarioName = "Làng Quê", comboTicketBonus = 0.25f, comboTipChanceBonus = 0.15f, comboTipAmountBonus = 0.3f, comboExtraCapacity = 2 },
-            new ScenarioDefinition { scenarioId = 2, scenarioName = "Sự Tích Hồ Gươm", comboTicketBonus = 0.4f, comboTipChanceBonus = 0.2f, comboTipAmountBonus = 0.5f, comboExtraCapacity = 4 },
-            new ScenarioDefinition { scenarioId = 3, scenarioName = "Tứ Linh", comboTicketBonus = 0.5f, comboTipChanceBonus = 0.25f, comboTipAmountBonus = 0.6f, comboExtraCapacity = 5 }
-        };
+        // Legacy Compatibility Buffs
+        [HideInInspector] public float totalTicketMultiplier = 1f;
+        [HideInInspector] public float totalTipChanceBonus = 0f;
+        [HideInInspector] public float totalTipAmountMultiplier = 1f;
+        [HideInInspector] public float totalServiceTimeReduction = 0f;
+        [HideInInspector] public int totalExtraCapacity = 0;
+        [HideInInspector] public double[] slotUnlockPrices = new double[6] { 1000, 5000, 15000, 50000, 150000, 500000 };
 
-        [Header("Calculated Total Buffs")]
-        public float totalTicketMultiplier = 1f;
-        public float totalTipChanceBonus = 0f;
-        public float totalTipAmountMultiplier = 1f;
-        public float totalServiceTimeReduction = 0f;
-        public int totalExtraCapacity = 0;
+        private readonly Dictionary<PuppetData, ActivePuppetPerformance> _activePuppetPerformances
+            = new Dictionary<PuppetData, ActivePuppetPerformance>();
 
-        private HashSet<int> activeComboScenarios = new HashSet<int>();
+        public SpecialPlayDefinition ActivePlay { get; private set; }
+        public float ActivePlayRemainingSeconds { get; private set; }
+        private Coroutine playShowCoroutine;
 
         protected override void Awake()
         {
             base.Awake();
-            if (activePuppets == null) activePuppets = new List<PuppetData>();
+            ResolveStageSlots();
+            EnsureDefaultSpecialPlays();
         }
 
         private void Start()
         {
+            currentUnlockedSlots = MAX_SLOTS;
             RefreshStageSlots();
-            RecalculateAllBuffs();
+            GameEvents.TriggerStageScheduleUpdated();
+        }
+
+        private void Update()
+        {
+            UpdateIndividualPuppetTimers();
+        }
+
+        private void ResolveStageSlots()
+        {
+            bool anyMissing = stageSlots == null || stageSlots.Length < MAX_SLOTS;
+            if (!anyMissing)
+            {
+                for (int i = 0; i < MAX_SLOTS; i++)
+                {
+                    if (stageSlots[i] == null) { anyMissing = true; break; }
+                }
+            }
+
+            if (anyMissing)
+            {
+                GameObject container = GameObject.Find("Puppet_Slots_Container");
+                if (container != null)
+                {
+                    var found = container.GetComponentsInChildren<PuppetSlot>(true);
+                    stageSlots = new PuppetSlot[Mathf.Min(MAX_SLOTS, found.Length)];
+                    for (int i = 0; i < stageSlots.Length; i++)
+                    {
+                        stageSlots[i] = found[i];
+                        stageSlots[i].slotIndex = i;
+                    }
+                }
+            }
+        }
+
+        private void EnsureDefaultSpecialPlays()
+        {
+            if (specialPlays != null && specialPlays.Count >= 3) return;
+
+            specialPlays = new List<SpecialPlayDefinition>
+            {
+                new SpecialPlayDefinition
+                {
+                    playId = "play_chuteu",
+                    playTitle = "Kịch: Chú Tễu diễn hài",
+                    description = "Gọi thêm 5 khách mỗi 5 giây, hiệu lực trong 3 phút.",
+                    coinCost = 300,
+                    durationSeconds = 180f,
+                    totalGuestsToSpawn = 180
+                },
+                new SpecialPlayDefinition
+                {
+                    playId = "play_tamcam",
+                    playTitle = "Truyện cổ tích Tấm Cám",
+                    description = "Gọi thêm 5 khách mỗi 5 giây, hiệu lực trong 3 phút.",
+                    coinCost = 300,
+                    durationSeconds = 180f,
+                    totalGuestsToSpawn = 180
+                },
+                new SpecialPlayDefinition
+                {
+                    playId = "play_hoguom",
+                    playTitle = "Sự tích Hồ Gươm",
+                    description = "Gọi thêm 5 khách mỗi 5 giây, hiệu lực trong 3 phút.",
+                    coinCost = 300,
+                    durationSeconds = 180f,
+                    totalGuestsToSpawn = 180
+                }
+            };
         }
 
         public void RefreshStageSlots()
@@ -68,168 +137,256 @@ namespace RoiRit.Managers
             {
                 if (stageSlots[i] != null)
                 {
-                    bool isSlotUnlocked = i < currentUnlockedSlots;
-                    stageSlots[i].SetUnlocked(isSlotUnlocked);
+                    stageSlots[i].SetUnlocked(true);
                 }
             }
         }
 
-        public bool TryBuyNextSlot()
+        public bool IsSpecialPlayActive => ActivePlay != null && ActivePlayRemainingSeconds > 0f;
+
+        public bool IsPuppetPerforming(PuppetData data)
         {
-            if (currentUnlockedSlots >= MAX_SLOTS) return false;
-            if (slotUnlockPrices == null || currentUnlockedSlots >= slotUnlockPrices.Length) return false;
-
-            double price = slotUnlockPrices[currentUnlockedSlots];
-
-            bool paid = false;
-            if (EconomyManager.Instance != null)
-            {
-                paid = EconomyManager.Instance.SpendMoney(price);
-            }
-            else if (TopBarController.Instance != null)
-            {
-                paid = TopBarController.Instance.SpendMoney(price);
-            }
-
-            if (paid)
-            {
-                currentUnlockedSlots++;
-                RefreshStageSlots();
-                GameEvents.TriggerSlotUnlocked(currentUnlockedSlots - 1);
-                return true;
-            }
-
-            return false;
+            if (data == null) return false;
+            return IsSpecialPlayActive || _activePuppetPerformances.ContainsKey(data);
         }
 
-        public bool TryDeployPuppet(PuppetData data, PuppetSlot targetSlot = null)
+        public float GetPuppetRemainingSeconds(PuppetData data)
         {
-            if (data == null || activePuppets.Contains(data)) return false;
-            if (currentUnlockedSlots <= 0) return false;
+            if (data == null) return 0f;
+            if (IsSpecialPlayActive) return ActivePlayRemainingSeconds;
+            return _activePuppetPerformances.TryGetValue(data, out var perf) ? perf.remainingSeconds : 0f;
+        }
 
-            if (targetSlot != null && targetSlot.IsAvailable())
+        /// <summary>
+        /// Spawns a chosen puppet at a random free child slot of Puppet_Slots_Container for 1 minute,
+        /// calling staggered guests over its configured interval throughout the performance.
+        /// </summary>
+        public bool TryStartPuppetPerformance(PuppetData data)
+        {
+            if (data == null) return false;
+
+            if (IsSpecialPlayActive)
             {
-                targetSlot.PlacePuppet(data);
+                InGameNotification.Instance?.ShowError($"Đang công diễn '{ActivePlay.playTitle}'!");
+                return false;
+            }
+
+            if (_activePuppetPerformances.ContainsKey(data))
+            {
+                InGameNotification.Instance?.ShowWarning($"{data.puppetName} đang biểu diễn trên sân khấu!");
+                return false;
+            }
+
+            List<PuppetSlot> freeSlots = GetFreeSlots();
+            if (freeSlots.Count == 0)
+            {
+                InGameNotification.Instance?.ShowError("Tất cả 6 vị trí biểu diễn đang bận!");
+                return false;
+            }
+
+            int cost = Mathf.Max(1, data.performCost);
+            if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(cost))
+            {
+                InGameNotification.Instance?.ShowError($"Không đủ {cost} coin để cho {data.puppetName} diễn!");
+                return false;
+            }
+
+            PuppetSlot randomSlot = freeSlots[Random.Range(0, freeSlots.Count)];
+            randomSlot.PlacePuppet(data);
+
+            if (!activePuppets.Contains(data))
                 activePuppets.Add(data);
-                RecalculateAllBuffs();
-                return true;
-            }
 
-            if (stageSlots != null)
+            float duration = data.performDurationSeconds > 0f ? data.performDurationSeconds : 60f;
+            var perf = new ActivePuppetPerformance
             {
-                for (int i = 0; i < stageSlots.Length; i++)
-                {
-                    if (stageSlots[i] != null && stageSlots[i].IsAvailable())
-                    {
-                        stageSlots[i].PlacePuppet(data);
-                        activePuppets.Add(data);
-                        RecalculateAllBuffs();
-                        return true;
-                    }
-                }
-            }
+                puppetData = data,
+                slot = randomSlot,
+                remainingSeconds = duration,
+                totalDuration = duration,
+                waveCooldown = 0f
+            };
 
-            return false;
+            _activePuppetPerformances[data] = perf;
+
+            // Start first wave immediately staggered across its interval
+            TriggerWaveForPuppet(perf);
+
+            GameEvents.TriggerPuppetPerformanceStarted(data.puppetName, randomSlot.slotIndex, duration);
+            GameEvents.TriggerStageScheduleUpdated();
+            InGameNotification.Instance?.ShowSuccess($"{data.puppetName} bắt đầu diễn 1 phút (-{cost} coin)!");
+            return true;
         }
 
-        public void RecallPuppet(PuppetData data)
+        private void UpdateIndividualPuppetTimers()
         {
-            if (data == null || !activePuppets.Contains(data)) return;
+            if (_activePuppetPerformances.Count == 0) return;
 
-            if (stageSlots != null)
+            List<PuppetData> finished = null;
+            foreach (var kvp in _activePuppetPerformances)
             {
-                for (int i = 0; i < stageSlots.Length; i++)
+                ActivePuppetPerformance perf = kvp.Value;
+                perf.remainingSeconds -= Time.deltaTime;
+                perf.waveCooldown -= Time.deltaTime;
+
+                if (perf.waveCooldown <= 0f && perf.remainingSeconds > 0.25f)
                 {
-                    if (stageSlots[i] != null && stageSlots[i].currentPuppet == data)
-                    {
-                        stageSlots[i].RemovePuppet();
-                        break;
-                    }
+                    TriggerWaveForPuppet(perf);
+                }
+
+                if (perf.remainingSeconds <= 0f)
+                {
+                    if (finished == null) finished = new List<PuppetData>();
+                    finished.Add(kvp.Key);
                 }
             }
 
+            if (finished != null)
+            {
+                foreach (var p in finished)
+                {
+                    StopSinglePuppetPerformance(p);
+                }
+            }
+        }
+
+        private void TriggerWaveForPuppet(ActivePuppetPerformance perf)
+        {
+            float interval = Mathf.Max(1f, perf.puppetData.guestCallIntervalSeconds);
+            int batchCount = Mathf.Max(1, perf.puppetData.guestBatchCount);
+
+            float activeWindow = Mathf.Min(interval, Mathf.Max(0.5f, perf.remainingSeconds));
+            int guestsThisWave = activeWindow < interval * 0.5f
+                ? Mathf.Max(1, Mathf.RoundToInt(batchCount * (activeWindow / interval)))
+                : batchCount;
+
+            perf.waveCooldown = interval;
+            perf.waveCoroutine = ShowManager.Instance?.ScheduleExtraGuestsOverWindow(guestsThisWave, activeWindow);
+        }
+
+        private void StopSinglePuppetPerformance(PuppetData data)
+        {
+            if (!_activePuppetPerformances.TryGetValue(data, out var perf)) return;
+            _activePuppetPerformances.Remove(data);
+
+            int slotIdx = perf.slot != null ? perf.slot.slotIndex : -1;
+            if (perf.slot != null)
+            {
+                perf.slot.RemovePuppet();
+            }
             activePuppets.Remove(data);
-            RecalculateAllBuffs();
+
+            GameEvents.TriggerPuppetPerformanceEnded(data.puppetName, slotIdx);
+            GameEvents.TriggerStageScheduleUpdated();
         }
 
-        public bool IsScenarioComboActive(int scenarioId)
+        /// <summary>
+        /// Starts one of the 3 full special plays (300 coin, 3 minutes):
+        /// displays ALL 6 puppets on stage simultaneously and spawns 180 guests evenly across 3 minutes.
+        /// </summary>
+        public bool TryStartSpecialPlay(SpecialPlayDefinition play)
         {
-            return activeComboScenarios.Contains(scenarioId);
-        }
+            if (play == null) return false;
 
-        public void RecalculateAllBuffs()
-        {
-            bool isBroken = WorkshopManager.Instance != null && WorkshopManager.Instance.isPuppetBroken;
-
-            if (isBroken)
+            if (IsSpecialPlayActive)
             {
-                totalTicketMultiplier = 1f;
-                totalTipChanceBonus = 0f;
-                totalTipAmountMultiplier = 1f;
-                totalServiceTimeReduction = 0f;
-                totalExtraCapacity = 0;
-                activeComboScenarios.Clear();
-                GameEvents.TriggerPuppetBuffsRecalculated();
-                return;
+                InGameNotification.Instance?.ShowError($"Đang diễn vở '{ActivePlay.playTitle}'!");
+                return false;
             }
 
-            float pTicketBonus = 0f;
-            float pTipChance = 0f;
-            float pTipAmount = 0f;
-            float pServiceReduction = 0f;
-            int pCapacity = 0;
-
-            Dictionary<int, int> counts = new Dictionary<int, int>();
-
-            foreach (var p in activePuppets)
+            if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(play.coinCost))
             {
-                if (p != null)
-                {
-                    if (p.buffStats != null)
-                    {
-                        pTicketBonus += p.buffStats.ticketBonusPercent;
-                        pTipChance += p.buffStats.tipChanceBonus;
-                        pTipAmount += p.buffStats.tipAmountBonusPercent;
-                        pServiceReduction += p.buffStats.serviceTimeReduction;
-                        pCapacity += p.buffStats.extraCapacity;
-                    }
+                InGameNotification.Instance?.ShowError($"Cần {play.coinCost} coin để mở '{play.playTitle}'!");
+                return false;
+            }
 
-                    if (!counts.ContainsKey(p.scenarioId)) counts[p.scenarioId] = 0;
-                    counts[p.scenarioId]++;
+            // Clear any individual partial puppets cleanly so all 6 appear across the 6 stage slots
+            ClearAllIndividualPerformances();
+
+            ActivePlay = play;
+            ActivePlayRemainingSeconds = play.durationSeconds;
+
+            // Spawn ALL 6 puppets across Slot_01..Slot_06 simultaneously
+            for (int i = 0; i < stageSlots.Length && i < puppetCatalog.Count; i++)
+            {
+                if (stageSlots[i] != null && puppetCatalog[i] != null)
+                {
+                    stageSlots[i].PlacePuppet(puppetCatalog[i]);
+                    if (!activePuppets.Contains(puppetCatalog[i]))
+                        activePuppets.Add(puppetCatalog[i]);
                 }
             }
 
-            activeComboScenarios.Clear();
-            float comboTicket = 0f;
-            float comboTipChance = 0f;
-            float comboTipAmount = 0f;
-            float comboService = 0f;
-            int comboCapacity = 0;
+            if (playShowCoroutine != null) StopCoroutine(playShowCoroutine);
+            playShowCoroutine = StartCoroutine(RunSpecialPlayRoutine(play));
 
-            foreach (var kvp in counts)
+            GameEvents.TriggerPlayShowStarted(play.playTitle, play.durationSeconds);
+            GameEvents.TriggerStageScheduleUpdated();
+            InGameNotification.Instance?.ShowSuccess($"Công diễn '{play.playTitle}' (3 phút - 180 khách)!");
+            return true;
+        }
+
+        private IEnumerator RunSpecialPlayRoutine(SpecialPlayDefinition play)
+        {
+            // Schedule exact 180 guests distributed smoothly over 3 minutes (180 seconds)
+            ShowManager.Instance?.ScheduleExtraGuestsOverWindow(play.totalGuestsToSpawn, play.durationSeconds);
+
+            while (ActivePlayRemainingSeconds > 0f)
             {
-                if (kvp.Value >= 2)
-                {
-                    activeComboScenarios.Add(kvp.Key);
-                    var def = availableScenarios.Find(s => s.scenarioId == kvp.Key);
-                    if (def != null)
-                    {
-                        comboTicket += def.comboTicketBonus;
-                        comboTipChance += def.comboTipChanceBonus;
-                        comboTipAmount += def.comboTipAmountBonus;
-                        comboService += def.comboServiceReduction;
-                        comboCapacity += def.comboExtraCapacity;
-                    }
-                }
+                ActivePlayRemainingSeconds -= Time.deltaTime;
+                yield return null;
             }
 
-            totalTicketMultiplier = 1f + pTicketBonus + comboTicket;
-            totalTipChanceBonus = pTipChance + comboTipChance;
-            totalTipAmountMultiplier = 1f + pTipAmount + comboTipAmount;
-            totalServiceTimeReduction = pServiceReduction + comboService;
-            totalExtraCapacity = pCapacity + comboCapacity;
+            ActivePlayRemainingSeconds = 0f;
+            string finishedTitle = play.playTitle;
+            ActivePlay = null;
+            playShowCoroutine = null;
 
-            GameEvents.TriggerPuppetBuffsRecalculated();
+            for (int i = 0; i < stageSlots.Length; i++)
+            {
+                stageSlots[i]?.RemovePuppet();
+            }
+            activePuppets.Clear();
+
+            GameEvents.TriggerPlayShowEnded(finishedTitle);
+            GameEvents.TriggerStageScheduleUpdated();
+            InGameNotification.Instance?.ShowSuccess($"Vở diễn '{finishedTitle}' đã khép màn tốt đẹp!");
         }
+
+        private void ClearAllIndividualPerformances()
+        {
+            var keys = new List<PuppetData>(_activePuppetPerformances.Keys);
+            foreach (var k in keys)
+            {
+                if (_activePuppetPerformances[k].waveCoroutine != null && ShowManager.Instance != null)
+                    ShowManager.Instance.StopCoroutine(_activePuppetPerformances[k].waveCoroutine);
+            }
+            _activePuppetPerformances.Clear();
+
+            for (int i = 0; i < stageSlots.Length; i++)
+            {
+                stageSlots[i]?.RemovePuppet();
+            }
+            activePuppets.Clear();
+        }
+
+        private List<PuppetSlot> GetFreeSlots()
+        {
+            var free = new List<PuppetSlot>();
+            if (stageSlots == null) return free;
+            for (int i = 0; i < stageSlots.Length; i++)
+            {
+                if (stageSlots[i] != null && stageSlots[i].IsAvailable())
+                    free.Add(stageSlots[i]);
+            }
+            return free;
+        }
+
+        // Compatibility helpers for any legacy UI callers
+        public bool IsScenarioComboActive(int scenarioId) => IsSpecialPlayActive;
+        public void RecalculateAllBuffs() => GameEvents.TriggerPuppetBuffsRecalculated();
+        public bool TryDeployPuppet(PuppetData data, PuppetSlot targetSlot = null) => TryStartPuppetPerformance(data);
+        public void RecallPuppet(PuppetData data) => StopSinglePuppetPerformance(data);
+        public bool TryBuyNextSlot() => false;
     }
 }

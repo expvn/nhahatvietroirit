@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using RoiRit.Core;
 using RoiRit.UI;
 
@@ -14,7 +15,7 @@ namespace RoiRit.World
     }
 
     [RequireComponent(typeof(Collider2D))]
-    public class WorldInteractable : MonoBehaviour
+    public class WorldInteractable : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
         [Header("Facility Type")]
         public InteractableType facilityType;
@@ -37,30 +38,29 @@ namespace RoiRit.World
                 hoverIndicator.SetActive(false);
         }
 
-        private void OnMouseEnter()
+        public void OnPointerEnter(PointerEventData eventData)
         {
-            // Do not highlight if mouse is over UI
-            if (UnityEngine.EventSystems.EventSystem.current != null && 
-                UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
-                return;
-
             isHovered = true;
-            visualTransform.localScale = originalScale * hoverScaleMultiplier;
-            if (hoverIndicator != null) hoverIndicator.SetActive(true);
+            if (visualTransform != null)
+                visualTransform.localScale = originalScale * hoverScaleMultiplier;
+            if (hoverIndicator != null)
+                hoverIndicator.SetActive(true);
         }
 
-        private void OnMouseExit()
+        public void OnPointerExit(PointerEventData eventData)
         {
             isHovered = false;
-            visualTransform.localScale = originalScale;
-            if (hoverIndicator != null) hoverIndicator.SetActive(false);
+            if (visualTransform != null)
+                visualTransform.localScale = originalScale;
+            if (hoverIndicator != null)
+                hoverIndicator.SetActive(false);
         }
 
-        private void OnMouseDown()
+        public void OnPointerClick(PointerEventData eventData)
         {
-            if (UnityEngine.EventSystems.EventSystem.current != null && 
-                UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
-                return;
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+            // Ignore clicks that dragged camera meaningfully
+            if (Vector2.Distance(eventData.pressPosition, eventData.position) > 15f) return;
 
             TriggerInteraction();
         }
@@ -71,19 +71,19 @@ namespace RoiRit.World
             switch (facilityType)
             {
                 case InteractableType.ToHeStall:
-                    modalKey = "ToHe";
+                    modalKey = "Stall_ToHe";
                     break;
                 case InteractableType.PuppetWorkshop:
-                    modalKey = "PuppetRepair";
+                    modalKey = "Stall_PuppetWorkshop";
+                    break;
+                case InteractableType.SouvenirStall:
+                    modalKey = "Stall_Souvenir";
                     break;
                 case InteractableType.PuppetStage:
                     modalKey = "Stage";
                     break;
                 case InteractableType.TicketBooth:
                     modalKey = "TicketBooth";
-                    break;
-                case InteractableType.SouvenirStall:
-                    modalKey = "Staff";
                     break;
             }
 

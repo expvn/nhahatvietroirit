@@ -12,20 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7786c4e687a3c2245a4c8220edcdcdfa, type: 3}
   m_Name: Data_VuaLeLoi
   m_EditorClassIdentifier: Assembly-CSharp::PuppetData
-  puppetId: puppet_01
+  puppetId: puppet_05
   puppetName: "Vua L\xEA L\u1EE3i"
   description: "Nh\xE0 vua c\xF3 th\u1EC3 gi\u1EEF thanh g\u01B0\u01A1m c\u1EA3 \u0111\u1EDDi, nh\u01B0ng \xF4ng ch\u1ECDn tr\u1EA3 n\xF3 l\u1EA1i. V\u1EC1 sau, m\u1ED7i \u0111\xEAm di\u1EC5n \xF4ng l\u1EA1i b\u01B0\u1EDBc l\xEAn s\xE2n kh\u1EA5u r\u1ED1i n\u01B0\u1EDBc, tay c\u1EA7m g\u01B0\u01A1m g\u1ED7, \u0111\u1EC3 nh\u1EAFc ng\u01B0\u1EDDi xem r\u1EB1ng: c\xF3 s\u1EE9c m\u1EA1nh m\xE0 bi\u1EBFt d\u1EEBng l\u1EA1i \u0111\xFAng l\xFAc m\u1EDBi l\xE0 \u0111i\u1EC1u \u0111\xE1ng qu\xFD. Khi \xF4ng \u0111\u1EE9ng c\u1EA1nh R\xF9a V\xE0ng, \xE1nh n\u01B0\u1EDBc tr\xEAn s\xE2n kh\u1EA5u nh\u01B0 s\xE1ng l\xEAn th\xEAm m\u1ED9t ch\xFAt."
   scenarioId: 1
   scenarioName: "Tr\u1EA3 G\u01B0\u01A1m"
-  puppetAvatar: {fileID: -3852098566837012400, guid: 4dc34cbaddc3d87408d7da7569097a06, type: 3}
+  puppetAvatar: {fileID: 21300000, guid: 61cad3aed56652ffa95ec44945aa4055, type: 3}
   puppetIcon: {fileID: 0}
   avatar: {fileID: 0}
   puppetCropMaterial: {fileID: 2100000, guid: b922a5b5bd6497f4089a184775057835, type: 2}
   puppetPrefab: {fileID: 100000, guid: 8e60e1ad611a458d876495db11e8f63f, type: 3}
-  isUnlocked: 0
+  performCost: 120
+  performDurationSeconds: 60
+  guestBatchCount: 5
+  guestCallIntervalSeconds: 5
+  isUnlocked: 1
   isEquipped: 0
-  unlockPrice: 3000000
-  price: 100000
+  unlockPrice: 120
+  price: 120
   currentLevel: 1
   level: 1
   currentStars: 1

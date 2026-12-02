@@ -3,19 +3,10 @@ using UnityEngine;
 [System.Serializable]
 public class PuppetBuffStats
 {
-    [Tooltip("Tăng % giá vé (0.2 = +20% giá vé)")]
     public float ticketBonusPercent = 0f;
-
-    [Tooltip("Tăng % tỷ lệ khách tip (0.15 = +15% tỷ lệ)")]
     public float tipChanceBonus = 0f;
-
-    [Tooltip("Tăng % tiền tip (0.5 = +50% số tiền tip)")]
     public float tipAmountBonusPercent = 0f;
-
-    [Tooltip("Giảm thời gian phục vụ vé (giây)")]
     public float serviceTimeReduction = 0f;
-
-    [Tooltip("Cộng thêm sức chứa khán giả")]
     public int extraCapacity = 0;
 }
 
@@ -28,52 +19,44 @@ public class PuppetData : ScriptableObject
     [TextArea(2, 4)]
     public string description = "Mô tả truyền thuyết con rối...";
 
-    [Header("2. Phân loại vở kịch (Ghép cặp nhận Buff)")]
-    [Tooltip("Mã số vở kịch (Ví dụ: 1 = Làng Quê, 2 = Hồ Gươm, 3 = Tứ Linh...)")]
-    public int scenarioId = 1;
-    [Tooltip("Tên vở kịch để hiển thị lên Popup UI")]
-    public string scenarioName = "Làng Quê";
-
-    // Hình ảnh hiển thị
-    public Sprite puppetAvatar;       // Dùng cho thẻ bài & kéo thả
+    [Header("2. Hiển thị & Prefab")]
+    public Sprite puppetAvatar;
     public Sprite puppetIcon;
     public Sprite avatar;
-    public Material puppetCropMaterial; // Dùng trong PuppetSlot
+    public Material puppetCropMaterial;
     public GameObject puppetPrefab;
 
-    [Header("3. Trạng thái & Sở hữu")]
-    public bool isUnlocked = false;
-    public bool isEquipped = false;
+    [Header("3. Thông số Biểu Diễn Rạp Thủy Đình")]
+    [Tooltip("Số coin cần để thuê con rối biểu diễn")]
+    public int performCost = 30;
+    [Tooltip("Thời gian hiệu lực mỗi lần diễn (mặc định 60 giây)")]
+    public float performDurationSeconds = 60f;
+    [Tooltip("Số lượng khách gọi thêm mỗi chu kỳ")]
+    public int guestBatchCount = 2;
+    [Tooltip("Chu kỳ gọi thêm khách (giây)")]
+    public float guestCallIntervalSeconds = 15f;
 
-    [Header("4. Kinh tế & Cấp độ")]
-    public int unlockPrice = 100000;
-    public int price = 100000;
+    [Header("4. Trường Tương Thích (Legacy)")]
+    public int scenarioId = 1;
+    public string scenarioName = "Làng Quê";
+    public bool isUnlocked = true;
+    public bool isEquipped = false;
+    public int unlockPrice = 100;
+    public int price = 100;
     public int currentLevel = 1;
     public int level = 1;
     public int currentStars = 1;
     public int stars = 1;
-    public int upgradePrice = 50000;
-
-    [Header("5. Buff cũ hiển thị trên Popup UI")]
+    public int upgradePrice = 50;
     public float bonusIncomePercent = 0f;
     public float bonusTipRatePercent = 0f;
-
-    [Header("6. BUFF RIÊNG CỦA CON RỐI NÀY")]
     public PuppetBuffStats buffStats = new PuppetBuffStats();
 
-    void OnValidate()
+    public string GetPerformanceSummary()
     {
-        if (buffStats != null)
-        {
-            if (buffStats.ticketBonusPercent == 0f && bonusIncomePercent > 0f)
-            {
-                buffStats.ticketBonusPercent = bonusIncomePercent / 100f;
-            }
-            if (buffStats.tipChanceBonus == 0f && bonusTipRatePercent > 0f)
-            {
-                buffStats.tipChanceBonus = bonusTipRatePercent / 100f;
-            }
-        }
+        int minutes = Mathf.RoundToInt(performDurationSeconds / 60f);
+        string durStr = minutes >= 1 ? $"{minutes} phút" : $"{Mathf.RoundToInt(performDurationSeconds)} giây";
+        return $"Gọi thêm {guestBatchCount} khách mỗi {Mathf.RoundToInt(guestCallIntervalSeconds)} giây.\nHiệu lực trong {durStr}.";
     }
 
     public bool IsUnlocked() => isUnlocked;

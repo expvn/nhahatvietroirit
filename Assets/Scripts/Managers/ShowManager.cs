@@ -4,6 +4,7 @@ using UnityEngine;
 using RoiRit.Core;
 using RoiRit.Audience;
 using RoiRit.Pooling;
+using RoiRit.World;
 
 namespace RoiRit.Managers
 {
@@ -12,33 +13,28 @@ namespace RoiRit.Managers
         [Header("Game State")]
         public bool isGameStarted = true;
 
-        [Header("Capacity & Economy")]
+        [Header("Ambient Village Audience Config")]
+        [Tooltip("Số lượng khách làng quê tự nhiên luôn luân chuyển trên bản đồ")]
+        public int targetAmbientCount = 5;
+        public float initialSpawnStaggerMin = 1.2f;
+        public float initialSpawnStaggerMax = 2.6f;
+        public float respawnMinDelay = 2.0f;
+        public float respawnMaxDelay = 6.0f;
+
+        [Header("Compatibility Fields")]
         [Range(1, 20)] public int currentLevel = 1;
         public int audiencePerLevel = 5;
-        public int currentTicketPrice = 1000;
+        public int currentTicketPrice = 10;
         public float serviceInterval = 0.6f;
-        public float spawnInterval = 1.2f;
 
-        [Header("Waypoints")]
-        public Transform spawnPoint;
-        public Transform ticketCounter;
-        public Transform entranceGate;
-        public Transform exitGate;
-        public Collider2D watchArea;
-
-        [Header("Queue Settings")]
-        public Vector2 queueDirection = new Vector2(-1f, 0f);
-        public float queueSpacing = 35f; // Match world scale
-
-        private readonly List<AudienceController> waitingQueue = new List<AudienceController>();
-        private readonly List<AudienceController> insideAudience = new List<AudienceController>();
-
-        private Coroutine spawnRoutine;
-        private Coroutine serveRoutine;
+        private readonly List<AudienceController> activeAudiences = new List<AudienceController>();
+        private Coroutine initialSpawnRoutine;
+        private int pendingAmbientRespawns = 0;
 
         protected override void Awake()
         {
             base.Awake();
+            currentTicketPrice = 10;
         }
 
         private void Start()
@@ -54,145 +50,160 @@ namespace RoiRit.Managers
             isGameStarted = true;
             Time.timeScale = 1f;
 
-            if (spawnRoutine != null) StopCoroutine(spawnRoutine);
-            if (serveRoutine != null) StopCoroutine(serveRoutine);
+            if (initialSpawnRoutine != null) StopCoroutine(initialSpawnRoutine);
+            initialSpawnRoutine = StartCoroutine(SpawnInitialAmbientGuestsRoutine());
 
-            spawnRoutine = StartCoroutine(ContinuousSpawnRoutine());
-            serveRoutine = StartCoroutine(TicketServingRoutine());
             GameEvents.TriggerShowStateChanged(true);
         }
 
         public void TurnOffGame()
         {
             isGameStarted = false;
+            StopAllCoroutines();
+            initialSpawnRoutine = null;
+            pendingAmbientRespawns = 0;
 
-            if (spawnRoutine != null) StopCoroutine(spawnRoutine);
-            if (serveRoutine != null) StopCoroutine(serveRoutine);
-
-            // Return all active audiences to pool
             AudiencePoolManager.Instance?.ReturnAllAudiences();
-            waitingQueue.Clear();
-            insideAudience.Clear();
+            activeAudiences.Clear();
+
             GameEvents.TriggerShowStateChanged(false);
             GameEvents.TriggerAudienceCountChanged(0);
         }
 
-        public int GetInsideAudienceCount() => insideAudience.Count;
+        public int GetInsideAudienceCount() => activeAudiences.Count;
+        public int GetEffectiveTicketPrice() => currentTicketPrice;
+        public int GetMaxCapacity() => Mathf.Max(targetAmbientCount, activeAudiences.Count + 10);
 
-        public int GetMaxCapacity()
+        private IEnumerator SpawnInitialAmbientGuestsRoutine()
         {
-            int baseCap = currentLevel * audiencePerLevel;
-            int extra = PuppetStageManager.Instance != null ? PuppetStageManager.Instance.totalExtraCapacity : 0;
-            return baseCap + extra;
+            // Give SceneLoader/UI 1 frame to finish scene initialization
+            yield return null;
+
+            while (isGameStarted)
+            {
+                int currentAmbient = CountActiveAmbient() + pendingAmbientRespawns;
+                if (currentAmbient < targetAmbientCount)
+                {
+                    SpawnSingleAudience(isAmbient: true);
+                    yield return new WaitForSeconds(Random.Range(initialSpawnStaggerMin, initialSpawnStaggerMax));
+                }
+                else
+                {
+                    yield break;
+                }
+            }
         }
 
-        public int GetEffectiveTicketPrice()
+        private int CountActiveAmbient()
         {
-            float mult = PuppetStageManager.Instance != null ? PuppetStageManager.Instance.totalTicketMultiplier : 1f;
-            return Mathf.RoundToInt(currentTicketPrice * mult);
+            int c = 0;
+            for (int i = 0; i < activeAudiences.Count; i++)
+            {
+                if (activeAudiences[i] != null && activeAudiences[i].IsAmbientGuest)
+                    c++;
+            }
+            return c;
         }
 
-        public float GetEffectiveServiceInterval()
+        /// <summary>
+        /// Spawns a single pooled audience member under Audience_Village_Live at Waypoint_SpawnPoint.
+        /// </summary>
+        public AudienceController SpawnSingleAudience(bool isAmbient)
         {
-            float reduction = PuppetStageManager.Instance != null ? PuppetStageManager.Instance.totalServiceTimeReduction : 0f;
-            return Mathf.Max(0.15f, serviceInterval - reduction);
+            if (!isGameStarted || AudiencePoolManager.Instance == null) return null;
+
+            VillageWaypointNetwork wp = VillageWaypointNetwork.Instance;
+            Vector3 spawnPos = wp != null ? wp.GetSpawnPointPos() : new Vector3(-1483f, 2807f, -1f);
+
+            int stars = StageUpgradeManager.Instance != null ? StageUpgradeManager.Instance.CurrentFameStars : 0;
+            AudienceController aud = AudiencePoolManager.Instance.SpawnRandomAudience(stars, spawnPos);
+            if (aud != null)
+            {
+                if (!activeAudiences.Contains(aud))
+                    activeAudiences.Add(aud);
+
+                aud.BeginVillageVisit(this, wp, isAmbient);
+                GameEvents.TriggerAudienceCountChanged(activeAudiences.Count);
+            }
+            return aud;
+        }
+
+        /// <summary>
+        /// Spawns N extra guests staggered organically across [0..windowSeconds], so they arrive one by one smoothly.
+        /// Example: 5 guests over 6s -> slices of 1.2s with random offset inside each slice.
+        /// Example: 180 guests over 180s -> slices of 1.0s over the full 3-minute play.
+        /// </summary>
+        public Coroutine ScheduleExtraGuestsOverWindow(int guestCount, float windowSeconds)
+        {
+            if (guestCount <= 0 || windowSeconds <= 0f) return null;
+            return StartCoroutine(StaggeredGuestBatchRoutine(guestCount, windowSeconds));
+        }
+
+        private IEnumerator StaggeredGuestBatchRoutine(int guestCount, float windowSeconds)
+        {
+            float sliceDuration = windowSeconds / guestCount;
+            float elapsed = 0f;
+
+            for (int i = 0; i < guestCount; i++)
+            {
+                if (!isGameStarted) yield break;
+
+                float sliceStart = i * sliceDuration;
+                // Keep subtle random jitter inside each slice without overtaking the next slice
+                float minOffset = sliceDuration * 0.1f;
+                float maxOffset = sliceDuration * 0.85f;
+                float targetTime = sliceStart + Random.Range(minOffset, maxOffset);
+
+                float wait = Mathf.Max(0f, targetTime - elapsed);
+                if (wait > 0f)
+                {
+                    yield return new WaitForSeconds(wait);
+                    elapsed += wait;
+                }
+
+                if (!isGameStarted) yield break;
+                SpawnSingleAudience(isAmbient: false);
+            }
+        }
+
+        public void NotifyAudienceExited(AudienceController aud)
+        {
+            if (aud != null && activeAudiences.Contains(aud))
+            {
+                activeAudiences.Remove(aud);
+                GameEvents.TriggerAudienceCountChanged(activeAudiences.Count);
+            }
+
+            if (isGameStarted && aud != null && aud.IsAmbientGuest)
+            {
+                int totalAmbient = CountActiveAmbient() + pendingAmbientRespawns;
+                if (totalAmbient < targetAmbientCount)
+                {
+                    StartCoroutine(RespawnAmbientAfterDelayRoutine(Random.Range(respawnMinDelay, respawnMaxDelay)));
+                }
+            }
+        }
+
+        private IEnumerator RespawnAmbientAfterDelayRoutine(float delay)
+        {
+            pendingAmbientRespawns++;
+            yield return new WaitForSeconds(delay);
+            pendingAmbientRespawns = Mathf.Max(0, pendingAmbientRespawns - 1);
+
+            if (isGameStarted && CountActiveAmbient() < targetAmbientCount)
+            {
+                SpawnSingleAudience(isAmbient: true);
+            }
         }
 
         public void TriggerShowCompletedClimax()
         {
             if (!isGameStarted) return;
-
-            bool isBroken = WorkshopManager.Instance != null && WorkshopManager.Instance.isPuppetBroken;
-            if (isBroken) return; // Skip cheer if puppet broken
-
-            foreach (var aud in insideAudience)
+            foreach (var aud in activeAudiences)
             {
                 if (aud != null) aud.OnShowCompletedClimax();
             }
             GameEvents.TriggerShowClimax();
-        }
-
-        private IEnumerator ContinuousSpawnRoutine()
-        {
-            while (isGameStarted)
-            {
-                int maxCapacity = GetMaxCapacity();
-                int currentTotal = waitingQueue.Count + insideAudience.Count;
-
-                if (currentTotal < maxCapacity && spawnPoint != null && ticketCounter != null)
-                {
-                    SpawnAndQueueAudience();
-                }
-
-                yield return new WaitForSeconds(spawnInterval);
-            }
-        }
-
-        private IEnumerator TicketServingRoutine()
-        {
-            while (isGameStarted)
-            {
-                if (waitingQueue.Count > 0)
-                {
-                    AudienceController firstInLine = waitingQueue[0];
-                    waitingQueue.RemoveAt(0);
-
-                    if (firstInLine != null)
-                    {
-                        insideAudience.Add(firstInLine);
-                        GameEvents.TriggerAudienceCountChanged(insideAudience.Count);
-                        firstInLine.AdmitIntoTheater();
-                        UpdateQueuePositions();
-                    }
-                }
-
-                yield return new WaitForSeconds(GetEffectiveServiceInterval());
-            }
-        }
-
-        private void SpawnAndQueueAudience()
-        {
-            if (AudiencePoolManager.Instance == null) return;
-
-            int stars = StageUpgradeManager.Instance != null ? StageUpgradeManager.Instance.CurrentFameStars : 0;
-            Vector3 spawnPos = spawnPoint.position + new Vector3(Random.Range(-5f, 5f), 0, 0);
-
-            AudienceController aud = AudiencePoolManager.Instance.SpawnRandomAudience(stars, spawnPos);
-            if (aud != null)
-            {
-                int queueIndex = waitingQueue.Count;
-                waitingQueue.Add(aud);
-
-                Vector3 targetQueuePos = GetQueueSlotPosition(queueIndex);
-                aud.Initialize(this, watchArea, ticketCounter, entranceGate, exitGate, targetQueuePos);
-            }
-        }
-
-        public Vector3 GetQueueSlotPosition(int index)
-        {
-            Vector3 basePos = ticketCounter != null ? ticketCounter.position : Vector3.zero;
-            Vector3 offset = new Vector3(queueDirection.x, queueDirection.y, 0f).normalized * (index * queueSpacing);
-            return basePos + offset;
-        }
-
-        private void UpdateQueuePositions()
-        {
-            for (int i = 0; i < waitingQueue.Count; i++)
-            {
-                if (waitingQueue[i] != null)
-                {
-                    waitingQueue[i].MoveToQueueSlot(GetQueueSlotPosition(i));
-                }
-            }
-        }
-
-        public void OnAudienceLeft(AudienceController aud)
-        {
-            if (insideAudience.Contains(aud))
-            {
-                insideAudience.Remove(aud);
-                GameEvents.TriggerAudienceCountChanged(insideAudience.Count);
-            }
         }
     }
 }

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -7,9 +6,14 @@ using RoiRit.Managers;
 
 namespace RoiRit.UI
 {
+    /// <summary>
+    /// Centralized UI HUD and contextual modal coordinator for Scene Play.
+    /// Keeps Topbar stats updated live and opens the standalone Craft Stall,
+    /// Stage Performance, Ticket Booth, and Pause windows on demand.
+    /// </summary>
     public class UIManager : Singleton<UIManager>
     {
-        [Header("=== TOPBAR HUD ===")]
+        [Header("1. Topbar HUD")]
         public TextMeshProUGUI txtMoney;
         public TextMeshProUGUI txtIncomeRate;
         public TextMeshProUGUI txtStarRating;
@@ -19,8 +23,13 @@ namespace RoiRit.UI
         public TextMeshProUGUI txtProgressPercent;
         public Button btnPause;
 
-        [Header("=== MODAL DIALOGS ===")]
+        [Header("2. New Redesigned Modals")]
         public GameObject modalBackdrop;
+        public CraftStallModalUI craftStallModal;
+        public StagePerformanceModalUI stagePerformanceModal;
+        public TicketBoothModalUI ticketBoothModal;
+
+        [Header("3. Legacy / Optional References")]
         public GameObject modalToHe;
         public GameObject modalPuppetRepair;
         public GameObject modalStage;
@@ -28,215 +37,159 @@ namespace RoiRit.UI
         public GameObject modalStaff;
         public GameObject modalPause;
 
-        [Header("=== MINI-GAME POPUPS ===")]
+        [Header("4. Minigame Popups")]
         public GameObject toHeMiniGamePopup;
         public GameObject puppetRepairMiniGamePopup;
 
-        [Header("=== BOTTOM DOCK QUICK BUTTONS ===")]
+        [Header("5. Compatibility Fields")]
         public Button btnDockTicket;
         public Button btnDockStage;
         public Button btnDockToHe;
         public Button btnDockRepair;
         public Button btnDockStaff;
+        public float baseShowDuration = 60f;
 
-        [Header("=== SHOW PROGRESS SETTINGS ===")]
-        public float baseShowDuration = 10f;
-        private float showTimer = 0f;
-
-        private GameObject activeModal = null;
+        private string _activeModalName = string.Empty;
 
         protected override void Awake()
         {
             base.Awake();
+
+            if (modalBackdrop != null)
+            {
+                Button backdropBtn = modalBackdrop.GetComponent<Button>();
+                if (backdropBtn != null)
+                {
+                    backdropBtn.onClick.AddListener(CloseAllModals);
+                }
+            }
+
+            if (btnPause != null)
+            {
+                btnPause.onClick.AddListener(TogglePauseModal);
+            }
+
+            BindDockButtons();
         }
 
-        private void Start()
+        private void OnEnable()
         {
-            // Subscribe to Game Events
-            GameEvents.OnMoneyChanged += HandleMoneyChanged;
-            GameEvents.OnTicketPriceChanged += HandleTicketPriceChanged;
-            GameEvents.OnFameStarsChanged += HandleFameStarsChanged;
-            GameEvents.OnPuppetBuffsRecalculated += HandleBuffsChanged;
+            GameEvents.OnMoneyChanged += OnMoneyChanged;
+            GameEvents.OnTicketPriceChanged += OnTicketPriceChanged;
+            GameEvents.OnStallUpgraded += OnStallUpgraded;
+            GameEvents.OnStageScheduleUpdated += OnStageUpdated;
             GameEvents.OnOpenModalRequested += OpenModal;
             GameEvents.OnCloseAllModalsRequested += CloseAllModals;
-
-            // Bind Dock Buttons
-            if (btnDockTicket != null) btnDockTicket.onClick.AddListener(() => OpenModal("TicketBooth"));
-            if (btnDockStage != null) btnDockStage.onClick.AddListener(() => OpenModal("Stage"));
-            if (btnDockToHe != null) btnDockToHe.onClick.AddListener(() => OpenModal("ToHe"));
-            if (btnDockRepair != null) btnDockRepair.onClick.AddListener(() => OpenModal("PuppetRepair"));
-            if (btnDockStaff != null) btnDockStaff.onClick.AddListener(() => OpenModal("Staff"));
-            if (btnPause != null) btnPause.onClick.AddListener(() => OpenModal("Pause"));
-
-            // Initialize HUD state
-            if (EconomyManager.Instance != null)
-                HandleMoneyChanged(EconomyManager.Instance.CurrentMoney, 0, "");
-            
-            CloseAllModals();
         }
 
-        protected override void OnDestroy()
+        private void OnDisable()
         {
-            base.OnDestroy();
-            GameEvents.OnMoneyChanged -= HandleMoneyChanged;
-            GameEvents.OnTicketPriceChanged -= HandleTicketPriceChanged;
-            GameEvents.OnFameStarsChanged -= HandleFameStarsChanged;
-            GameEvents.OnPuppetBuffsRecalculated -= HandleBuffsChanged;
+            GameEvents.OnMoneyChanged -= OnMoneyChanged;
+            GameEvents.OnTicketPriceChanged -= OnTicketPriceChanged;
+            GameEvents.OnStallUpgraded -= OnStallUpgraded;
+            GameEvents.OnStageScheduleUpdated -= OnStageUpdated;
             GameEvents.OnOpenModalRequested -= OpenModal;
             GameEvents.OnCloseAllModalsRequested -= CloseAllModals;
         }
 
+        private void Start()
+        {
+            RefreshAllHUD();
+            CloseAllModals();
+        }
+
         private void Update()
         {
-            UpdateShowProgress();
+            UpdateStageBannerHUD();
         }
 
-        // ==========================================
-        // TOPBAR HUD UPDATE
-        // ==========================================
-        private void HandleMoneyChanged(double currentMoney, double delta, string source)
+        private void BindDockButtons()
         {
-            if (txtMoney != null)
-            {
-                txtMoney.text = EconomyManager.FormatCurrency(currentMoney);
-            }
+            if (btnDockTicket != null) btnDockTicket.onClick.AddListener(() => OpenModal("TicketBooth"));
+            if (btnDockStage != null) btnDockStage.onClick.AddListener(() => OpenModal("Stage"));
+            if (btnDockToHe != null) btnDockToHe.onClick.AddListener(() => OpenModal("Stall_ToHe"));
+            if (btnDockRepair != null) btnDockRepair.onClick.AddListener(() => OpenModal("Stall_PuppetWorkshop"));
+            if (btnDockStaff != null) btnDockStaff.onClick.AddListener(() => OpenModal("Stall_Souvenir"));
         }
 
-        private void HandleTicketPriceChanged(int price)
+        public bool IsAnyModalOpen() => !string.IsNullOrEmpty(_activeModalName);
+
+        public void OpenModal(string modalName)
         {
-            UpdateTicketIncomeText();
-        }
+            if (string.IsNullOrEmpty(modalName)) return;
 
-        private void HandleBuffsChanged()
-        {
-            UpdateTicketIncomeText();
-        }
-
-        private void UpdateTicketIncomeText()
-        {
-            if (txtIncomeRate == null) return;
-
-            int basePrice = ShowManager.Instance != null ? ShowManager.Instance.currentTicketPrice : 1000;
-            float multiplier = PuppetStageManager.Instance != null ? PuppetStageManager.Instance.totalTicketMultiplier : 1f;
-
-            if (multiplier > 1.0f)
-            {
-                int bonus = Mathf.RoundToInt(basePrice * (multiplier - 1f));
-                txtIncomeRate.text = $"{EconomyManager.FormatCurrency(basePrice)} <color=#44FF44>(+{EconomyManager.FormatCurrency(bonus)})</color>/vé";
-            }
-            else
-            {
-                txtIncomeRate.text = $"{EconomyManager.FormatCurrency(basePrice)}/vé";
-            }
-        }
-
-        private void HandleFameStarsChanged(int stars)
-        {
-            if (txtStarRating != null) txtStarRating.text = $"{stars}/5";
-            if (imgStarsFill != null) imgStarsFill.fillAmount = stars / 5f;
-
-            if (txtStageTitle != null)
-            {
-                switch (stars)
-                {
-                    case 0: txtStageTitle.text = "Sân Khấu Mới"; break;
-                    case 1: txtStageTitle.text = "Gánh Rối Làng"; break;
-                    case 2: txtStageTitle.text = "Nhà Rối Huyện"; break;
-                    case 3: txtStageTitle.text = "Phường Rối Tỉnh"; break;
-                    case 4: txtStageTitle.text = "Nhà Hát Quốc Gia"; break;
-                    case 5: txtStageTitle.text = "Huyền Thoại Múa Rối"; break;
-                }
-            }
-        }
-
-        private void UpdateShowProgress()
-        {
-            int puppetCount = PuppetStageManager.Instance != null ? PuppetStageManager.Instance.activePuppets.Count : 0;
-            if (puppetCount <= 0)
-            {
-                showTimer = 0f;
-                if (imgProgressFill != null) imgProgressFill.fillAmount = 0f;
-                if (txtProgressPercent != null) txtProgressPercent.text = "Chờ rối...";
-                return;
-            }
-
-            bool isBroken = WorkshopManager.Instance != null && WorkshopManager.Instance.isPuppetBroken;
-
-            float duration = baseShowDuration;
-            if (!isBroken)
-            {
-                float ratio = (6f - Mathf.Clamp(puppetCount, 1, 6)) / 5f;
-                duration = baseShowDuration * (1f + 0.90f * ratio);
-            }
-
-            showTimer += Time.deltaTime;
-            float progress = Mathf.Clamp01(showTimer / duration);
-
-            if (imgProgressFill != null) imgProgressFill.fillAmount = progress;
-            if (txtProgressPercent != null)
-            {
-                if (isBroken)
-                    txtProgressPercent.text = $"<color=orange>{Mathf.RoundToInt(progress * 100)}% (Hỏng)</color>";
-                else
-                    txtProgressPercent.text = $"{Mathf.RoundToInt(progress * 100)}%";
-            }
-
-            if (showTimer >= duration)
-            {
-                showTimer = 0f;
-                ShowManager.Instance?.TriggerShowCompletedClimax();
-            }
-        }
-
-        // ==========================================
-        // CONTEXTUAL MODAL NAVIGATION
-        // ==========================================
-        public void OpenModal(string modalKey)
-        {
+            bool isSameModal = _activeModalName == modalName;
             CloseAllModals();
+            if (isSameModal) return;
 
-            GameObject targetModal = null;
-            switch (modalKey)
+            _activeModalName = modalName;
+            if (modalBackdrop != null) modalBackdrop.SetActive(true);
+
+            switch (modalName)
             {
-                case "ToHe":
-                    targetModal = modalToHe;
+                case "Stall_ToHe":
+                    OpenCraftStallOrFallback(StallType.ToHe, modalToHe);
                     break;
-                case "PuppetRepair":
-                    targetModal = modalPuppetRepair;
+                case "Stall_PuppetWorkshop":
+                    OpenCraftStallOrFallback(StallType.PuppetWorkshop, modalPuppetRepair);
+                    break;
+                case "Stall_Souvenir":
+                    OpenCraftStallOrFallback(StallType.Souvenir, modalStaff);
                     break;
                 case "Stage":
-                    targetModal = modalStage;
+                    if (stagePerformanceModal != null) stagePerformanceModal.Open();
+                    else modalStage?.SetActive(true);
                     break;
                 case "TicketBooth":
-                    targetModal = modalTicketBooth;
-                    break;
-                case "Staff":
-                    targetModal = modalStaff;
+                    if (ticketBoothModal != null) ticketBoothModal.Open();
+                    else modalTicketBooth?.SetActive(true);
                     break;
                 case "Pause":
-                    targetModal = modalPause;
+                    modalPause?.SetActive(true);
+                    Time.timeScale = 0f;
                     break;
             }
+        }
 
-            if (targetModal != null)
+        private void OpenCraftStallOrFallback(StallType stallType, GameObject legacyFallback)
+        {
+            if (craftStallModal != null)
             {
-                activeModal = targetModal;
-                if (modalBackdrop != null) modalBackdrop.SetActive(true);
-                targetModal.SetActive(true);
+                craftStallModal.Open(stallType);
+            }
+            else if (legacyFallback != null)
+            {
+                legacyFallback.SetActive(true);
             }
         }
 
         public void CloseAllModals()
         {
-            if (modalBackdrop != null) modalBackdrop.SetActive(false);
-            if (modalToHe != null) modalToHe.SetActive(false);
-            if (modalPuppetRepair != null) modalPuppetRepair.SetActive(false);
-            if (modalStage != null) modalStage.SetActive(false);
-            if (modalTicketBooth != null) modalTicketBooth.SetActive(false);
-            if (modalStaff != null) modalStaff.SetActive(false);
-            if (modalPause != null) modalPause.SetActive(false);
+            _activeModalName = string.Empty;
 
-            activeModal = null;
+            if (modalBackdrop != null) modalBackdrop.SetActive(false);
+
+            craftStallModal?.Close();
+            stagePerformanceModal?.Close();
+            ticketBoothModal?.Close();
+
+            modalToHe?.SetActive(false);
+            modalPuppetRepair?.SetActive(false);
+            modalStage?.SetActive(false);
+            modalTicketBooth?.SetActive(false);
+            modalStaff?.SetActive(false);
+            toHeMiniGamePopup?.SetActive(false);
+            puppetRepairMiniGamePopup?.SetActive(false);
+
+            if (modalPause != null && modalPause.activeSelf)
+            {
+                modalPause.SetActive(false);
+            }
+
+            if (Time.timeScale == 0f)
+            {
+                Time.timeScale = 1f;
+            }
         }
 
         public void OpenToHeMiniGame()
@@ -244,7 +197,12 @@ namespace RoiRit.UI
             CloseAllModals();
             if (toHeMiniGamePopup != null)
             {
+                if (modalBackdrop != null) modalBackdrop.SetActive(true);
                 toHeMiniGamePopup.SetActive(true);
+            }
+            else
+            {
+                InGameNotification.Instance?.ShowWarning("Không tìm thấy giao diện trò chơi Nặn Tò He!");
             }
         }
 
@@ -253,7 +211,126 @@ namespace RoiRit.UI
             CloseAllModals();
             if (puppetRepairMiniGamePopup != null)
             {
+                if (modalBackdrop != null) modalBackdrop.SetActive(true);
                 puppetRepairMiniGamePopup.SetActive(true);
+            }
+            else
+            {
+                InGameNotification.Instance?.ShowWarning("Không tìm thấy giao diện trò chơi Sửa Rối!");
+            }
+        }
+
+        private void TogglePauseModal()
+        {
+            PauseMenuController pauseController = FindAnyObjectByType<PauseMenuController>();
+            if (pauseController != null)
+            {
+                if (pauseController.isPaused) pauseController.ResumeGame();
+                else pauseController.PauseGame();
+                return;
+            }
+
+            OpenModal("Pause");
+        }
+
+        public void RefreshAllHUD()
+        {
+            if (EconomyManager.Instance != null)
+            {
+                UpdateMoneyText(EconomyManager.Instance.CurrentMoney);
+                UpdateTicketRateText(EconomyManager.Instance.baseTicketPrice);
+            }
+
+            UpdateVillageStarRating();
+            UpdateStageBannerHUD();
+        }
+
+        private void OnMoneyChanged(double currentMoney, double delta, string source) => UpdateMoneyText(currentMoney);
+        private void OnTicketPriceChanged(int newPrice) => UpdateTicketRateText(newPrice);
+        private void OnStallUpgraded(StallType stall, int newLevel) => UpdateVillageStarRating();
+        private void OnStageUpdated()
+        {
+            UpdateVillageStarRating();
+            UpdateStageBannerHUD();
+        }
+
+        private void UpdateMoneyText(double currentMoney)
+        {
+            if (txtMoney != null)
+            {
+                txtMoney.text = EconomyManager.FormatCurrency(currentMoney);
+            }
+        }
+
+        private void UpdateTicketRateText(int ticketPrice)
+        {
+            if (txtIncomeRate != null)
+            {
+                txtIncomeRate.text = $"Vé cổng: {ticketPrice} coin";
+            }
+        }
+
+        private void UpdateVillageStarRating()
+        {
+            float progressRatio = 0.2f;
+            int stars = 1;
+
+            if (StallManager.Instance != null)
+            {
+                int l1 = StallManager.Instance.GetStallData(StallType.ToHe)?.skillLevel ?? 1;
+                int l2 = StallManager.Instance.GetStallData(StallType.PuppetWorkshop)?.skillLevel ?? 1;
+                int l3 = StallManager.Instance.GetStallData(StallType.Souvenir)?.skillLevel ?? 1;
+                float avgLevel = (l1 + l2 + l3) / 3f;
+                progressRatio = Mathf.Clamp01(avgLevel / StallManager.MAX_SKILL_LEVEL);
+                stars = Mathf.Clamp(Mathf.CeilToInt(avgLevel / 2f), 1, 5);
+            }
+
+            if (imgStarsFill != null) imgStarsFill.fillAmount = progressRatio;
+            if (txtStarRating != null) txtStarRating.text = $"{stars}/5";
+
+            if (txtStageTitle != null)
+            {
+                txtStageTitle.text = stars switch
+                {
+                    5 => "Đệ Nhất Phường Rối",
+                    4 => "Rạp Thủy Đình Nức Tiếng",
+                    3 => "Rạp Hát Đông Khách",
+                    2 => "Sân Rối Làng Quê",
+                    _ => "Phường Rối Mới Lập"
+                };
+            }
+        }
+
+        private void UpdateStageBannerHUD()
+        {
+            PuppetStageManager stage = PuppetStageManager.Instance;
+            if (stage == null) return;
+
+            if (stage.IsSpecialPlayActive && stage.ActivePlay != null)
+            {
+                float total = Mathf.Max(1f, stage.ActivePlay.durationSeconds);
+                float rem = Mathf.Clamp(stage.ActivePlayRemainingSeconds, 0f, total);
+                if (imgProgressFill != null) imgProgressFill.fillAmount = rem / total;
+                if (txtProgressPercent != null)
+                {
+                    int sec = Mathf.CeilToInt(rem);
+                    txtProgressPercent.text = $"{stage.ActivePlay.playTitle} ({sec / 60}p{sec % 60:00}s)";
+                }
+                return;
+            }
+
+            int activeCount = stage.activePuppets != null ? stage.activePuppets.Count : 0;
+            if (imgProgressFill != null)
+            {
+                imgProgressFill.fillAmount = Mathf.Clamp01((float)activeCount / PuppetStageManager.MAX_SLOTS);
+            }
+
+            if (txtProgressPercent != null)
+            {
+                int guests = ShowManager.Instance != null ? ShowManager.Instance.GetInsideAudienceCount() : 0;
+                txtProgressPercent.text = activeCount > 0
+                    ? $"Đang diễn {activeCount}/{PuppetStageManager.MAX_SLOTS} rối • {guests} khách"
+                    : $"Rạp Thủy Đình • {guests} khách";
             }
         }
     }

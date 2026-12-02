@@ -6,14 +6,23 @@ namespace RoiRit.Managers
     public class EconomyManager : Singleton<EconomyManager>
     {
         [Header("Starting Economy")]
-        public double currentMoney = 100000;
-        public int baseTicketPrice = 1000;
+        public double currentMoney = 100;
+        public int baseTicketPrice = 10;
 
         public double CurrentMoney => currentMoney;
 
         protected override void Awake()
         {
             base.Awake();
+            // Clamp unreasonable legacy serialized values cleanly to gameplay start coin (100) if untouched
+            if (currentMoney > 10000)
+            {
+                currentMoney = 100;
+            }
+            if (baseTicketPrice > 100)
+            {
+                baseTicketPrice = 10;
+            }
         }
 
         private void Start()
@@ -29,12 +38,18 @@ namespace RoiRit.Managers
             currentMoney += amount;
             GameEvents.TriggerMoneyChanged(currentMoney, amount, source);
 
-            // Also synchronize with legacy TopBarController if present
             if (TopBarController.Instance != null && TopBarController.Instance.currentMoney != currentMoney)
             {
                 TopBarController.Instance.currentMoney = currentMoney;
                 TopBarController.Instance.UpdateEconomyUI();
             }
+        }
+
+        public void AddMoneyAtWorldPosition(int amount, Vector3 worldPos, string source)
+        {
+            if (amount <= 0) return;
+            AddMoney(amount, source);
+            GameEvents.TriggerWorldCoinEarned(worldPos, amount, source);
         }
 
         public bool SpendMoney(double amount)
@@ -64,7 +79,7 @@ namespace RoiRit.Managers
 
         public void SetBaseTicketPrice(int price)
         {
-            baseTicketPrice = Mathf.Max(100, price);
+            baseTicketPrice = Mathf.Max(1, price);
             GameEvents.TriggerTicketPriceChanged(baseTicketPrice);
         }
 
@@ -74,8 +89,6 @@ namespace RoiRit.Managers
                 return (amount / 1_000_000_000D).ToString("0.#") + "B";
             if (amount >= 1_000_000)
                 return (amount / 1_000_000D).ToString("0.#") + "M";
-            if (amount >= 1_000)
-                return (amount / 1_000D).ToString("0.#") + "K";
 
             return amount.ToString("N0");
         }

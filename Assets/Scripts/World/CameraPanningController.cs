@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -8,14 +9,14 @@ namespace RoiRit.World
     public class CameraPanningController : MonoBehaviour
     {
         [Header("Movement Speed")]
-        public float moveSpeed = 400f;
+        public float moveSpeed = 1200f;
         public float dragSpeed = 1.0f;
-        public float smoothTime = 0.1f;
+        public float smoothTime = 0.08f;
 
         [Header("Zoom Settings")]
-        public float minZoom = 250f;
-        public float maxZoom = 900f;
-        public float zoomSpeed = 80f;
+        public float minZoom = 350f;
+        public float maxZoom = 1400f;
+        public float zoomSpeed = 100f;
 
         [Header("Bounds Box (Collider)")]
         public Collider2D boundsCollider;
@@ -23,18 +24,28 @@ namespace RoiRit.World
         private Camera cam;
         private Vector3 targetPos;
         private Vector3 currentVelocity;
-        private Vector3 dragOrigin;
-        private bool isDragging = false;
+        private Vector3 dragOriginWorld;
+        private Vector2 pointerDownScreenPos;
+        private bool isPointerDraggingCamera = false;
+        private bool pointerStartedOverUI = false;
+        private const float LEFT_DRAG_THRESHOLD_PX = 12f;
+
         private float minX, maxX, minY, maxY;
 
         private void Awake()
         {
             cam = GetComponent<Camera>();
+            if (cam == null) cam = Camera.main;
             targetPos = transform.position;
         }
 
         private void Start()
         {
+            if (boundsCollider == null)
+            {
+                GameObject cb = GameObject.Find("Camera_Bounds");
+                if (cb != null) boundsCollider = cb.GetComponent<Collider2D>();
+            }
             UpdateBounds();
         }
 
@@ -47,7 +58,7 @@ namespace RoiRit.World
 
             Bounds b = boundsCollider.bounds;
 
-            if (b.size.x > camHalfWidth * 2)
+            if (b.size.x > camHalfWidth * 2f)
             {
                 minX = b.min.x + camHalfWidth;
                 maxX = b.max.x - camHalfWidth;
@@ -57,7 +68,7 @@ namespace RoiRit.World
                 minX = maxX = b.center.x;
             }
 
-            if (b.size.y > camHalfHeight * 2)
+            if (b.size.y > camHalfHeight * 2f)
             {
                 minY = b.min.y + camHalfHeight;
                 maxY = b.max.y - camHalfHeight;
@@ -70,11 +81,12 @@ namespace RoiRit.World
 
         private void Update()
         {
+            if (cam == null) return;
+
             HandleKeyboardInput();
             HandleMouseDragInput();
             HandleZoomInput();
 
-            // Smooth position lerp
             Vector3 clampedPos = targetPos;
             if (boundsCollider != null)
             {
@@ -106,7 +118,7 @@ namespace RoiRit.World
 
             if (h != 0f || v != 0f)
             {
-                Vector3 move = new Vector3(h, v, 0f).normalized * moveSpeed * Time.deltaTime;
+                Vector3 move = new Vector3(h, v, 0f).normalized * moveSpeed * Time.unscaledDeltaTime;
                 targetPos += move;
             }
         }
@@ -114,54 +126,55 @@ namespace RoiRit.World
         private void HandleMouseDragInput()
         {
 #if ENABLE_INPUT_SYSTEM
-            if (Mouse.current != null)
+            if (Mouse.current == null) return;
+
+            Vector2 screenPos = Mouse.current.position.ReadValue();
+            bool anyDown = Mouse.current.rightButton.wasPressedThisFrame ||
+                           Mouse.current.middleButton.wasPressedThisFrame ||
+                           Mouse.current.leftButton.wasPressedThisFrame;
+
+            if (anyDown)
             {
-                // Right click or middle click to drag
-                if (Mouse.current.rightButton.wasPressedThisFrame || Mouse.current.middleButton.wasPressedThisFrame)
+                pointerStartedOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+                pointerDownScreenPos = screenPos;
+                dragOriginWorld = cam.ScreenToWorldPoint(screenPos);
+                isPointerDraggingCamera = false;
+            }
+
+            if (!pointerStartedOverUI)
+            {
+                bool rightOrMiddleHeld = Mouse.current.rightButton.isPressed || Mouse.current.middleButton.isPressed;
+                bool leftHeld = Mouse.current.leftButton.isPressed;
+
+                if (rightOrMiddleHeld || (leftHeld && Vector2.Distance(screenPos, pointerDownScreenPos) > LEFT_DRAG_THRESHOLD_PX))
                 {
-                    dragOrigin = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                    isDragging = true;
-                }
-                else if (Mouse.current.rightButton.isPressed || Mouse.current.middleButton.isPressed)
-                {
-                    if (isDragging)
+                    if (!isPointerDraggingCamera)
                     {
-                        Vector3 currentMouseWorld = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                        Vector3 diff = dragOrigin - currentMouseWorld;
+                        isPointerDraggingCamera = true;
+                        dragOriginWorld = cam.ScreenToWorldPoint(screenPos);
+                    }
+                    else
+                    {
+                        Vector3 currentMouseWorld = cam.ScreenToWorldPoint(screenPos);
+                        Vector3 diff = dragOriginWorld - currentMouseWorld;
                         targetPos += diff * dragSpeed;
-                        dragOrigin = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
                     }
                 }
-                else
-                {
-                    isDragging = false;
-                }
             }
-#else
-            if (Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
+
+            if (!Mouse.current.rightButton.isPressed && !Mouse.current.middleButton.isPressed && !Mouse.current.leftButton.isPressed)
             {
-                dragOrigin = cam.ScreenToWorldPoint(Input.mousePosition);
-                isDragging = true;
-            }
-            else if (Input.GetMouseButton(1) || Input.GetMouseButton(2))
-            {
-                if (isDragging)
-                {
-                    Vector3 currentMouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
-                    Vector3 diff = dragOrigin - currentMouseWorld;
-                    targetPos += diff * dragSpeed;
-                    dragOrigin = cam.ScreenToWorldPoint(Input.mousePosition);
-                }
-            }
-            else
-            {
-                isDragging = false;
+                isPointerDraggingCamera = false;
+                pointerStartedOverUI = false;
             }
 #endif
         }
 
         private void HandleZoomInput()
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                return;
+
             float scroll = 0f;
 #if ENABLE_INPUT_SYSTEM
             if (Mouse.current != null)
