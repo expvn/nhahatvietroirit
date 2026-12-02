@@ -52,10 +52,12 @@ namespace RoiRit.UI
 
         private static readonly Color CardIdleBg = new Color(1f, 0.98f, 0.94f, 1f);
         private static readonly Color CardActiveBg = new Color(0.89f, 0.97f, 0.90f, 1f);
+        private static readonly Color CardRestingBg = new Color(0.95f, 0.91f, 0.86f, 1f);
         private static readonly Color CardPlayActiveBg = new Color(1f, 0.95f, 0.80f, 1f);
 
-        private static readonly Color BtnPerformColor = new Color(0.68f, 0.16f, 0.14f, 1f);
+        private static readonly Color BtnPerformColor = new Color(0.745098f, 0.117647f, 0.176471f, 1f);
         private static readonly Color BtnActiveColor = new Color(0.16f, 0.58f, 0.34f, 1f);
+        private static readonly Color BtnRestingColor = new Color(0.54f, 0.39f, 0.25f, 1f);
         private static readonly Color BtnGoldColor = new Color(0.80f, 0.54f, 0.10f, 1f);
         private static readonly Color BtnDisabledColor = new Color(0.48f, 0.44f, 0.40f, 1f);
 
@@ -194,11 +196,14 @@ namespace RoiRit.UI
                 if (card.txtDescription != null) card.txtDescription.text = puppet.GetPerformanceSummary();
 
                 bool isPerforming = stage.IsPuppetPerforming(puppet);
+                bool isResting = !specialActive && !isPerforming && stage.IsPuppetOnCooldown(puppet);
                 bool canAfford = money >= puppet.performCost;
 
                 if (card.imgCardBg != null)
                 {
-                    card.imgCardBg.color = specialActive ? CardPlayActiveBg : (isPerforming ? CardActiveBg : CardIdleBg);
+                    card.imgCardBg.color = specialActive
+                        ? CardPlayActiveBg
+                        : (isPerforming ? CardActiveBg : (isResting ? CardRestingBg : CardIdleBg));
                 }
 
                 if (specialActive)
@@ -209,6 +214,11 @@ namespace RoiRit.UI
                 {
                     int rem = Mathf.CeilToInt(stage.GetPuppetRemainingSeconds(puppet));
                     SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnActiveColor, $"ĐANG DIỄN ({rem}s)");
+                }
+                else if (isResting)
+                {
+                    int restRem = Mathf.CeilToInt(stage.GetCooldownRemainingSeconds(puppet));
+                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnRestingColor, $"NGHỈ NGƠI ({restRem}s)");
                 }
                 else if (!canAfford)
                 {

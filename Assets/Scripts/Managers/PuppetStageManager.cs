@@ -43,6 +43,9 @@ namespace RoiRit.Managers
 
         private readonly Dictionary<PuppetData, ActivePuppetPerformance> _activePuppetPerformances
             = new Dictionary<PuppetData, ActivePuppetPerformance>();
+        private readonly Dictionary<PuppetData, float> _puppetCooldowns
+            = new Dictionary<PuppetData, float>();
+        private readonly List<PuppetData> _cooldownKeysBuffer = new List<PuppetData>();
 
         public SpecialPlayDefinition ActivePlay { get; private set; }
         public float ActivePlayRemainingSeconds { get; private set; }
@@ -65,6 +68,7 @@ namespace RoiRit.Managers
         private void Update()
         {
             UpdateIndividualPuppetTimers();
+            UpdatePuppetCooldowns();
         }
 
         private void ResolveStageSlots()
@@ -150,6 +154,18 @@ namespace RoiRit.Managers
             return IsSpecialPlayActive || _activePuppetPerformances.ContainsKey(data);
         }
 
+        public bool IsPuppetOnCooldown(PuppetData data)
+        {
+            if (data == null) return false;
+            return _puppetCooldowns.TryGetValue(data, out float rem) && rem > 0.05f;
+        }
+
+        public float GetCooldownRemainingSeconds(PuppetData data)
+        {
+            if (data == null) return 0f;
+            return _puppetCooldowns.TryGetValue(data, out float rem) && rem > 0f ? rem : 0f;
+        }
+
         public float GetPuppetRemainingSeconds(PuppetData data)
         {
             if (data == null) return 0f;
@@ -174,6 +190,13 @@ namespace RoiRit.Managers
             if (_activePuppetPerformances.ContainsKey(data))
             {
                 if (InGameNotification.Instance != null) InGameNotification.Instance.ShowWarning($"{data.puppetName} đang biểu diễn trên sân khấu!");
+                return false;
+            }
+
+            if (IsPuppetOnCooldown(data))
+            {
+                int waitSec = Mathf.CeilToInt(GetCooldownRemainingSeconds(data));
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowWarning($"{data.puppetName} đang nghỉ ngơi (còn {waitSec}s)!");
                 return false;
             }
 
@@ -281,8 +304,49 @@ namespace RoiRit.Managers
             }
             activePuppets.Remove(data);
 
+            StartPuppetRestCooldown(data);
+
             GameEvents.TriggerPuppetPerformanceEnded(data.puppetName, slotIdx);
             GameEvents.TriggerStageScheduleUpdated();
+        }
+
+        private void StartPuppetRestCooldown(PuppetData data)
+        {
+            if (data == null) return;
+            float restSeconds = data.restCooldownSeconds > 0f ? data.restCooldownSeconds : 30f;
+            _puppetCooldowns[data] = restSeconds;
+        }
+
+        private void UpdatePuppetCooldowns()
+        {
+            if (_puppetCooldowns.Count == 0) return;
+
+            _cooldownKeysBuffer.Clear();
+            foreach (var key in _puppetCooldowns.Keys)
+            {
+                _cooldownKeysBuffer.Add(key);
+            }
+
+            bool anyExpired = false;
+            for (int i = 0; i < _cooldownKeysBuffer.Count; i++)
+            {
+                PuppetData data = _cooldownKeysBuffer[i];
+                float remaining = _puppetCooldowns[data] - Time.deltaTime;
+                if (remaining <= 0f)
+                {
+                    _puppetCooldowns.Remove(data);
+                    anyExpired = true;
+                }
+                else
+                {
+                    _puppetCooldowns[data] = remaining;
+                }
+            }
+
+            if (anyExpired)
+            {
+                GameEvents.TriggerStageScheduleUpdated();
+            }
         }
 
         /// <summary>
@@ -354,6 +418,11 @@ namespace RoiRit.Managers
             playShowCoroutine = null;
 
             ClearAllStageSlots();
+
+            for (int i = 0; i < puppetCatalog.Count; i++)
+            {
+                StartPuppetRestCooldown(puppetCatalog[i]);
+            }
 
             GameEvents.TriggerPlayShowEnded(finishedTitle);
             GameEvents.TriggerStageScheduleUpdated();

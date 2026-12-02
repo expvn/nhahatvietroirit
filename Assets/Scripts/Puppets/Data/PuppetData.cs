@@ -35,6 +35,8 @@ public class PuppetData : ScriptableObject
     public int guestBatchCount = 2;
     [Tooltip("Chu kỳ gọi thêm khách (giây)")]
     public float guestCallIntervalSeconds = 15f;
+    [Tooltip("Thời gian nghỉ ngơi sau khi diễn xong (giây)")]
+    public float restCooldownSeconds = 30f;
 
     [Header("4. Trường Tương Thích (Legacy)")]
     public int scenarioId = 1;
@@ -56,7 +58,8 @@ public class PuppetData : ScriptableObject
     {
         int minutes = Mathf.RoundToInt(performDurationSeconds / 60f);
         string durStr = minutes >= 1 ? $"{minutes} phút" : $"{Mathf.RoundToInt(performDurationSeconds)} giây";
-        return $"Gọi thêm {guestBatchCount} khách mỗi {Mathf.RoundToInt(guestCallIntervalSeconds)} giây.\nHiệu lực trong {durStr}.";
+        int restSec = Mathf.RoundToInt(restCooldownSeconds > 0f ? restCooldownSeconds : 30f);
+        return $"Gọi {guestBatchCount} khách / {Mathf.RoundToInt(guestCallIntervalSeconds)}s • Diễn {durStr} • Nghỉ {restSec}s.";
     }
 
     public bool IsUnlocked() => isUnlocked;

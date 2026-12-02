@@ -26,6 +26,7 @@ MonoBehaviour:
   performDurationSeconds: 60
   guestBatchCount: 3
   guestCallIntervalSeconds: 8
+  restCooldownSeconds: 50
   isUnlocked: 1
   isEquipped: 0
   unlockPrice: 120
