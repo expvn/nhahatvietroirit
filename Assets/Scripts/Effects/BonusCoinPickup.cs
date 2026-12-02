@@ -29,10 +29,13 @@ namespace RoiRit.Effects
         {
             baseScale = worldScale;
 
-            if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
-            if (spriteRenderer == null) spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+                if (spriteRenderer == null) spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
+                spriteRenderer.sortingOrder = 4800;
+            }
             spriteRenderer.sprite = coinSprite;
-            spriteRenderer.sortingOrder = 4800;
             spriteRenderer.color = Color.white;
 
             if (clickCollider == null) clickCollider = GetComponent<CircleCollider2D>();

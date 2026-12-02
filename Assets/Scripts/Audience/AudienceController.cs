@@ -27,6 +27,14 @@ namespace RoiRit.Audience
     [RequireComponent(typeof(SpriteRenderer))]
     public class AudienceController : MonoBehaviour
     {
+        public static readonly List<AudienceController> ActiveAudience = new List<AudienceController>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticTracking()
+        {
+            ActiveAudience.Clear();
+        }
+
         [Header("Movement Settings")]
         public float moveSpeed = 200f;
         public float fixedZ = -1f;
@@ -49,6 +57,7 @@ namespace RoiRit.Audience
 
         public AudienceState CurrentState { get; private set; } = AudienceState.Pooled;
         public bool IsAmbientGuest { get; private set; }
+        public Vector3 TargetDestination => isMoving ? targetDestination : transform.position;
 
         private ShowManager showManager;
         private VillageWaypointNetwork waypoints;
@@ -61,16 +70,19 @@ namespace RoiRit.Audience
         {
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
+        }
 
-            if (spriteRenderer != null)
+        private void OnEnable()
+        {
+            if (!ActiveAudience.Contains(this))
             {
-                spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
-                UpdateSortingOrder();
+                ActiveAudience.Add(this);
             }
         }
 
         private void OnDisable()
         {
+            ActiveAudience.Remove(this);
             if (lifecycleRoutine != null)
             {
                 StopCoroutine(lifecycleRoutine);
@@ -88,14 +100,10 @@ namespace RoiRit.Audience
             activeMoveSpeed = Mathf.Max(220f, moveSpeed) * Random.Range(0.92f, 1.12f);
 
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
-                UpdateSortingOrder();
-            }
 
-            Vector3 spawnPos = waypoints != null ? waypoints.GetSpawnPointPos() : transform.position;
+            Vector3 spawnPos = waypoints != null ? waypoints.GetSpawnPointPos(transform) : transform.position;
             transform.position = new Vector3(spawnPos.x, spawnPos.y, fixedZ);
+            targetDestination = transform.position;
 
             if (lifecycleRoutine != null) StopCoroutine(lifecycleRoutine);
             lifecycleRoutine = StartCoroutine(VillageLifecycleRoutine());
@@ -122,20 +130,11 @@ namespace RoiRit.Audience
             }
 
             transform.position = Vector3.MoveTowards(current, target, activeMoveSpeed * Time.deltaTime);
-            UpdateSortingOrder();
 
             if (Vector2.Distance(transform.position, target) <= 1.5f)
             {
                 transform.position = target;
                 isMoving = false;
-            }
-        }
-
-        private void UpdateSortingOrder()
-        {
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.sortingOrder = 5000 - Mathf.RoundToInt(transform.position.y);
             }
         }
 
@@ -154,18 +153,18 @@ namespace RoiRit.Audience
             if (waypoints == null) waypoints = VillageWaypointNetwork.Instance;
             if (waypoints == null) yield break;
 
-            // 1. MANDATORY: Walk from Waypoint_SpawnPoint to Waypoint_TicketCounter (x +- 10)
+            // 1. MANDATORY: Walk from Waypoint_SpawnPoint to a random open spot near Waypoint_TicketCounter
             CurrentState = AudienceState.MovingToTicketCounter;
-            yield return MoveToPointRoutine(waypoints.GetTicketCounterPos());
+            yield return MoveToPointRoutine(waypoints.GetTicketCounterPos(transform));
 
-            // Buy Ticket -> always grants 10 coin!
+            // Buy Ticket -> always grants 10đ!
             CurrentState = AudienceState.BuyingTicket;
             yield return new WaitForSeconds(Random.Range(ticketPauseMin, ticketPauseMax));
             GrantTicketPurchase();
 
-            // 2. Walk to Gate_Entrance (x +- 10) & Watch Water Puppet Show
+            // 2. Walk to a random open spot in the Gate_Entrance viewing courtyard & watch show
             CurrentState = AudienceState.MovingToStageEntrance;
-            yield return MoveToPointRoutine(waypoints.GetGateEntrancePos());
+            yield return MoveToPointRoutine(waypoints.GetGateEntrancePos(transform));
 
             CurrentState = AudienceState.WatchingShow;
             float watchDur = Random.Range(watchShowMin, watchShowMax);
@@ -194,12 +193,12 @@ namespace RoiRit.Audience
 
                 StallType nextStall = availableStalls[i];
 
-                // Walk along main central road spine to next stall's road junction (x +- 10)
+                // Walk along main central road spine to next stall's road junction
                 CurrentState = AudienceState.MovingToStall;
-                yield return MoveToPointRoutine(waypoints.GetStallRoadApproachPos(nextStall));
+                yield return MoveToPointRoutine(waypoints.GetStallRoadApproachPos(nextStall, transform));
 
-                // Enter the stall counter (x +- 5)
-                yield return MoveToPointRoutine(waypoints.GetStallStopPos(nextStall));
+                // Enter an open spot around the stall counter
+                yield return MoveToPointRoutine(waypoints.GetStallStopPos(nextStall, transform));
 
                 // Stand at stall for random time and maybe purchase service
                 CurrentState = AudienceState.VisitingStall;
@@ -211,9 +210,9 @@ namespace RoiRit.Audience
                 yield return new WaitForSeconds(stopDur * 0.4f);
                 stallsVisited++;
 
-                // Step out onto the main central road (<Stall> (1) within x +- 5, y +- 5)
+                // Step out onto a random open spot along the main central road (<Stall> (1))
                 CurrentState = AudienceState.ReturningToMainRoad;
-                yield return MoveToPointRoutine(waypoints.GetStallRoadReturnPos(nextStall));
+                yield return MoveToPointRoutine(waypoints.GetStallRoadReturnPos(nextStall, transform));
                 lastStallOnRoad = nextStall;
             }
 
@@ -228,12 +227,12 @@ namespace RoiRit.Audience
                 if (lastStallOnRoad != StallType.PuppetWorkshop)
                 {
                     CurrentState = AudienceState.MovingToSightseeing;
-                    yield return MoveToPointRoutine(waypoints.GetPuppetRoadExitJunctionPos());
+                    yield return MoveToPointRoutine(waypoints.GetPuppetRoadExitJunctionPos(transform));
                 }
 
-                // Walk to Gate_Exit (1) or Gate_Exit (2) within x +- 5, y +- 5
+                // Walk to a random open spot around Gate_Exit (1) or Gate_Exit (2)
                 CurrentState = AudienceState.MovingToSightseeing;
-                yield return MoveToPointRoutine(waypoints.GetSightseeingPos(sightIdx));
+                yield return MoveToPointRoutine(waypoints.GetSightseeingPos(sightIdx, transform));
 
                 // Stand & sightsee for a moment
                 CurrentState = AudienceState.Sightseeing;
@@ -244,12 +243,12 @@ namespace RoiRit.Audience
             if (wantSightseeing || lastStallOnRoad != StallType.PuppetWorkshop)
             {
                 CurrentState = AudienceState.WalkingToExit;
-                yield return MoveToPointRoutine(waypoints.GetPuppetRoadExitJunctionPos());
+                yield return MoveToPointRoutine(waypoints.GetPuppetRoadExitJunctionPos(transform));
             }
 
             // Final walk to Gate_Exit
             CurrentState = AudienceState.WalkingToExit;
-            yield return MoveToPointRoutine(waypoints.GetGateExitPos());
+            yield return MoveToPointRoutine(waypoints.GetGateExitPos(transform));
 
             // Recycle cleanly back to Audience_Village_Live Object Pool
             FinishAndRecycle();

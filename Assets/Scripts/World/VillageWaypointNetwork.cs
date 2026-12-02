@@ -1,12 +1,12 @@
-using System.Collections.Generic;
 using UnityEngine;
+using RoiRit.Audience;
 using RoiRit.Core;
 
 namespace RoiRit.World
 {
     /// <summary>
     /// Centralized Village Waypoint Graph for Play Scene navigation.
-    /// Ensures audience follows the main road spine, stall branches, and sightseeing spots accurately.
+    /// Scatters guests into random, non-overlapping positions around each marked waypoint.
     /// </summary>
     public class VillageWaypointNetwork : Singleton<VillageWaypointNetwork>
     {
@@ -29,6 +29,18 @@ namespace RoiRit.World
         [Header("Sightseeing Spots")]
         public Transform gateExit1;             // Gate_Exit (1)
         public Transform gateExit2;             // Gate_Exit (2)
+
+        [Header("Random Scatter Radii (World Units)")]
+        public Vector2 spawnScatterRadius = new Vector2(65f, 45f);
+        public Vector2 ticketCounterScatterRadius = new Vector2(125f, 75f);
+        public Vector2 gateEntranceScatterRadius = new Vector2(250f, 95f);
+        public Vector2 roadJunctionScatterRadius = new Vector2(85f, 45f);
+        public Vector2 stallStopScatterRadius = new Vector2(140f, 80f);
+        public Vector2 sightseeingScatterRadius = new Vector2(150f, 90f);
+        public Vector2 gateExitScatterRadius = new Vector2(85f, 45f);
+
+        [Tooltip("Minimum preferred distance (world units) between audience destinations at waypoints.")]
+        public float minGuestSpacing = 110f;
 
         protected override void Awake()
         {
@@ -68,88 +80,140 @@ namespace RoiRit.World
             return found != null ? found.transform : null;
         }
 
-        public Vector3 GetSpawnPointPos()
+        public Vector3 GetSpawnPointPos(Transform requester = null)
         {
-            return waypointSpawnPoint != null ? waypointSpawnPoint.position : new Vector3(-1483f, 2807f, -1f);
+            Vector3 center = waypointSpawnPoint != null ? waypointSpawnPoint.position : new Vector3(-1483f, 2807f, -1f);
+            return GetScatteredPosition(center, spawnScatterRadius, requester);
         }
 
         /// <summary>
-        /// Waypoint_TicketCounter with x +- 10 tolerance.
+        /// Random open point surrounding Waypoint_TicketCounter so arriving guests do not stack.
         /// </summary>
-        public Vector3 GetTicketCounterPos()
+        public Vector3 GetTicketCounterPos(Transform requester = null)
         {
-            Vector3 p = waypointTicketCounter != null ? waypointTicketCounter.position : new Vector3(-1175f, 2958f, -1f);
-            p.x += Random.Range(-10f, 10f);
-            return p;
+            Vector3 center = waypointTicketCounter != null ? waypointTicketCounter.position : new Vector3(-1175f, 2958f, -1f);
+            return GetScatteredPosition(center, ticketCounterScatterRadius, requester);
         }
 
         /// <summary>
-        /// Gate_Entrance (watching stage) with x +- 10 tolerance.
+        /// Random open point in the Gate_Entrance viewing courtyard.
         /// </summary>
-        public Vector3 GetGateEntrancePos()
+        public Vector3 GetGateEntrancePos(Transform requester = null)
         {
-            Vector3 p = gateEntrance != null ? gateEntrance.position : new Vector3(2f, 2834f, -1f);
-            p.x += Random.Range(-10f, 10f);
-            return p;
+            Vector3 center = gateEntrance != null ? gateEntrance.position : new Vector3(2f, 2834f, -1f);
+            return GetScatteredPosition(center, gateEntranceScatterRadius, requester);
         }
 
         /// <summary>
-        /// Main-road junction corresponding to each stall (x +- 10 when approaching).
+        /// Random point around the stall's main-road junction when approaching.
         /// </summary>
-        public Vector3 GetStallRoadApproachPos(StallType stall)
-        {
-            Transform tr = GetRoadTransform(stall);
-            Vector3 p = tr != null ? tr.position : GetGateEntrancePos();
-            p.x += Random.Range(-10f, 10f);
-            return p;
-        }
-
-        /// <summary>
-        /// Main-road junction with strict x +- 5 and y +- 5 when leaving a stall to main street.
-        /// </summary>
-        public Vector3 GetStallRoadReturnPos(StallType stall)
+        public Vector3 GetStallRoadApproachPos(StallType stall, Transform requester = null)
         {
             Transform tr = GetRoadTransform(stall);
-            Vector3 p = tr != null ? tr.position : new Vector3(29f, 1936f, -1f);
-            p.x += Random.Range(-5f, 5f);
-            p.y += Random.Range(-5f, 5f);
-            return p;
+            Vector3 center = tr != null ? tr.position : (gateEntrance != null ? gateEntrance.position : new Vector3(2f, 2834f, -1f));
+            return GetScatteredPosition(center, roadJunctionScatterRadius, requester);
         }
 
         /// <summary>
-        /// Stall counter position (ToHe, QuaLuuNiem, ConRoi) with x +- 5 tolerance.
+        /// Random point around the stall's main-road junction when returning to the main street.
         /// </summary>
-        public Vector3 GetStallStopPos(StallType stall)
+        public Vector3 GetStallRoadReturnPos(StallType stall, Transform requester = null)
+        {
+            Transform tr = GetRoadTransform(stall);
+            Vector3 center = tr != null ? tr.position : new Vector3(29f, 1936f, -1f);
+            return GetScatteredPosition(center, roadJunctionScatterRadius, requester);
+        }
+
+        /// <summary>
+        /// Random open standing spot around the craft stall counter (ToHe, QuaLuuNiem, ConRoi).
+        /// </summary>
+        public Vector3 GetStallStopPos(StallType stall, Transform requester = null)
         {
             Transform tr = GetStallTransform(stall);
-            Vector3 p = tr != null ? tr.position : GetStallRoadApproachPos(stall);
-            p.x += Random.Range(-5f, 5f);
-            return p;
+            if (tr == null) return GetStallRoadApproachPos(stall, requester);
+            return GetScatteredPosition(tr.position, stallStopScatterRadius, requester);
         }
 
         /// <summary>
-        /// Gate_Exit (1) or Gate_Exit (2) sightseeing point with x +- 5 and y +- 5 tolerance.
+        /// Random open sightseeing spot around Gate_Exit (1) or Gate_Exit (2).
         /// </summary>
-        public Vector3 GetSightseeingPos(int index)
+        public Vector3 GetSightseeingPos(int index, Transform requester = null)
         {
             Transform tr = index == 0 ? gateExit1 : gateExit2;
-            Vector3 p = tr != null ? tr.position : (index == 0 ? new Vector3(-1383f, 1825f, -1f) : new Vector3(1340f, 1840f, -1f));
-            p.x += Random.Range(-5f, 5f);
-            p.y += Random.Range(-5f, 5f);
-            return p;
+            Vector3 center = tr != null ? tr.position : (index == 0 ? new Vector3(-1383f, 1825f, -1f) : new Vector3(1340f, 1840f, -1f));
+            return GetScatteredPosition(center, sightseeingScatterRadius, requester);
         }
 
-        public Vector3 GetPuppetRoadExitJunctionPos()
+        public Vector3 GetPuppetRoadExitJunctionPos(Transform requester = null)
         {
-            Vector3 p = puppetRoad != null ? puppetRoad.position : new Vector3(29f, 1936f, -1f);
-            p.x += Random.Range(-5f, 5f);
-            p.y += Random.Range(-5f, 5f);
-            return p;
+            Vector3 center = puppetRoad != null ? puppetRoad.position : new Vector3(29f, 1936f, -1f);
+            return GetScatteredPosition(center, roadJunctionScatterRadius, requester);
         }
 
-        public Vector3 GetGateExitPos()
+        public Vector3 GetGateExitPos(Transform requester = null)
         {
-            return gateExit != null ? gateExit.position : new Vector3(34f, 1351f, -1f);
+            Vector3 center = gateExit != null ? gateExit.position : new Vector3(34f, 1351f, -1f);
+            return GetScatteredPosition(center, gateExitScatterRadius, requester);
+        }
+
+        /// <summary>
+        /// Samples random points within an ellipse around <paramref name="center"/> and returns
+        /// one well separated from other active guests' destinations whenever possible.
+        /// </summary>
+        private Vector3 GetScatteredPosition(Vector3 center, Vector2 radius, Transform requester)
+        {
+            const int maxSamples = 8;
+            Vector3 bestCandidate = center;
+            float bestNearestDistSqr = -1f;
+            float desiredDistSqr = minGuestSpacing * minGuestSpacing;
+
+            for (int attempt = 0; attempt < maxSamples; attempt++)
+            {
+                Vector2 offset = Random.insideUnitCircle;
+                Vector3 candidate = new Vector3(
+                    center.x + offset.x * radius.x,
+                    center.y + offset.y * radius.y,
+                    center.z
+                );
+
+                float nearestDistSqr = GetNearestOtherGuestDistSqr(candidate, requester);
+                if (nearestDistSqr >= desiredDistSqr)
+                {
+                    return candidate;
+                }
+
+                if (nearestDistSqr > bestNearestDistSqr)
+                {
+                    bestNearestDistSqr = nearestDistSqr;
+                    bestCandidate = candidate;
+                }
+            }
+
+            return bestCandidate;
+        }
+
+        private static float GetNearestOtherGuestDistSqr(Vector3 candidate, Transform requester)
+        {
+            var guests = AudienceController.ActiveAudience;
+            float minDistSqr = float.MaxValue;
+
+            for (int i = 0; i < guests.Count; i++)
+            {
+                AudienceController other = guests[i];
+                if (other == null || !other.gameObject.activeInHierarchy) continue;
+                if (requester != null && other.transform == requester) continue;
+
+                Vector3 otherTarget = other.TargetDestination;
+                float dx = candidate.x - otherTarget.x;
+                float dy = candidate.y - otherTarget.y;
+                float distSqr = dx * dx + dy * dy;
+                if (distSqr < minDistSqr)
+                {
+                    minDistSqr = distSqr;
+                }
+            }
+
+            return minDistSqr;
         }
 
         public Transform GetRoadTransform(StallType stall)

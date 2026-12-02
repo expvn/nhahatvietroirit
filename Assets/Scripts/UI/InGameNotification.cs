@@ -7,6 +7,12 @@ public class InGameNotification : MonoBehaviour
 {
     public static InGameNotification Instance;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticInstance()
+    {
+        Instance = null;
+    }
+
     [Header("--- CẤU HÌNH HÀNG ĐỢI (FEED LOG) ---")]
     [Tooltip("Khung chứa danh sách các dòng thông báo (Vertical Layout Group)")]
     public Transform notificationContainer;
@@ -38,12 +44,24 @@ public class InGameNotification : MonoBehaviour
         }
     }
 
+    void OnDisable()
+    {
+        for (int i = 0; i < activeNotifications.Count; i++)
+        {
+            if (activeNotifications[i] != null) Destroy(activeNotifications[i]);
+        }
+        activeNotifications.Clear();
+    }
+
     /// <summary>
     /// Đẩy 1 thông báo mới vào hàng đợi
     /// </summary>
     public void PushMessage(string message, Color textColor)
     {
         if (textItemPrefab == null || notificationContainer == null) return;
+        if (!isActiveAndEnabled) return;
+
+        activeNotifications.RemoveAll(item => item == null);
 
         // Nếu đã đủ 6 thông báo, xóa ngay thông báo cũ nhất trên đầu
         if (activeNotifications.Count >= maxItems)

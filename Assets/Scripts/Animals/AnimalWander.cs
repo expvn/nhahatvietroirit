@@ -20,11 +20,6 @@ namespace RoiRit.Animals
         {
             startOrigin = transform.position;
             sr = GetComponentInChildren<SpriteRenderer>();
-            if (sr != null)
-            {
-                sr.spriteSortPoint = SpriteSortPoint.Pivot;
-                sr.sortingOrder = 5000 - Mathf.RoundToInt(transform.position.y);
-            }
         }
 
         private void Start()
@@ -55,9 +50,6 @@ namespace RoiRit.Animals
                             sr.flipX = false;
                         else if (targetPos.x < transform.position.x - 0.1f)
                             sr.flipX = true;
-
-                        // Dynamically sort by pivot Y
-                        sr.sortingOrder = 5000 - Mathf.RoundToInt(transform.position.y);
                     }
 
                     yield return null;

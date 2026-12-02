@@ -65,7 +65,6 @@ namespace RoiRit.Effects
 
             if (sr != null)
             {
-                sr.sortingOrder = 5000 - Mathf.RoundToInt(landPos.y) + 10;
                 sr.color = Color.white;
             }
 

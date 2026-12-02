@@ -78,9 +78,6 @@ namespace RoiRit.Puppets
 
             currentPuppet = data;
 
-            // Sort order based on world Y (Stage_Theater_Visual is 1400, Row 1 y=3320 -> 1680, Row 2 y=3170 -> 1830)
-            int targetOrder = 5000 - Mathf.RoundToInt(mount.position.y);
-
             if (data.puppetPrefab != null)
             {
                 spawnedPuppetInstance = Instantiate(data.puppetPrefab, mount.position, Quaternion.identity, mount);
@@ -92,11 +89,9 @@ namespace RoiRit.Puppets
                 }
 
                 var sr = spawnedPuppetInstance.GetComponentInChildren<SpriteRenderer>();
-                if (sr != null)
+                if (sr != null && !string.IsNullOrEmpty(sortingLayerName))
                 {
                     sr.sortingLayerName = sortingLayerName;
-                    sr.sortingOrder = targetOrder;
-                    sr.spriteSortPoint = SpriteSortPoint.Pivot;
                 }
             }
             else
@@ -107,9 +102,10 @@ namespace RoiRit.Puppets
                 spawnedPuppetInstance.transform.localScale = new Vector3(60f, 60f, 1f);
 
                 SpriteRenderer sr = spawnedPuppetInstance.AddComponent<SpriteRenderer>();
-                sr.sortingLayerName = sortingLayerName;
-                sr.sortingOrder = targetOrder;
-                sr.spriteSortPoint = SpriteSortPoint.Pivot;
+                if (!string.IsNullOrEmpty(sortingLayerName))
+                {
+                    sr.sortingLayerName = sortingLayerName;
+                }
                 if (data.puppetAvatar != null) sr.sprite = data.puppetAvatar;
             }
 
