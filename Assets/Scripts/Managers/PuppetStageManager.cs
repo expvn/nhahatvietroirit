@@ -26,7 +26,7 @@ namespace RoiRit.Managers
         [Header("Catalog: 6 Water Puppets")]
         public List<PuppetData> puppetCatalog = new List<PuppetData>();
 
-        [Header("Catalog: 3 Special Stage Plays (300 coin / 3 min)")]
+        [Header("Catalog: 3 Special Stage Plays (3 min)")]
         public List<SpecialPlayDefinition> specialPlays = new List<SpecialPlayDefinition>();
 
         [Header("Active State")]
@@ -104,28 +104,28 @@ namespace RoiRit.Managers
                 {
                     playId = "play_chuteu",
                     playTitle = "Kịch: Chú Tễu diễn hài",
-                    description = "Gọi thêm 5 khách mỗi 5 giây, hiệu lực trong 3 phút.",
-                    coinCost = 300,
+                    description = "Gọi thêm 54 khách rải đều trong 3 phút (cả 6 rối cùng diễn).",
+                    coinCost = 260,
                     durationSeconds = 180f,
-                    totalGuestsToSpawn = 180
+                    totalGuestsToSpawn = 54
                 },
                 new SpecialPlayDefinition
                 {
                     playId = "play_tamcam",
                     playTitle = "Truyện cổ tích Tấm Cám",
-                    description = "Gọi thêm 5 khách mỗi 5 giây, hiệu lực trong 3 phút.",
-                    coinCost = 300,
+                    description = "Gọi thêm 72 khách rải đều trong 3 phút (cả 6 rối cùng diễn).",
+                    coinCost = 360,
                     durationSeconds = 180f,
-                    totalGuestsToSpawn = 180
+                    totalGuestsToSpawn = 72
                 },
                 new SpecialPlayDefinition
                 {
                     playId = "play_hoguom",
                     playTitle = "Sự tích Hồ Gươm",
-                    description = "Gọi thêm 5 khách mỗi 5 giây, hiệu lực trong 3 phút.",
-                    coinCost = 300,
+                    description = "Gọi thêm 90 khách rải đều trong 3 phút (cả 6 rối cùng diễn).",
+                    coinCost = 480,
                     durationSeconds = 180f,
-                    totalGuestsToSpawn = 180
+                    totalGuestsToSpawn = 90
                 }
             };
         }
@@ -286,8 +286,8 @@ namespace RoiRit.Managers
         }
 
         /// <summary>
-        /// Starts one of the 3 full special plays (300 coin, 3 minutes):
-        /// displays ALL 6 puppets on stage simultaneously and spawns 180 guests evenly across 3 minutes.
+        /// Starts one of the 3 full special plays (3 minutes):
+        /// displays ALL 6 puppets on stage simultaneously and spawns guests evenly across 3 minutes.
         /// </summary>
         public bool TryStartSpecialPlay(SpecialPlayDefinition play)
         {
@@ -329,7 +329,7 @@ namespace RoiRit.Managers
             GameEvents.TriggerStageScheduleUpdated();
             if (InGameNotification.Instance != null)
             {
-                InGameNotification.Instance.ShowSuccess($"Công diễn '{play.playTitle}' (3 phút - 180 khách)!");
+                InGameNotification.Instance.ShowSuccess($"Công diễn '{play.playTitle}' (3 phút - {play.totalGuestsToSpawn} khách)!");
             }
             return true;
         }

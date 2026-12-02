@@ -14,16 +14,22 @@ namespace RoiRit.Pooling
         public float coinWorldScale = 52f;
         public int initialCapacity = 16;
 
-        [Header("Playable Map Drop Bounds")]
+        [Header("Playable Map Drop Bounds & Pacing")]
         public Vector2 dropBoundsMin = new Vector2(-780f, 1950f);
         public Vector2 dropBoundsMax = new Vector2(780f, 3200f);
+        public float minSecondsBetweenDrops = 10f;
+        public int maxConcurrentActiveCoins = 3;
 
         private BonusCoinPickup templatePrefab;
         private ObjectPool<BonusCoinPickup> pool;
+        private float lastDropTime = -999f;
+        private int activeDroppedCount = 0;
 
         protected override void Awake()
         {
             base.Awake();
+            lastDropTime = -999f;
+            activeDroppedCount = 0;
             InitializePool();
         }
 
@@ -46,10 +52,12 @@ namespace RoiRit.Pooling
 
         /// <summary>
         /// Drops a clickable pooled bonus coin with random value [minAmount..maxAmount] (5-10đ)
-        /// on a random visible area across the village map.
+        /// respecting drop cooldown and max active cap.
         /// </summary>
         public BonusCoinPickup SpawnRandomBonusCoin(int minAmount = 5, int maxAmount = 10)
         {
+            if (Time.time - lastDropTime < minSecondsBetweenDrops) return null;
+            if (activeDroppedCount >= maxConcurrentActiveCoins) return null;
             if (pool == null) InitializePool();
 
             Vector3 dropPos = PickRandomDropPosition();
@@ -58,6 +66,8 @@ namespace RoiRit.Pooling
             BonusCoinPickup coin = pool.Get(dropPos, Quaternion.identity);
             if (coin != null)
             {
+                lastDropTime = Time.time;
+                activeDroppedCount++;
                 coin.SpawnAt(dropPos, reward, coinSprite, coinWorldScale);
             }
 
@@ -94,6 +104,7 @@ namespace RoiRit.Pooling
 
         public void ReturnBonusCoin(BonusCoinPickup coin)
         {
+            activeDroppedCount = Mathf.Max(0, activeDroppedCount - 1);
             if (pool != null && coin != null)
             {
                 pool.Return(coin);

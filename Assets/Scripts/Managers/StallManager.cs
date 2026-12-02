@@ -14,10 +14,10 @@ namespace RoiRit.Managers
         public string artisanStory;
         public Sprite artisanPortrait;
 
-        [Header("Base Reward Range (coin)")]
-        public int baseMinReward = 3;
-        public int baseMaxReward = 6;
-        public float baseBuyChance = 0.45f;
+        [Header("Base Reward Range (đ)")]
+        public int baseMinReward = 2;
+        public int baseMaxReward = 4;
+        public float baseBuyChance = 0.28f;
 
         [Header("Runtime Progress")]
         [Range(1, StallManager.MAX_SKILL_LEVEL)]
@@ -26,31 +26,44 @@ namespace RoiRit.Managers
 
         public bool IsArtisan => skillLevel >= StallManager.MAX_SKILL_LEVEL;
 
-        public float CurrentBuyChance => Mathf.Clamp01(baseBuyChance + (skillLevel - 1) * 0.04f);
-        public float NextBuyChance => Mathf.Clamp01(baseBuyChance + skillLevel * 0.04f);
+        public float CurrentBuyChance => Mathf.Clamp01(baseBuyChance + (skillLevel - 1) * 0.03f);
+        public float NextBuyChance => Mathf.Clamp01(baseBuyChance + skillLevel * 0.03f);
 
-        public int CurrentMinReward => baseMinReward + (skillLevel - 1);
-        public int CurrentMaxReward => baseMaxReward + (skillLevel - 1);
-        public int NextMinReward => baseMinReward + skillLevel;
-        public int NextMaxReward => baseMaxReward + skillLevel;
+        public int CurrentMinReward => baseMinReward + ((skillLevel - 1) / 2);
+        public int CurrentMaxReward => baseMaxReward + (skillLevel / 2);
+        public int NextMinReward => baseMinReward + (skillLevel / 2);
+        public int NextMaxReward => baseMaxReward + ((skillLevel + 1) / 2);
     }
 
     public class StallManager : Singleton<StallManager>
     {
         public const int MAX_SKILL_LEVEL = 10;
 
-        // Sales required from Level 1->2, 2->3, ..., 9->10 (Artisan)
+        // Balanced upgrade thresholds & coin costs for 30+ min progression curve
+        private static readonly int[] UPGRADE_COIN_COSTS = new int[]
+        {
+            40,   // Lv 1 -> 2
+            80,   // Lv 2 -> 3
+            140,  // Lv 3 -> 4
+            220,  // Lv 4 -> 5
+            320,  // Lv 5 -> 6
+            440,  // Lv 6 -> 7
+            580,  // Lv 7 -> 8
+            750,  // Lv 8 -> 9
+            960   // Lv 9 -> 10
+        };
+
         private static readonly int[] SALES_REQUIREMENTS = new int[]
         {
             5,    // Lv 1 -> 2
-            20,   // Lv 2 -> 3
-            80,   // Lv 3 -> 4
-            150,  // Lv 4 -> 5
-            240,  // Lv 5 -> 6
-            350,  // Lv 6 -> 7
-            480,  // Lv 7 -> 8
-            650,  // Lv 8 -> 9
-            850   // Lv 9 -> 10
+            18,   // Lv 2 -> 3
+            45,   // Lv 3 -> 4
+            90,   // Lv 4 -> 5
+            155,  // Lv 5 -> 6
+            240,  // Lv 6 -> 7
+            350,  // Lv 7 -> 8
+            480,  // Lv 8 -> 9
+            650   // Lv 9 -> 10
         };
 
         [Header("Artisan Portraits")]
@@ -80,9 +93,9 @@ namespace RoiRit.Managers
                 "Thợ Nghề: Làm Tò He Truyền Thống",
                 "Bà sinh ra tại làng nghề tò he Xuân La cổ truyền. Từ đôi bàn tay thoăn thoắt nhào bột gạo nếp, nhuộm từ sắc hoa quả tự nhiên, từng chú rồng, phượng, gà trống dân gian sống động ra đời. Tiếng cười reo vui của con trẻ bên sạp hàng chính là niềm vui lớn nhất đời người thợ nặn.",
                 portraitToHe,
-                baseMin: 3,
-                baseMax: 6,
-                baseChance: 0.45f
+                baseMin: 2,
+                baseMax: 4,
+                baseChance: 0.28f
             );
 
             puppetWorkshopStall = EnsureStallData(
@@ -92,9 +105,9 @@ namespace RoiRit.Managers
                 "Thợ Nghề: Thợ Rối Nước Truyền Thống",
                 "Cả đời gắn bó với gỗ sung, gỗ mít bên bờ ao làng. Đôi tay gân guốc thoăn thoắt từng đường đục, tỉ mẩn quét từng lớp sơn son thếp vàng để chú Tễu, rồng vàng luôn tươi tắn, ngâm mình dưới nước mà không mục nát. Với ông, mỗi lần phục chế con rối là một lần thổi hồn cho nghệ thuật truyền thống của cha ông sống mãi.",
                 portraitPuppetWorkshop,
-                baseMin: 5,
-                baseMax: 10,
-                baseChance: 0.45f
+                baseMin: 3,
+                baseMax: 6,
+                baseChance: 0.28f
             );
 
             souvenirStall = EnsureStallData(
@@ -104,9 +117,9 @@ namespace RoiRit.Managers
                 "Thợ Nghề: Đồ Lưu Niệm Truyền Thống",
                 "Mỗi độ tan buổi diễn dưới mái Thủy đình, sạp hàng tre nhỏ của bà lại tấp nập tiếng cười ríu rít của trẻ thơ và du khách thập phương. Từng chiếc nón lá tí hon, chú rối que gỗ xinh xắn hay chiếc sáo trúc mộc mạc đều được bà gói ghém cẩn thận như gửi gắm một mảnh hồn quê, mang nét đẹp văn hóa Việt đi xa khắp muôn nơi.",
                 portraitSouvenir,
-                baseMin: 5,
-                baseMax: 20,
-                baseChance: 0.45f
+                baseMin: 4,
+                baseMax: 8,
+                baseChance: 0.28f
             );
 
             _stallMap[StallType.ToHe] = toHeStall;
@@ -147,8 +160,8 @@ namespace RoiRit.Managers
         public int GetUpgradeCoinCost(int currentLevel)
         {
             if (currentLevel >= MAX_SKILL_LEVEL) return 0;
-            // Lv 1->2: 20, Lv 2->3: 40, Lv 3->4: 60, ..., Lv 9->10: 180
-            return Mathf.Max(1, currentLevel) * 20;
+            int idx = Mathf.Clamp(currentLevel - 1, 0, UPGRADE_COIN_COSTS.Length - 1);
+            return UPGRADE_COIN_COSTS[idx];
         }
 
         public int GetUpgradeSalesRequired(int currentLevel)

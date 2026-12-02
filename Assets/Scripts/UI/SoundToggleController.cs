@@ -14,8 +14,8 @@ public class SoundToggleController : MonoBehaviour
     public TextMeshProUGUI statusText;   // Chữ "Bật" / "Tắt"
 
     [Header("Màu sắc viền")]
-    public Color onBorderColor = new Color(0.12f, 0.53f, 0.35f);  // Xanh lá
-    public Color offBorderColor = new Color(0.85f, 0.2f, 0.2f);   // Đỏ
+    public Color onBorderColor = new Color(0.745098f, 0.117647f, 0.176471f);  // #BE1E2D
+    public Color offBorderColor = new Color(0.45f, 0.08f, 0.12f);             // Đỏ sẫm khi tắt
 
     [Header("Màu chữ")]
     public Color textColor = Color.white; // Màu chữ trắng

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using RoiRit.Core;
 using RoiRit.Managers;
 using RoiRit.Pooling;
 
@@ -102,6 +103,8 @@ namespace RoiRit.Effects
             {
                 InGameNotification.Instance.ShowTip(coinValue);
             }
+
+            GameEvents.TriggerBonusCoinCollected(coinValue);
 
             ReturnToPool();
         }

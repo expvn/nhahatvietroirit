@@ -16,15 +16,25 @@ public class ToHeMiniGame : MonoBehaviour
     public GameObject incompleteGroup;     // Khung bóng mờ/khay lắp ráp dang dở
 
     [Header("Giao diện & UI Thưởng")]
-    public int coinReward = 50;             // Tiền thưởng khi hoàn thành
+    public int coinReward = 12;             // Tiền thưởng khi hoàn thành
+    public float rewardCooldownSeconds = 45f;
     public GameObject victoryUI;            // Panel hoặc banner hiệu ứng chúc mừng
-    public TextMeshProUGUI rewardText;      // Text hiển thị số tiền thưởng (+50đ)
+    public TextMeshProUGUI rewardText;      // Text hiển thị số tiền thưởng (+12đ)
 
     [Header("Thời gian tự đóng")]
     public float closeDelay = 2.0f;         // Thời gian chờ trước khi tự tắt popup lúc thắng (giây)
 
     private int snappedCount = 0;
     private bool isFinished = false;
+    private float lastRewardRealtime = -999f;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticCooldown() { }
+
+    void Awake()
+    {
+        if (coinReward > 100 || coinReward <= 0) coinReward = 12;
+    }
 
     void OnEnable()
     {
@@ -93,22 +103,36 @@ public class ToHeMiniGame : MonoBehaviour
         if (completedImage != null) completedImage.SetActive(true);
         if (victoryUI != null) victoryUI.SetActive(true);
 
-        // 1. Thưởng tiền
-        if (TopBarController.Instance != null)
+        // 1. Thưởng tiền (có cooldown tránh cày tiền quá nhanh)
+        if (Time.realtimeSinceStartup - lastRewardRealtime >= rewardCooldownSeconds)
         {
-            TopBarController.Instance.AddMoney(coinReward);
+            lastRewardRealtime = Time.realtimeSinceStartup;
+            if (EconomyManager.Instance != null)
+            {
+                EconomyManager.Instance.AddMoney(coinReward, "Nặn Tò He");
+            }
+            else if (TopBarController.Instance != null)
+            {
+                TopBarController.Instance.AddMoney(coinReward);
+            }
+
+            if (InGameNotification.Instance != null)
+            {
+                InGameNotification.Instance.ShowSuccess($"Hoàn thành Nặn Tò He: +{coinReward}đ!");
+            }
         }
         else if (InGameNotification.Instance != null)
         {
-            InGameNotification.Instance.ShowTip(coinReward);
+            InGameNotification.Instance.ShowSuccess("Hoàn thành Nặn Tò He!");
         }
 
-        // 2. Nạp đầy lại thanh hàng Tò He
+        // 2. Nạp đầy lại thanh hàng Tò He nếu dùng
         if (WorkshopManager.Instance != null)
         {
             WorkshopManager.Instance.OnToHeCraftedSuccess();
         }
 
+        GameEvents.TriggerMiniGameCompleted("ToHe");
         StartCoroutine(AutoCloseRoutine());
     }
 

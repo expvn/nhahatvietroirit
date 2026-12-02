@@ -22,14 +22,14 @@ MonoBehaviour:
   avatar: {fileID: 0}
   puppetCropMaterial: {fileID: 2100000, guid: c0da3511b222b7e4ab76416ddfcbb4a2, type: 2}
   puppetPrefab: {fileID: 100000, guid: c0efdaa2f2aa4009ab91ff6397c5c427, type: 3}
-  performCost: 100
+  performCost: 85
   performDurationSeconds: 60
-  guestBatchCount: 5
-  guestCallIntervalSeconds: 6
+  guestBatchCount: 3
+  guestCallIntervalSeconds: 10
   isUnlocked: 1
   isEquipped: 0
-  unlockPrice: 100
-  price: 100
+  unlockPrice: 85
+  price: 85
   currentLevel: 1
   level: 1
   currentStars: 1

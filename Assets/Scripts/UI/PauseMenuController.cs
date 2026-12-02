@@ -41,6 +41,12 @@ public class PauseMenuController : MonoBehaviour
     private Coroutine coverRoutine;
     private Image coverImage;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        Instance = null;
+    }
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -67,7 +73,11 @@ public class PauseMenuController : MonoBehaviour
 
         ResetCoverToVisible();
 
-        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+        // Không bao giờ tự tắt chính GameObject đang giữ PauseMenuController
+        if (pauseMenuPanel != null && pauseMenuPanel != gameObject)
+        {
+            pauseMenuPanel.SetActive(false);
+        }
 
         if (btnPlayFromMenu != null)
         {
@@ -78,7 +88,8 @@ public class PauseMenuController : MonoBehaviour
         if (btnPauseHUD != null)
         {
             btnPauseHUD.onClick.RemoveAllListeners();
-            btnPauseHUD.onClick.AddListener(PauseGame);
+            btnPauseHUD.onClick.AddListener(TogglePause);
+            btnPauseHUD.gameObject.SetActive(true);
         }
 
         if (btnResume != null)
@@ -136,8 +147,6 @@ public class PauseMenuController : MonoBehaviour
             pauseMenuPanel.SetActive(true);
             pauseMenuPanel.transform.SetAsLastSibling();
         }
-
-        if (btnPauseHUD != null) btnPauseHUD.gameObject.SetActive(false);
     }
 
     public void ResumeGame()
@@ -145,7 +154,7 @@ public class PauseMenuController : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
 
-        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+        if (pauseMenuPanel != null && pauseMenuPanel != gameObject) pauseMenuPanel.SetActive(false);
         if (btnPauseHUD != null) btnPauseHUD.gameObject.SetActive(true);
     }
 
@@ -200,8 +209,6 @@ public class PauseMenuController : MonoBehaviour
     {
         if (menuCoverBackground == null || coverImage == null)
         {
-            // Cover background optional
-            yield break;
             yield break;
         }
 
@@ -272,9 +279,11 @@ public class PauseMenuController : MonoBehaviour
 
         ResetCoverToVisible();
 
-        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
-        if (gameplayUIPanel != null) gameplayUIPanel.SetActive(false);
-        if (btnPauseHUD != null) btnPauseHUD.gameObject.SetActive(false);
+        if (pauseMenuPanel != null && pauseMenuPanel != gameObject) pauseMenuPanel.SetActive(false);
+        if (gameplayUIPanel != null && gameplayUIPanel.GetComponent<UnityEngine.EventSystems.EventSystem>() == null)
+        {
+            gameplayUIPanel.SetActive(false);
+        }
 
         if (mainMenuPanel != null)
         {

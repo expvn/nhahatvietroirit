@@ -25,6 +25,8 @@ public class PuppetRepairMiniGame : MonoBehaviour
     public int totalPaintClicksRequired = 3; // Cần bấm 3 lần để tô xong
 
     [Header("--- THÔNG BÁO HOÀN THÀNH ---")]
+    public int coinReward = 12;
+    public float rewardCooldownSeconds = 45f;
     public GameObject victoryUI;          // Bảng hiệu ứng hoàn thành (nếu có)
     public float autoCloseDelay = 2.0f;
 
@@ -32,6 +34,7 @@ public class PuppetRepairMiniGame : MonoBehaviour
     private int paintCount = 0;
     private bool isCarvePhaseFinished = false;
     private bool isFinished = false;
+    private float lastRewardRealtime = -999f;
 
     void Awake()
     {
@@ -188,12 +191,30 @@ public class PuppetRepairMiniGame : MonoBehaviour
 
         if (victoryUI != null) victoryUI.SetActive(true);
 
+        if (Time.realtimeSinceStartup - lastRewardRealtime >= rewardCooldownSeconds)
+        {
+            lastRewardRealtime = Time.realtimeSinceStartup;
+            if (EconomyManager.Instance != null)
+            {
+                EconomyManager.Instance.AddMoney(coinReward, "Tu Sửa Rối");
+            }
+            if (InGameNotification.Instance != null)
+            {
+                InGameNotification.Instance.ShowSuccess($"Hoàn thành Tu Sửa Rối: +{coinReward}đ!");
+            }
+        }
+        else if (InGameNotification.Instance != null)
+        {
+            InGameNotification.Instance.ShowSuccess("Hoàn thành Tu Sửa Rối!");
+        }
+
         // Khôi phục 100% độ bền và hủy debuff
         if (WorkshopManager.Instance != null)
         {
             WorkshopManager.Instance.OnPuppetRepairedSuccess();
         }
 
+        GameEvents.TriggerMiniGameCompleted("PuppetRepair");
         StartCoroutine(AutoCloseRoutine());
     }
 

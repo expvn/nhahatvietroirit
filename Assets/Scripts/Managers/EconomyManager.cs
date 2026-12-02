@@ -6,22 +6,22 @@ namespace RoiRit.Managers
     public class EconomyManager : Singleton<EconomyManager>
     {
         [Header("Starting Economy")]
-        public double currentMoney = 100;
-        public int baseTicketPrice = 10;
+        public double currentMoney = 50;
+        public int baseTicketPrice = 4;
 
         public double CurrentMoney => currentMoney;
 
         protected override void Awake()
         {
             base.Awake();
-            // Clamp unreasonable legacy serialized values cleanly to gameplay start coin (100) if untouched
+            // Clamp unreasonable legacy serialized values cleanly to balanced starting values
             if (currentMoney > 10000)
             {
-                currentMoney = 100;
+                currentMoney = 50;
             }
-            if (baseTicketPrice > 100)
+            if (baseTicketPrice > 100 || baseTicketPrice <= 0)
             {
-                baseTicketPrice = 10;
+                baseTicketPrice = 4;
             }
         }
 

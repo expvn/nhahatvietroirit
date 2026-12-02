@@ -63,7 +63,7 @@ namespace RoiRit.UI
 
             if (txtBody != null)
             {
-                int ticketPrice = EconomyManager.Instance != null ? EconomyManager.Instance.baseTicketPrice : 10;
+                int ticketPrice = EconomyManager.Instance != null ? EconomyManager.Instance.baseTicketPrice : 4;
                 int guestsNow = ShowManager.Instance != null ? ShowManager.Instance.GetInsideAudienceCount() : 0;
 
                 txtBody.text =

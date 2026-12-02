@@ -15,16 +15,16 @@ namespace RoiRit.Managers
 
         [Header("Ambient Village Audience Config")]
         [Tooltip("Số lượng khách làng quê tự nhiên luôn luân chuyển trên bản đồ")]
-        public int targetAmbientCount = 5;
-        public float initialSpawnStaggerMin = 1.2f;
-        public float initialSpawnStaggerMax = 2.6f;
-        public float respawnMinDelay = 2.0f;
-        public float respawnMaxDelay = 6.0f;
+        public int targetAmbientCount = 3;
+        public float initialSpawnStaggerMin = 1.6f;
+        public float initialSpawnStaggerMax = 3.2f;
+        public float respawnMinDelay = 4.0f;
+        public float respawnMaxDelay = 9.0f;
 
         [Header("Compatibility Fields")]
         [Range(1, 20)] public int currentLevel = 1;
         public int audiencePerLevel = 5;
-        public int currentTicketPrice = 10;
+        public int currentTicketPrice = 4;
         public float serviceInterval = 0.6f;
 
         private readonly List<AudienceController> activeAudiences = new List<AudienceController>();
@@ -35,7 +35,7 @@ namespace RoiRit.Managers
         protected override void Awake()
         {
             base.Awake();
-            currentTicketPrice = 10;
+            currentTicketPrice = EconomyManager.Instance != null ? EconomyManager.Instance.baseTicketPrice : 4;
         }
 
         private void Start()

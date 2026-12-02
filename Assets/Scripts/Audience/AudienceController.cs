@@ -62,6 +62,7 @@ namespace RoiRit.Audience
         private ShowManager showManager;
         private VillageWaypointNetwork waypoints;
         private float activeMoveSpeed;
+        private float baseAbsScaleX = -1f;
         private Vector3 targetDestination;
         private bool isMoving = false;
         private Coroutine lifecycleRoutine;
@@ -70,6 +71,29 @@ namespace RoiRit.Audience
         {
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null) animator = GetComponent<Animator>();
+            EnsureBaseScaleCached();
+        }
+
+        private void EnsureBaseScaleCached()
+        {
+            if (baseAbsScaleX <= 0.001f)
+            {
+                baseAbsScaleX = Mathf.Abs(transform.localScale.x);
+                if (baseAbsScaleX <= 0.001f) baseAbsScaleX = 1f;
+            }
+            if (spriteRenderer != null) spriteRenderer.flipX = false;
+        }
+
+        private void SetFacingByMirror(bool shouldMirror)
+        {
+            EnsureBaseScaleCached();
+            Vector3 scale = transform.localScale;
+            float targetX = shouldMirror ? -baseAbsScaleX : baseAbsScaleX;
+            if (!Mathf.Approximately(scale.x, targetX))
+            {
+                scale.x = targetX;
+                transform.localScale = scale;
+            }
         }
 
         private void OnEnable()
@@ -90,6 +114,12 @@ namespace RoiRit.Audience
             }
             isMoving = false;
             CurrentState = AudienceState.Pooled;
+            if (baseAbsScaleX > 0.001f)
+            {
+                Vector3 scale = transform.localScale;
+                scale.x = baseAbsScaleX;
+                transform.localScale = scale;
+            }
         }
 
         public void BeginVillageVisit(ShowManager mgr, VillageWaypointNetwork wpNetwork, bool isAmbient)
@@ -100,6 +130,8 @@ namespace RoiRit.Audience
             activeMoveSpeed = Mathf.Max(220f, moveSpeed) * Random.Range(0.92f, 1.12f);
 
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            EnsureBaseScaleCached();
+            SetFacingByMirror(false);
 
             Vector3 spawnPos = waypoints != null ? waypoints.GetSpawnPointPos(transform) : transform.position;
             transform.position = new Vector3(spawnPos.x, spawnPos.y, fixedZ);
@@ -124,9 +156,10 @@ namespace RoiRit.Audience
             Vector3 current = transform.position;
             float dx = target.x - current.x;
 
-            if (spriteRenderer != null && Mathf.Abs(dx) > 0.25f)
+            if (Mathf.Abs(dx) > 0.25f)
             {
-                spriteRenderer.flipX = dx > 0f ? !facesRightByDefault : facesRightByDefault;
+                bool shouldMirror = dx > 0f ? !facesRightByDefault : facesRightByDefault;
+                SetFacingByMirror(shouldMirror);
             }
 
             transform.position = Vector3.MoveTowards(current, target, activeMoveSpeed * Time.deltaTime);
@@ -157,7 +190,7 @@ namespace RoiRit.Audience
             CurrentState = AudienceState.MovingToTicketCounter;
             yield return MoveToPointRoutine(waypoints.GetTicketCounterPos(transform));
 
-            // Buy Ticket -> always grants 10đ!
+            // Buy Ticket
             CurrentState = AudienceState.BuyingTicket;
             yield return new WaitForSeconds(Random.Range(ticketPauseMin, ticketPauseMax));
             GrantTicketPurchase();
@@ -169,7 +202,7 @@ namespace RoiRit.Audience
             CurrentState = AudienceState.WatchingShow;
             float watchDur = Random.Range(watchShowMin, watchShowMax);
             yield return new WaitForSeconds(watchDur);
-            TryDropBonusRewardOnService(0.50f);
+            TryDropBonusRewardOnService(0.15f);
 
             // 3. Visit stalls (MUST visit at least 1 stall before departing!)
             var availableStalls = new List<StallType>
@@ -185,8 +218,8 @@ namespace RoiRit.Audience
 
             for (int i = 0; i < availableStalls.Count; i++)
             {
-                // Guaranteed first stall; after >= 1 stall, 50% chance to browse another stall
-                if (stallsVisited >= 1 && Random.value > 0.50f)
+                // Guaranteed first stall; after >= 1 stall, 35% chance to browse another stall
+                if (stallsVisited >= 1 && Random.value > 0.35f)
                 {
                     break;
                 }
@@ -261,15 +294,16 @@ namespace RoiRit.Audience
                 ticketPopPrefab.TriggerPop(transform.position);
             }
 
-            const int TICKET_PRICE_COIN = 10;
+            int ticketPrice = EconomyManager.Instance != null ? EconomyManager.Instance.baseTicketPrice : 4;
             if (EconomyManager.Instance != null)
             {
-                EconomyManager.Instance.AddMoneyAtWorldPosition(TICKET_PRICE_COIN, transform.position, "Vé");
+                EconomyManager.Instance.AddMoneyAtWorldPosition(ticketPrice, transform.position, "Vé");
             }
             if (InGameNotification.Instance != null)
             {
-                InGameNotification.Instance.ShowTicket(TICKET_PRICE_COIN);
+                InGameNotification.Instance.ShowTicket(ticketPrice);
             }
+            GameEvents.TriggerGuestServed();
         }
 
         private void EvaluateStallPurchase(StallType stall)
@@ -279,7 +313,7 @@ namespace RoiRit.Audience
             if (StallManager.Instance.TryProcessGuestPurchase(stall, transform.position, out int earned))
             {
                 StartCoroutine(CheerJumpRoutine());
-                TryDropBonusRewardOnService(0.55f);
+                TryDropBonusRewardOnService(0.20f);
 
                 if (InGameNotification.Instance != null)
                 {

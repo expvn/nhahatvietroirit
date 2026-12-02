@@ -39,9 +39,13 @@ namespace RoiRit.Core
         public static event Action<int, bool> OnStaffHired;
         public static event Action<int, int> OnStaffUpgraded;
 
-        // UI Modal Events
+        // UI Modal & Achievement Events
         public static event Action<string> OnOpenModalRequested;
         public static event Action OnCloseAllModalsRequested;
+        public static event Action OnGuestServed;
+        public static event Action<int> OnBonusCoinCollected;
+        public static event Action<string> OnMiniGameCompleted;
+        public static event Action OnAchievementsUpdated;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ClearAllSubscribersOnEnterPlayMode()
@@ -69,6 +73,10 @@ namespace RoiRit.Core
             OnStaffUpgraded = null;
             OnOpenModalRequested = null;
             OnCloseAllModalsRequested = null;
+            OnGuestServed = null;
+            OnBonusCoinCollected = null;
+            OnMiniGameCompleted = null;
+            OnAchievementsUpdated = null;
         }
 
         // Triggers
@@ -140,5 +148,17 @@ namespace RoiRit.Core
 
         public static void TriggerCloseAllModals()
             => OnCloseAllModalsRequested?.Invoke();
+
+        public static void TriggerGuestServed()
+            => OnGuestServed?.Invoke();
+
+        public static void TriggerBonusCoinCollected(int amount)
+            => OnBonusCoinCollected?.Invoke(amount);
+
+        public static void TriggerMiniGameCompleted(string gameId)
+            => OnMiniGameCompleted?.Invoke(gameId);
+
+        public static void TriggerAchievementsUpdated()
+            => OnAchievementsUpdated?.Invoke();
     }
 }

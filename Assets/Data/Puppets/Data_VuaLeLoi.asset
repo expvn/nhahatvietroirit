@@ -24,8 +24,8 @@ MonoBehaviour:
   puppetPrefab: {fileID: 100000, guid: 8e60e1ad611a458d876495db11e8f63f, type: 3}
   performCost: 120
   performDurationSeconds: 60
-  guestBatchCount: 5
-  guestCallIntervalSeconds: 5
+  guestBatchCount: 3
+  guestCallIntervalSeconds: 8
   isUnlocked: 1
   isEquipped: 0
   unlockPrice: 120

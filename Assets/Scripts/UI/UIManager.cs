@@ -22,12 +22,16 @@ namespace RoiRit.UI
         public Image imgProgressFill;
         public TextMeshProUGUI txtProgressPercent;
         public Button btnPause;
+        public Button btnAchievement;
+        public GameObject objAchievementBadge;
+        public TextMeshProUGUI txtAchievementBadge;
 
         [Header("2. New Redesigned Modals")]
         public GameObject modalBackdrop;
         public CraftStallModalUI craftStallModal;
         public StagePerformanceModalUI stagePerformanceModal;
         public TicketBoothModalUI ticketBoothModal;
+        public AchievementModalUI achievementModal;
 
         [Header("3. Legacy / Optional References")]
         public GameObject modalToHe;
@@ -64,9 +68,14 @@ namespace RoiRit.UI
                 }
             }
 
-            if (btnPause != null)
+            if (btnPause != null && PauseMenuController.Instance == null)
             {
                 btnPause.onClick.AddListener(TogglePauseModal);
+            }
+
+            if (btnAchievement != null)
+            {
+                btnAchievement.onClick.AddListener(() => OpenModal("Achievements"));
             }
 
             BindDockButtons();
@@ -78,6 +87,7 @@ namespace RoiRit.UI
             GameEvents.OnTicketPriceChanged += OnTicketPriceChanged;
             GameEvents.OnStallUpgraded += OnStallUpgraded;
             GameEvents.OnStageScheduleUpdated += OnStageUpdated;
+            GameEvents.OnAchievementsUpdated += RefreshAchievementBadge;
             GameEvents.OnOpenModalRequested += OpenModal;
             GameEvents.OnCloseAllModalsRequested += CloseAllModals;
         }
@@ -88,6 +98,7 @@ namespace RoiRit.UI
             GameEvents.OnTicketPriceChanged -= OnTicketPriceChanged;
             GameEvents.OnStallUpgraded -= OnStallUpgraded;
             GameEvents.OnStageScheduleUpdated -= OnStageUpdated;
+            GameEvents.OnAchievementsUpdated -= RefreshAchievementBadge;
             GameEvents.OnOpenModalRequested -= OpenModal;
             GameEvents.OnCloseAllModalsRequested -= CloseAllModals;
         }
@@ -144,6 +155,9 @@ namespace RoiRit.UI
                     if (ticketBoothModal != null) ticketBoothModal.Open();
                     else SetActiveSafe(modalTicketBooth, true);
                     break;
+                case "Achievements":
+                    if (achievementModal != null) achievementModal.Open();
+                    break;
                 case "Pause":
                     SetActiveSafe(modalPause, true);
                     Time.timeScale = 0f;
@@ -172,6 +186,7 @@ namespace RoiRit.UI
             if (craftStallModal != null) craftStallModal.Close();
             if (stagePerformanceModal != null) stagePerformanceModal.Close();
             if (ticketBoothModal != null) ticketBoothModal.Close();
+            if (achievementModal != null) achievementModal.Close();
 
             SetActiveSafe(modalToHe, false);
             SetActiveSafe(modalPuppetRepair, false);
@@ -251,6 +266,14 @@ namespace RoiRit.UI
 
             UpdateVillageStarRating();
             UpdateStageBannerHUD();
+            RefreshAchievementBadge();
+        }
+
+        private void RefreshAchievementBadge()
+        {
+            int claimable = AchievementManager.Instance != null ? AchievementManager.Instance.GetClaimableCount() : 0;
+            if (objAchievementBadge != null) objAchievementBadge.SetActive(claimable > 0);
+            if (txtAchievementBadge != null) txtAchievementBadge.text = claimable.ToString();
         }
 
         private void OnMoneyChanged(double currentMoney, double delta, string source) => UpdateMoneyText(currentMoney);
@@ -260,6 +283,7 @@ namespace RoiRit.UI
         {
             UpdateVillageStarRating();
             UpdateStageBannerHUD();
+            RefreshAchievementBadge();
         }
 
         private void UpdateMoneyText(double currentMoney)

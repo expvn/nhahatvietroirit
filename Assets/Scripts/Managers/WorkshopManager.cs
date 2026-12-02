@@ -9,7 +9,7 @@ namespace RoiRit.Managers
         public float baseSellDuration = 300f;
         public float reductionPerAudience = 5f;
         public float minSellDuration = 60f;
-        public int craftBonusReward = 20000;
+        public int craftBonusReward = 12;
         public float payoutInterval = 5f;
         public float basePricePercent = 0.30f;
         public float bonusPercentPer2Audience = 0.05f;
