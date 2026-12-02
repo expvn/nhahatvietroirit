@@ -86,7 +86,10 @@ namespace RoiRit.Effects
                 yield return null;
             }
 
-            WorldCoinPopupManager.Instance?.ReturnPopup(this);
+            if (WorldCoinPopupManager.Instance != null)
+            {
+                WorldCoinPopupManager.Instance.ReturnPopup(this);
+            }
         }
     }
 }

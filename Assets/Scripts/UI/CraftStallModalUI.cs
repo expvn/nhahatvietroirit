@@ -53,7 +53,10 @@ namespace RoiRit.UI
         {
             if (btnClose != null)
             {
-                btnClose.onClick.AddListener(() => UIManager.Instance?.CloseAllModals());
+                btnClose.onClick.AddListener(() =>
+                {
+                    if (UIManager.Instance != null) UIManager.Instance.CloseAllModals();
+                });
             }
 
             if (btnUpgrade != null)
@@ -237,8 +240,9 @@ namespace RoiRit.UI
         {
             if (btnPlayMiniGame == null) return;
 
-            bool showMiniGame = (_currentStall == StallType.ToHe && UIManager.Instance?.toHeMiniGamePopup != null)
-                             || (_currentStall == StallType.PuppetWorkshop && UIManager.Instance?.puppetRepairMiniGamePopup != null);
+            UIManager ui = UIManager.Instance;
+            bool showMiniGame = ui != null && ((_currentStall == StallType.ToHe && ui.toHeMiniGamePopup != null)
+                             || (_currentStall == StallType.PuppetWorkshop && ui.puppetRepairMiniGamePopup != null));
 
             btnPlayMiniGame.gameObject.SetActive(showMiniGame);
 

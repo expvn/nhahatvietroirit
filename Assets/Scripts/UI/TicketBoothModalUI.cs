@@ -20,7 +20,10 @@ namespace RoiRit.UI
         {
             if (btnClose != null)
             {
-                btnClose.onClick.AddListener(() => UIManager.Instance?.CloseAllModals());
+                btnClose.onClick.AddListener(() =>
+                {
+                    if (UIManager.Instance != null) UIManager.Instance.CloseAllModals();
+                });
             }
         }
 

@@ -167,27 +167,27 @@ namespace RoiRit.Managers
 
             if (IsSpecialPlayActive)
             {
-                InGameNotification.Instance?.ShowError($"Đang công diễn '{ActivePlay.playTitle}'!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Đang công diễn '{ActivePlay.playTitle}'!");
                 return false;
             }
 
             if (_activePuppetPerformances.ContainsKey(data))
             {
-                InGameNotification.Instance?.ShowWarning($"{data.puppetName} đang biểu diễn trên sân khấu!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowWarning($"{data.puppetName} đang biểu diễn trên sân khấu!");
                 return false;
             }
 
             List<PuppetSlot> freeSlots = GetFreeSlots();
             if (freeSlots.Count == 0)
             {
-                InGameNotification.Instance?.ShowError("Tất cả 6 vị trí biểu diễn đang bận!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError("Tất cả 6 vị trí biểu diễn đang bận!");
                 return false;
             }
 
             int cost = Mathf.Max(1, data.performCost);
             if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(cost))
             {
-                InGameNotification.Instance?.ShowError($"Không đủ {cost} coin để cho {data.puppetName} diễn!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Không đủ {cost} coin để cho {data.puppetName} diễn!");
                 return false;
             }
 
@@ -214,7 +214,10 @@ namespace RoiRit.Managers
 
             GameEvents.TriggerPuppetPerformanceStarted(data.puppetName, randomSlot.slotIndex, duration);
             GameEvents.TriggerStageScheduleUpdated();
-            InGameNotification.Instance?.ShowSuccess($"{data.puppetName} bắt đầu diễn 1 phút (-{cost} coin)!");
+            if (InGameNotification.Instance != null)
+            {
+                InGameNotification.Instance.ShowSuccess($"{data.puppetName} bắt đầu diễn 1 phút (-{cost} coin)!");
+            }
             return true;
         }
 
@@ -261,7 +264,9 @@ namespace RoiRit.Managers
                 : batchCount;
 
             perf.waveCooldown = interval;
-            perf.waveCoroutine = ShowManager.Instance?.ScheduleExtraGuestsOverWindow(guestsThisWave, activeWindow);
+            perf.waveCoroutine = ShowManager.Instance != null
+                ? ShowManager.Instance.ScheduleExtraGuestsOverWindow(guestsThisWave, activeWindow)
+                : null;
         }
 
         private void StopSinglePuppetPerformance(PuppetData data)
@@ -290,13 +295,13 @@ namespace RoiRit.Managers
 
             if (IsSpecialPlayActive)
             {
-                InGameNotification.Instance?.ShowError($"Đang diễn vở '{ActivePlay.playTitle}'!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Đang diễn vở '{ActivePlay.playTitle}'!");
                 return false;
             }
 
             if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(play.coinCost))
             {
-                InGameNotification.Instance?.ShowError($"Cần {play.coinCost} coin để mở '{play.playTitle}'!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Cần {play.coinCost} coin để mở '{play.playTitle}'!");
                 return false;
             }
 
@@ -322,14 +327,20 @@ namespace RoiRit.Managers
 
             GameEvents.TriggerPlayShowStarted(play.playTitle, play.durationSeconds);
             GameEvents.TriggerStageScheduleUpdated();
-            InGameNotification.Instance?.ShowSuccess($"Công diễn '{play.playTitle}' (3 phút - 180 khách)!");
+            if (InGameNotification.Instance != null)
+            {
+                InGameNotification.Instance.ShowSuccess($"Công diễn '{play.playTitle}' (3 phút - 180 khách)!");
+            }
             return true;
         }
 
         private IEnumerator RunSpecialPlayRoutine(SpecialPlayDefinition play)
         {
             // Schedule exact 180 guests distributed smoothly over 3 minutes (180 seconds)
-            ShowManager.Instance?.ScheduleExtraGuestsOverWindow(play.totalGuestsToSpawn, play.durationSeconds);
+            if (ShowManager.Instance != null)
+            {
+                ShowManager.Instance.ScheduleExtraGuestsOverWindow(play.totalGuestsToSpawn, play.durationSeconds);
+            }
 
             while (ActivePlayRemainingSeconds > 0f)
             {
@@ -342,15 +353,14 @@ namespace RoiRit.Managers
             ActivePlay = null;
             playShowCoroutine = null;
 
-            for (int i = 0; i < stageSlots.Length; i++)
-            {
-                stageSlots[i]?.RemovePuppet();
-            }
-            activePuppets.Clear();
+            ClearAllStageSlots();
 
             GameEvents.TriggerPlayShowEnded(finishedTitle);
             GameEvents.TriggerStageScheduleUpdated();
-            InGameNotification.Instance?.ShowSuccess($"Vở diễn '{finishedTitle}' đã khép màn tốt đẹp!");
+            if (InGameNotification.Instance != null)
+            {
+                InGameNotification.Instance.ShowSuccess($"Vở diễn '{finishedTitle}' đã khép màn tốt đẹp!");
+            }
         }
 
         private void ClearAllIndividualPerformances()
@@ -362,10 +372,17 @@ namespace RoiRit.Managers
                     ShowManager.Instance.StopCoroutine(_activePuppetPerformances[k].waveCoroutine);
             }
             _activePuppetPerformances.Clear();
+            ClearAllStageSlots();
+        }
 
-            for (int i = 0; i < stageSlots.Length; i++)
+        private void ClearAllStageSlots()
+        {
+            if (stageSlots != null)
             {
-                stageSlots[i]?.RemovePuppet();
+                for (int i = 0; i < stageSlots.Length; i++)
+                {
+                    if (stageSlots[i] != null) stageSlots[i].RemovePuppet();
+                }
             }
             activePuppets.Clear();
         }

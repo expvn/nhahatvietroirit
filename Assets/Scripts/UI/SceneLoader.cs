@@ -75,7 +75,7 @@ public class SceneLoader : MonoBehaviour
         else if (gameplayCG != null)
         {
             ShowPanel(gameplayCG);
-            ShowManager.Instance?.TurnOnGame();
+            if (ShowManager.Instance != null) ShowManager.Instance.TurnOnGame();
         }
     }
 

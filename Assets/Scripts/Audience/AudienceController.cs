@@ -339,7 +339,10 @@ namespace RoiRit.Audience
         {
             lifecycleRoutine = null;
             CurrentState = AudienceState.Pooled;
-            showManager?.NotifyAudienceExited(this);
+            if (showManager != null)
+            {
+                showManager.NotifyAudienceExited(this);
+            }
 
             if (AudiencePoolManager.Instance != null)
             {

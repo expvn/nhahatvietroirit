@@ -138,14 +138,14 @@ namespace RoiRit.UI
                     break;
                 case "Stage":
                     if (stagePerformanceModal != null) stagePerformanceModal.Open();
-                    else modalStage?.SetActive(true);
+                    else SetActiveSafe(modalStage, true);
                     break;
                 case "TicketBooth":
                     if (ticketBoothModal != null) ticketBoothModal.Open();
-                    else modalTicketBooth?.SetActive(true);
+                    else SetActiveSafe(modalTicketBooth, true);
                     break;
                 case "Pause":
-                    modalPause?.SetActive(true);
+                    SetActiveSafe(modalPause, true);
                     Time.timeScale = 0f;
                     break;
             }
@@ -157,9 +157,9 @@ namespace RoiRit.UI
             {
                 craftStallModal.Open(stallType);
             }
-            else if (legacyFallback != null)
+            else
             {
-                legacyFallback.SetActive(true);
+                SetActiveSafe(legacyFallback, true);
             }
         }
 
@@ -167,19 +167,19 @@ namespace RoiRit.UI
         {
             _activeModalName = string.Empty;
 
-            if (modalBackdrop != null) modalBackdrop.SetActive(false);
+            SetActiveSafe(modalBackdrop, false);
 
-            craftStallModal?.Close();
-            stagePerformanceModal?.Close();
-            ticketBoothModal?.Close();
+            if (craftStallModal != null) craftStallModal.Close();
+            if (stagePerformanceModal != null) stagePerformanceModal.Close();
+            if (ticketBoothModal != null) ticketBoothModal.Close();
 
-            modalToHe?.SetActive(false);
-            modalPuppetRepair?.SetActive(false);
-            modalStage?.SetActive(false);
-            modalTicketBooth?.SetActive(false);
-            modalStaff?.SetActive(false);
-            toHeMiniGamePopup?.SetActive(false);
-            puppetRepairMiniGamePopup?.SetActive(false);
+            SetActiveSafe(modalToHe, false);
+            SetActiveSafe(modalPuppetRepair, false);
+            SetActiveSafe(modalStage, false);
+            SetActiveSafe(modalTicketBooth, false);
+            SetActiveSafe(modalStaff, false);
+            SetActiveSafe(toHeMiniGamePopup, false);
+            SetActiveSafe(puppetRepairMiniGamePopup, false);
 
             if (modalPause != null && modalPause.activeSelf)
             {
@@ -197,12 +197,12 @@ namespace RoiRit.UI
             CloseAllModals();
             if (toHeMiniGamePopup != null)
             {
-                if (modalBackdrop != null) modalBackdrop.SetActive(true);
+                SetActiveSafe(modalBackdrop, true);
                 toHeMiniGamePopup.SetActive(true);
             }
-            else
+            else if (InGameNotification.Instance != null)
             {
-                InGameNotification.Instance?.ShowWarning("Không tìm thấy giao diện trò chơi Nặn Tò He!");
+                InGameNotification.Instance.ShowWarning("Không tìm thấy giao diện trò chơi Nặn Tò He!");
             }
         }
 
@@ -211,13 +211,18 @@ namespace RoiRit.UI
             CloseAllModals();
             if (puppetRepairMiniGamePopup != null)
             {
-                if (modalBackdrop != null) modalBackdrop.SetActive(true);
+                SetActiveSafe(modalBackdrop, true);
                 puppetRepairMiniGamePopup.SetActive(true);
             }
-            else
+            else if (InGameNotification.Instance != null)
             {
-                InGameNotification.Instance?.ShowWarning("Không tìm thấy giao diện trò chơi Sửa Rối!");
+                InGameNotification.Instance.ShowWarning("Không tìm thấy giao diện trò chơi Sửa Rối!");
             }
+        }
+
+        private static void SetActiveSafe(GameObject target, bool active)
+        {
+            if (target != null) target.SetActive(active);
         }
 
         private void TogglePauseModal()

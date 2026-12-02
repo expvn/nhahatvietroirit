@@ -63,7 +63,10 @@ namespace RoiRit.Managers
             initialSpawnRoutine = null;
             pendingAmbientRespawns = 0;
 
-            AudiencePoolManager.Instance?.ReturnAllAudiences();
+            if (AudiencePoolManager.Instance != null)
+            {
+                AudiencePoolManager.Instance.ReturnAllAudiences();
+            }
             activeAudiences.Clear();
 
             GameEvents.TriggerShowStateChanged(false);

@@ -180,13 +180,19 @@ namespace RoiRit.Managers
 
             if (data.totalSoldCount < salesReq)
             {
-                InGameNotification.Instance?.ShowError($"Cần thêm {salesReq - data.totalSoldCount} lượt bán để nâng cấp!");
+                if (InGameNotification.Instance != null)
+                {
+                    InGameNotification.Instance.ShowError($"Cần thêm {salesReq - data.totalSoldCount} lượt bán để nâng cấp!");
+                }
                 return false;
             }
 
             if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(coinCost))
             {
-                InGameNotification.Instance?.ShowError($"Cần {coinCost} coin để nâng cấp tay nghề!");
+                if (InGameNotification.Instance != null)
+                {
+                    InGameNotification.Instance.ShowError($"Cần {coinCost} coin để nâng cấp tay nghề!");
+                }
                 return false;
             }
 
@@ -194,13 +200,16 @@ namespace RoiRit.Managers
             GameEvents.TriggerStallUpgraded(type, data.skillLevel);
             GameEvents.TriggerStallDataUpdated(type);
 
-            if (data.IsArtisan)
+            if (InGameNotification.Instance != null)
             {
-                InGameNotification.Instance?.ShowSuccess($"Chúc mừng! {data.stallTitle} đã đạt danh hiệu NGHỆ NHÂN!");
-            }
-            else
-            {
-                InGameNotification.Instance?.ShowSuccess($"{data.stallTitle} lên Cấp {data.skillLevel}!");
+                if (data.IsArtisan)
+                {
+                    InGameNotification.Instance.ShowSuccess($"Chúc mừng! {data.stallTitle} đã đạt danh hiệu NGHỆ NHÂN!");
+                }
+                else
+                {
+                    InGameNotification.Instance.ShowSuccess($"{data.stallTitle} lên Cấp {data.skillLevel}!");
+                }
             }
 
             return true;
