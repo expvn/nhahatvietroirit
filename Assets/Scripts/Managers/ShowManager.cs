@@ -30,6 +30,7 @@ namespace RoiRit.Managers
         private readonly List<AudienceController> activeAudiences = new List<AudienceController>();
         private Coroutine initialSpawnRoutine;
         private int pendingAmbientRespawns = 0;
+        private SceneLoader cachedSceneLoader;
 
         protected override void Awake()
         {
@@ -39,10 +40,35 @@ namespace RoiRit.Managers
 
         private void Start()
         {
+            cachedSceneLoader = FindAnyObjectByType<SceneLoader>();
             if (isGameStarted)
             {
                 TurnOnGame();
             }
+        }
+
+        private void Update()
+        {
+            if (isGameStarted) return;
+
+            // Safeguard: auto-start village flow once gameplay HUD is visible (no splash/menu/loading blocking)
+            if (cachedSceneLoader != null && IsIntroOrMenuVisible(cachedSceneLoader))
+                return;
+
+            if (cachedSceneLoader == null ||
+                cachedSceneLoader.gameplayCG == null ||
+                (cachedSceneLoader.gameplayCG.gameObject.activeInHierarchy && cachedSceneLoader.gameplayCG.alpha >= 0.9f))
+            {
+                TurnOnGame();
+            }
+        }
+
+        private static bool IsIntroOrMenuVisible(SceneLoader loader)
+        {
+            return (loader.studioLogoCG != null && loader.studioLogoCG.gameObject.activeInHierarchy)
+                || (loader.gameLogoCG != null && loader.gameLogoCG.gameObject.activeInHierarchy)
+                || (loader.mainMenuCG != null && loader.mainMenuCG.gameObject.activeInHierarchy)
+                || (loader.loadingCG != null && loader.loadingCG.gameObject.activeInHierarchy);
         }
 
         public void TurnOnGame()

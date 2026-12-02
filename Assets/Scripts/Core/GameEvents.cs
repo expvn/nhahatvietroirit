@@ -43,6 +43,34 @@ namespace RoiRit.Core
         public static event Action<string> OnOpenModalRequested;
         public static event Action OnCloseAllModalsRequested;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ClearAllSubscribersOnEnterPlayMode()
+        {
+            OnMoneyChanged = null;
+            OnTicketPriceChanged = null;
+            OnFameStarsChanged = null;
+            OnWorldCoinEarned = null;
+            OnToHeStockChanged = null;
+            OnPuppetDurabilityChanged = null;
+            OnStallDataUpdated = null;
+            OnStallSaleCompleted = null;
+            OnStallUpgraded = null;
+            OnShowStateChanged = null;
+            OnShowClimax = null;
+            OnAudienceCountChanged = null;
+            OnSlotUnlocked = null;
+            OnPuppetBuffsRecalculated = null;
+            OnStageScheduleUpdated = null;
+            OnPuppetPerformanceStarted = null;
+            OnPuppetPerformanceEnded = null;
+            OnPlayShowStarted = null;
+            OnPlayShowEnded = null;
+            OnStaffHired = null;
+            OnStaffUpgraded = null;
+            OnOpenModalRequested = null;
+            OnCloseAllModalsRequested = null;
+        }
+
         // Triggers
         public static void TriggerMoneyChanged(double current, double delta, string source)
             => OnMoneyChanged?.Invoke(current, delta, source);

@@ -190,7 +190,7 @@ namespace RoiRit.UI
                 }
 
                 if (card.txtName != null) card.txtName.text = puppet.puppetName;
-                if (card.txtCost != null) card.txtCost.text = $"{puppet.performCost} coin";
+                if (card.txtCost != null) card.txtCost.text = $"{puppet.performCost}đ";
                 if (card.txtDescription != null) card.txtDescription.text = puppet.GetPerformanceSummary();
 
                 bool isPerforming = stage.IsPuppetPerforming(puppet);
@@ -212,11 +212,11 @@ namespace RoiRit.UI
                 }
                 else if (!canAfford)
                 {
-                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnDisabledColor, $"THIẾU COIN ({puppet.performCost})");
+                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnDisabledColor, $"THIẾU TIỀN ({puppet.performCost}đ)");
                 }
                 else
                 {
-                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, true, BtnPerformColor, $"DIỄN ({puppet.performCost} COIN)");
+                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, true, BtnPerformColor, $"DIỄN ({puppet.performCost}đ)");
                 }
             }
         }
@@ -237,7 +237,7 @@ namespace RoiRit.UI
 
                 if (card.root != null) card.root.SetActive(true);
                 if (card.txtTitle != null) card.txtTitle.text = play.playTitle;
-                if (card.txtCost != null) card.txtCost.text = $"{play.coinCost} coin/lần";
+                if (card.txtCost != null) card.txtCost.text = $"{play.coinCost}đ/lần";
                 if (card.txtDescription != null) card.txtDescription.text = play.description;
 
                 bool isThisPlayActive = specialActive && stage.ActivePlay == play;
@@ -259,11 +259,11 @@ namespace RoiRit.UI
                 }
                 else if (!canAfford)
                 {
-                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnDisabledColor, $"THIẾU COIN ({play.coinCost})");
+                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnDisabledColor, $"THIẾU TIỀN ({play.coinCost}đ)");
                 }
                 else
                 {
-                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, true, BtnPerformColor, $"CHỌN DIỄN ({play.coinCost} COIN)");
+                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, true, BtnPerformColor, $"CHỌN DIỄN ({play.coinCost}đ)");
                 }
             }
         }

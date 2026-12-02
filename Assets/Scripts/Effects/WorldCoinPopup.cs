@@ -21,6 +21,9 @@ namespace RoiRit.Effects
         public void SetupFont(TMP_FontAsset fontAsset)
         {
             if (tmp == null) tmp = GetComponent<TextMeshPro>();
+            if (tmp == null) tmp = gameObject.AddComponent<TextMeshPro>();
+            if (meshRenderer == null) meshRenderer = tmp.GetComponent<MeshRenderer>();
+
             if (fontAsset != null && tmp != null)
             {
                 tmp.font = fontAsset;

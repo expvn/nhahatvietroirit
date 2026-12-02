@@ -59,9 +59,6 @@ namespace RoiRit.World
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
-            // Ignore clicks that dragged camera meaningfully
-            if (Vector2.Distance(eventData.pressPosition, eventData.position) > 15f) return;
-
             TriggerInteraction();
         }
 

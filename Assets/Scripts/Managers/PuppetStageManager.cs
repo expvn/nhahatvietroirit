@@ -187,7 +187,7 @@ namespace RoiRit.Managers
             int cost = Mathf.Max(1, data.performCost);
             if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(cost))
             {
-                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Không đủ {cost} coin để cho {data.puppetName} diễn!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Không đủ {cost}đ để cho {data.puppetName} diễn!");
                 return false;
             }
 
@@ -216,7 +216,7 @@ namespace RoiRit.Managers
             GameEvents.TriggerStageScheduleUpdated();
             if (InGameNotification.Instance != null)
             {
-                InGameNotification.Instance.ShowSuccess($"{data.puppetName} bắt đầu diễn 1 phút (-{cost} coin)!");
+                InGameNotification.Instance.ShowSuccess($"{data.puppetName} bắt đầu diễn 1 phút (-{cost}đ)!");
             }
             return true;
         }
@@ -301,7 +301,7 @@ namespace RoiRit.Managers
 
             if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(play.coinCost))
             {
-                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Cần {play.coinCost} coin để mở '{play.playTitle}'!");
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Cần {play.coinCost}đ để mở '{play.playTitle}'!");
                 return false;
             }
 

@@ -74,7 +74,7 @@ namespace RoiRit.Pooling
                 ? new Color(0.35f, 1f, 0.45f, 1f)
                 : new Color(1f, 0.85f, 0.2f, 1f);
 
-            string msg = string.IsNullOrEmpty(label) ? $"+{amount} coin" : $"+{amount} coin ({label})";
+            string msg = string.IsNullOrEmpty(label) ? $"+{amount}đ" : $"+{amount}đ ({label})";
 
             WorldCoinPopup popup = pool.Get(worldPos, Quaternion.identity);
             if (popup != null)

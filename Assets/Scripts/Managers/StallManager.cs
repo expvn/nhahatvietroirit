@@ -191,7 +191,7 @@ namespace RoiRit.Managers
             {
                 if (InGameNotification.Instance != null)
                 {
-                    InGameNotification.Instance.ShowError($"Cần {coinCost} coin để nâng cấp tay nghề!");
+                    InGameNotification.Instance.ShowError($"Cần {coinCost}đ để nâng cấp tay nghề!");
                 }
                 return false;
             }

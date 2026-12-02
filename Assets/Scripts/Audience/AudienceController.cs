@@ -85,7 +85,7 @@ namespace RoiRit.Audience
             showManager = mgr;
             waypoints = wpNetwork != null ? wpNetwork : VillageWaypointNetwork.Instance;
             IsAmbientGuest = isAmbient;
-            activeMoveSpeed = Mathf.Max(140f, moveSpeed) * Random.Range(0.92f, 1.12f);
+            activeMoveSpeed = Mathf.Max(220f, moveSpeed) * Random.Range(0.92f, 1.12f);
 
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (spriteRenderer != null)
@@ -170,6 +170,7 @@ namespace RoiRit.Audience
             CurrentState = AudienceState.WatchingShow;
             float watchDur = Random.Range(watchShowMin, watchShowMax);
             yield return new WaitForSeconds(watchDur);
+            TryDropBonusRewardOnService(0.50f);
 
             // 3. Visit stalls (MUST visit at least 1 stall before departing!)
             var availableStalls = new List<StallType>
@@ -279,6 +280,7 @@ namespace RoiRit.Audience
             if (StallManager.Instance.TryProcessGuestPurchase(stall, transform.position, out int earned))
             {
                 StartCoroutine(CheerJumpRoutine());
+                TryDropBonusRewardOnService(0.55f);
 
                 if (InGameNotification.Instance != null)
                 {
@@ -291,10 +293,18 @@ namespace RoiRit.Audience
                             InGameNotification.Instance.ShowSouvenirSold(earned);
                             break;
                         case StallType.PuppetWorkshop:
-                            InGameNotification.Instance.PushMessage($"Xưởng rối: +{earned} coin", new Color(1f, 0.78f, 0.25f));
+                            InGameNotification.Instance.PushMessage($"Xưởng rối: +{earned}đ", new Color(1f, 0.78f, 0.25f));
                             break;
                     }
                 }
+            }
+        }
+
+        private static void TryDropBonusRewardOnService(float chance)
+        {
+            if (BonusCoinDropManager.Instance != null && Random.value < chance)
+            {
+                BonusCoinDropManager.Instance.SpawnRandomBonusCoin(5, 10);
             }
         }
 

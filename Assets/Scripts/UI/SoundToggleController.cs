@@ -23,6 +23,14 @@ public class SoundToggleController : MonoBehaviour
     private static bool isSoundOn = true;
     private static bool isInitialized = false;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        OnSoundStateChanged = null;
+        isSoundOn = true;
+        isInitialized = false;
+    }
+
     void Awake()
     {
         // Tự động tìm Button nếu chưa kéo vào Inspector

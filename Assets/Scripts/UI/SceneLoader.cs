@@ -53,7 +53,7 @@ public class SceneLoader : MonoBehaviour
         {
             studioLogoCG.gameObject.SetActive(true);
             yield return StartCoroutine(Fade(studioLogoCG, 0f, 1f, fadeDuration));
-            yield return new WaitForSeconds(logoWaitTime);
+            yield return new WaitForSecondsRealtime(logoWaitTime);
             yield return StartCoroutine(Fade(studioLogoCG, 1f, 0f, fadeDuration));
             ResetPanel(studioLogoCG);
         }
@@ -62,7 +62,7 @@ public class SceneLoader : MonoBehaviour
         {
             gameLogoCG.gameObject.SetActive(true);
             yield return StartCoroutine(Fade(gameLogoCG, 0f, 1f, fadeDuration));
-            yield return new WaitForSeconds(logoWaitTime);
+            yield return new WaitForSecondsRealtime(logoWaitTime);
             yield return StartCoroutine(Fade(gameLogoCG, 1f, 0f, fadeDuration));
             ResetPanel(gameLogoCG);
         }
@@ -105,13 +105,13 @@ public class SceneLoader : MonoBehaviour
         float timer = 0f;
         while (timer < fakeLoadDuration)
         {
-            timer += Time.deltaTime;
+            timer += Time.unscaledDeltaTime;
             UpdateProgress(Mathf.Clamp01(timer / fakeLoadDuration));
             yield return null;
         }
 
         UpdateProgress(1f);
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSecondsRealtime(0.2f);
 
         yield return StartCoroutine(Fade(loadingCG, 1f, 0f, fadeDuration));
         ResetPanel(loadingCG);
@@ -121,6 +121,8 @@ public class SceneLoader : MonoBehaviour
             ShowPanel(gameplayCG);
             yield return StartCoroutine(Fade(gameplayCG, 0f, 1f, fadeDuration));
         }
+
+        Time.timeScale = 1f;
 
         // Now start village gameplay & audience spawning cleanly
         if (ShowManager.Instance != null)
@@ -144,7 +146,7 @@ public class SceneLoader : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             cg.alpha = Mathf.Lerp(start, end, elapsed / duration);
             yield return null;
         }

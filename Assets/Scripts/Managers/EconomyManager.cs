@@ -86,11 +86,11 @@ namespace RoiRit.Managers
         public static string FormatCurrency(double amount)
         {
             if (amount >= 1_000_000_000)
-                return (amount / 1_000_000_000D).ToString("0.#") + "B";
+                return (amount / 1_000_000_000D).ToString("0.#") + "B đ";
             if (amount >= 1_000_000)
-                return (amount / 1_000_000D).ToString("0.#") + "M";
+                return (amount / 1_000_000D).ToString("0.#") + "M đ";
 
-            return amount.ToString("N0");
+            return amount.ToString("N0") + "đ";
         }
     }
 }

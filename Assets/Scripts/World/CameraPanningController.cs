@@ -6,17 +6,22 @@ using UnityEngine.InputSystem;
 
 namespace RoiRit.World
 {
+    /// <summary>
+    /// Handles smooth camera panning via Keyboard (WASD / Arrow keys) and Scroll Wheel zoom.
+    /// Mouse click-and-drag panning is intentionally disabled so left mouse clicks interact cleanly
+    /// with world stalls, the theater stage, ticket booth, and dropped bonus coins.
+    /// </summary>
     public class CameraPanningController : MonoBehaviour
     {
         [Header("Movement Speed")]
-        public float moveSpeed = 1200f;
-        public float dragSpeed = 1.0f;
+        public float moveSpeed = 900f;
+        public float dragSpeed = 1.0f; // Retained for Inspector serialization compatibility
         public float smoothTime = 0.08f;
 
         [Header("Zoom Settings")]
-        public float minZoom = 350f;
-        public float maxZoom = 1400f;
-        public float zoomSpeed = 100f;
+        public float minZoom = 250f;
+        public float maxZoom = 950f;
+        public float zoomSpeed = 80f;
 
         [Header("Bounds Box (Collider)")]
         public Collider2D boundsCollider;
@@ -24,11 +29,6 @@ namespace RoiRit.World
         private Camera cam;
         private Vector3 targetPos;
         private Vector3 currentVelocity;
-        private Vector3 dragOriginWorld;
-        private Vector2 pointerDownScreenPos;
-        private bool isPointerDraggingCamera = false;
-        private bool pointerStartedOverUI = false;
-        private const float LEFT_DRAG_THRESHOLD_PX = 12f;
 
         private float minX, maxX, minY, maxY;
 
@@ -84,7 +84,6 @@ namespace RoiRit.World
             if (cam == null) return;
 
             HandleKeyboardInput();
-            HandleMouseDragInput();
             HandleZoomInput();
 
             Vector3 clampedPos = targetPos;
@@ -121,53 +120,6 @@ namespace RoiRit.World
                 Vector3 move = new Vector3(h, v, 0f).normalized * moveSpeed * Time.unscaledDeltaTime;
                 targetPos += move;
             }
-        }
-
-        private void HandleMouseDragInput()
-        {
-#if ENABLE_INPUT_SYSTEM
-            if (Mouse.current == null) return;
-
-            Vector2 screenPos = Mouse.current.position.ReadValue();
-            bool anyDown = Mouse.current.rightButton.wasPressedThisFrame ||
-                           Mouse.current.middleButton.wasPressedThisFrame ||
-                           Mouse.current.leftButton.wasPressedThisFrame;
-
-            if (anyDown)
-            {
-                pointerStartedOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-                pointerDownScreenPos = screenPos;
-                dragOriginWorld = cam.ScreenToWorldPoint(screenPos);
-                isPointerDraggingCamera = false;
-            }
-
-            if (!pointerStartedOverUI)
-            {
-                bool rightOrMiddleHeld = Mouse.current.rightButton.isPressed || Mouse.current.middleButton.isPressed;
-                bool leftHeld = Mouse.current.leftButton.isPressed;
-
-                if (rightOrMiddleHeld || (leftHeld && Vector2.Distance(screenPos, pointerDownScreenPos) > LEFT_DRAG_THRESHOLD_PX))
-                {
-                    if (!isPointerDraggingCamera)
-                    {
-                        isPointerDraggingCamera = true;
-                        dragOriginWorld = cam.ScreenToWorldPoint(screenPos);
-                    }
-                    else
-                    {
-                        Vector3 currentMouseWorld = cam.ScreenToWorldPoint(screenPos);
-                        Vector3 diff = dragOriginWorld - currentMouseWorld;
-                        targetPos += diff * dragSpeed;
-                    }
-                }
-            }
-
-            if (!Mouse.current.rightButton.isPressed && !Mouse.current.middleButton.isPressed && !Mouse.current.leftButton.isPressed)
-            {
-                isPointerDraggingCamera = false;
-                pointerStartedOverUI = false;
-            }
-#endif
         }
 
         private void HandleZoomInput()

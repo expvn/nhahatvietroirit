@@ -150,7 +150,7 @@ namespace RoiRit.UI
             {
                 int chancePct = Mathf.RoundToInt(data.CurrentBuyChance * 100f);
                 txtCurrentStats.text =
-                    $"<b>Hiện tại (Cấp {data.skillLevel}):</b> Thu {data.CurrentMinReward}–{data.CurrentMaxReward} coin/lượt  •  Tỷ lệ khách mua: {chancePct}%";
+                    $"<b>Hiện tại (Cấp {data.skillLevel}):</b> Thu {data.CurrentMinReward}–{data.CurrentMaxReward}đ/lượt  •  Tỷ lệ khách mua: {chancePct}%";
             }
 
             if (txtNextStats != null)
@@ -163,7 +163,7 @@ namespace RoiRit.UI
                 {
                     int nextPct = Mathf.RoundToInt(data.NextBuyChance * 100f);
                     txtNextStats.text =
-                        $"<b>Lên Cấp {data.skillLevel + 1}:</b> Thu {data.NextMinReward}–{data.NextMaxReward} coin/lượt  •  Tỷ lệ khách mua: {nextPct}%";
+                        $"<b>Lên Cấp {data.skillLevel + 1}:</b> Thu {data.NextMinReward}–{data.NextMaxReward}đ/lượt  •  Tỷ lệ khách mua: {nextPct}%";
                 }
             }
 
@@ -198,7 +198,13 @@ namespace RoiRit.UI
             double currentMoney = EconomyManager.Instance != null ? EconomyManager.Instance.CurrentMoney : 0;
 
             float salesRatio = salesReq > 0 ? Mathf.Clamp01((float)data.totalSoldCount / salesReq) : 1f;
-            if (imgSalesFill != null) imgSalesFill.fillAmount = salesRatio;
+            if (imgSalesFill != null)
+            {
+                imgSalesFill.type = Image.Type.Filled;
+                imgSalesFill.fillMethod = Image.FillMethod.Horizontal;
+                imgSalesFill.fillOrigin = 0;
+                imgSalesFill.fillAmount = salesRatio;
+            }
 
             if (txtSalesProgress != null)
             {
@@ -208,7 +214,7 @@ namespace RoiRit.UI
             if (txtCoinRequirement != null)
             {
                 txtCoinRequirement.text =
-                    $"Chi phí nâng cấp Cấp {data.skillLevel} → {data.skillLevel + 1}: <b>{coinCost} coin</b>";
+                    $"Chi phí nâng cấp Cấp {data.skillLevel} → {data.skillLevel + 1}: <b>{coinCost}đ</b>";
             }
 
             bool hasEnoughSales = data.totalSoldCount >= salesReq;
@@ -220,7 +226,7 @@ namespace RoiRit.UI
             if (canUpgrade)
             {
                 if (imgUpgradeBtnBg != null) imgUpgradeBtnBg.color = BtnReadyColor;
-                if (txtUpgradeBtnLabel != null) txtUpgradeBtnLabel.text = $"NÂNG CẤP TAY NGHỀ ({coinCost} COIN)";
+                if (txtUpgradeBtnLabel != null) txtUpgradeBtnLabel.text = $"NÂNG CẤP TAY NGHỀ ({coinCost}đ)";
             }
             else if (!hasEnoughSales)
             {
@@ -232,7 +238,7 @@ namespace RoiRit.UI
             {
                 int missingCoin = Mathf.CeilToInt((float)(coinCost - currentMoney));
                 if (imgUpgradeBtnBg != null) imgUpgradeBtnBg.color = BtnMissingCoinColor;
-                if (txtUpgradeBtnLabel != null) txtUpgradeBtnLabel.text = $"THIẾU {missingCoin} COIN ({coinCost} COIN)";
+                if (txtUpgradeBtnLabel != null) txtUpgradeBtnLabel.text = $"THIẾU {missingCoin}đ ({coinCost}đ)";
             }
         }
 

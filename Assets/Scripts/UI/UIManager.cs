@@ -227,7 +227,10 @@ namespace RoiRit.UI
 
         private void TogglePauseModal()
         {
-            PauseMenuController pauseController = FindAnyObjectByType<PauseMenuController>();
+            PauseMenuController pauseController = PauseMenuController.Instance != null
+                ? PauseMenuController.Instance
+                : FindAnyObjectByType<PauseMenuController>(FindObjectsInactive.Include);
+
             if (pauseController != null)
             {
                 if (pauseController.isPaused) pauseController.ResumeGame();
@@ -271,7 +274,7 @@ namespace RoiRit.UI
         {
             if (txtIncomeRate != null)
             {
-                txtIncomeRate.text = $"Vé cổng: {ticketPrice} coin";
+                txtIncomeRate.text = $"Vé: {ticketPrice}đ";
             }
         }
 
@@ -290,7 +293,13 @@ namespace RoiRit.UI
                 stars = Mathf.Clamp(Mathf.CeilToInt(avgLevel / 2f), 1, 5);
             }
 
-            if (imgStarsFill != null) imgStarsFill.fillAmount = progressRatio;
+            if (imgStarsFill != null)
+            {
+                imgStarsFill.type = Image.Type.Filled;
+                imgStarsFill.fillMethod = Image.FillMethod.Horizontal;
+                imgStarsFill.fillOrigin = 0;
+                imgStarsFill.fillAmount = progressRatio;
+            }
             if (txtStarRating != null) txtStarRating.text = $"{stars}/5";
 
             if (txtStageTitle != null)
@@ -315,7 +324,13 @@ namespace RoiRit.UI
             {
                 float total = Mathf.Max(1f, stage.ActivePlay.durationSeconds);
                 float rem = Mathf.Clamp(stage.ActivePlayRemainingSeconds, 0f, total);
-                if (imgProgressFill != null) imgProgressFill.fillAmount = rem / total;
+                if (imgProgressFill != null)
+                {
+                    imgProgressFill.type = Image.Type.Filled;
+                    imgProgressFill.fillMethod = Image.FillMethod.Horizontal;
+                    imgProgressFill.fillOrigin = 0;
+                    imgProgressFill.fillAmount = rem / total;
+                }
                 if (txtProgressPercent != null)
                 {
                     int sec = Mathf.CeilToInt(rem);
@@ -327,6 +342,9 @@ namespace RoiRit.UI
             int activeCount = stage.activePuppets != null ? stage.activePuppets.Count : 0;
             if (imgProgressFill != null)
             {
+                imgProgressFill.type = Image.Type.Filled;
+                imgProgressFill.fillMethod = Image.FillMethod.Horizontal;
+                imgProgressFill.fillOrigin = 0;
                 imgProgressFill.fillAmount = Mathf.Clamp01((float)activeCount / PuppetStageManager.MAX_SLOTS);
             }
 

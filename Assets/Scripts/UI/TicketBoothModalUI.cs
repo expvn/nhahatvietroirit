@@ -67,7 +67,7 @@ namespace RoiRit.UI
                 int guestsNow = ShowManager.Instance != null ? ShowManager.Instance.GetInsideAudienceCount() : 0;
 
                 txtBody.text =
-                    $"<b>Giá vé vào rạp:</b> {ticketPrice} coin / lượt khách\n\n" +
+                    $"<b>Giá vé vào rạp:</b> {ticketPrice}đ / lượt khách\n\n" +
                     "Mỗi du khách vừa ghé làng đều qua quầy mua vé trước khi ra Thủy Đình xem múa rối và dạo quanh các gian hàng truyền thống.\n\n" +
                     $"<b>Khách đang tham quan làng:</b> {guestsNow} người\n" +
                     "<i>Mẹo: Bấm vào Nhà Rạp Thủy Đình để mời các con rối ra diễn và thu hút thêm đông đảo du khách!</i>";
