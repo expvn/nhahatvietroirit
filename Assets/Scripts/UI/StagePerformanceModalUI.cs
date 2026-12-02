@@ -233,6 +233,9 @@ namespace RoiRit.UI
 
         private void RefreshSpecialPlayCards(PuppetStageManager stage, bool specialActive, double money)
         {
+            bool allPuppetsReady = stage.AreAllPuppetsReadyForSpecialPlay(out _, out float maxRestSec);
+            bool anySoloPerforming = stage.HasAnyIndividualPerformanceActive();
+
             for (int i = 0; i < specialPlayCards.Length; i++)
             {
                 SpecialPlayItemView card = specialPlayCards[i];
@@ -266,6 +269,13 @@ namespace RoiRit.UI
                 else if (specialActive)
                 {
                     SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnDisabledColor, "ĐANG CÓ VỞ KHÁC");
+                }
+                else if (!allPuppetsReady)
+                {
+                    string waitLabel = maxRestSec > 0.05f
+                        ? $"CHỜ RỐI NGHỈ ({Mathf.CeilToInt(maxRestSec)}s)"
+                        : (anySoloPerforming ? "CHỜ RỐI DIỄN XONG" : "CHƯA SẴN SÀNG");
+                    SetButtonState(card.btnPerform, card.btnBg, card.txtBtnLabel, false, BtnDisabledColor, waitLabel);
                 }
                 else if (!canAfford)
                 {

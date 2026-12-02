@@ -349,9 +349,64 @@ namespace RoiRit.Managers
             }
         }
 
+        public bool HasAnyIndividualPerformanceActive() => _activePuppetPerformances.Count > 0;
+
+        /// <summary>
+        /// Special full-cast plays can only start when every puppet in the catalog
+        /// is in the idle ready ("chờ diễn") state — neither currently performing nor resting.
+        /// </summary>
+        public bool AreAllPuppetsReadyForSpecialPlay(out string blockingReason, out float maxCooldownSeconds)
+        {
+            maxCooldownSeconds = 0f;
+
+            if (IsSpecialPlayActive)
+            {
+                blockingReason = $"Đang diễn vở '{ActivePlay.playTitle}'!";
+                return false;
+            }
+
+            if (puppetCatalog == null || puppetCatalog.Count == 0)
+            {
+                blockingReason = "Chưa có danh sách con rối!";
+                return false;
+            }
+
+            string busyReason = string.Empty;
+
+            for (int i = 0; i < puppetCatalog.Count; i++)
+            {
+                PuppetData puppet = puppetCatalog[i];
+                if (puppet == null) continue;
+
+                if (_activePuppetPerformances.ContainsKey(puppet))
+                {
+                    if (string.IsNullOrEmpty(busyReason))
+                        busyReason = $"Cần chờ {puppet.puppetName} diễn xong rồi mới diễn cả đoàn!";
+                }
+
+                float restRem = GetCooldownRemainingSeconds(puppet);
+                if (restRem > 0.05f)
+                {
+                    if (restRem > maxCooldownSeconds) maxCooldownSeconds = restRem;
+                    if (string.IsNullOrEmpty(busyReason))
+                        busyReason = $"Cần tất cả con rối hết nghỉ ngơi ({puppet.puppetName} còn {Mathf.CeilToInt(restRem)}s)!";
+                }
+            }
+
+            if (!string.IsNullOrEmpty(busyReason))
+            {
+                blockingReason = busyReason;
+                return false;
+            }
+
+            blockingReason = string.Empty;
+            return true;
+        }
+
         /// <summary>
         /// Starts one of the 3 full special plays (3 minutes):
         /// displays ALL 6 puppets on stage simultaneously and spawns guests evenly across 3 minutes.
+        /// Requires every puppet to be in the ready ("chờ diễn") state first.
         /// </summary>
         public bool TryStartSpecialPlay(SpecialPlayDefinition play)
         {
@@ -363,14 +418,17 @@ namespace RoiRit.Managers
                 return false;
             }
 
+            if (!AreAllPuppetsReadyForSpecialPlay(out string blockingReason, out _))
+            {
+                if (InGameNotification.Instance != null) InGameNotification.Instance.ShowWarning(blockingReason);
+                return false;
+            }
+
             if (EconomyManager.Instance == null || !EconomyManager.Instance.SpendMoney(play.coinCost))
             {
                 if (InGameNotification.Instance != null) InGameNotification.Instance.ShowError($"Cần {play.coinCost}đ để mở '{play.playTitle}'!");
                 return false;
             }
-
-            // Clear any individual partial puppets cleanly so all 6 appear across the 6 stage slots
-            ClearAllIndividualPerformances();
 
             ActivePlay = play;
             ActivePlayRemainingSeconds = play.durationSeconds;

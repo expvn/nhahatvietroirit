@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -7,21 +6,20 @@ using UnityEngine.InputSystem;
 namespace RoiRit.World
 {
     /// <summary>
-    /// Handles smooth camera panning via Keyboard (WASD / Arrow keys) and Scroll Wheel zoom.
-    /// Mouse click-and-drag panning is intentionally disabled so left mouse clicks interact cleanly
-    /// with world stalls, the theater stage, ticket booth, and dropped bonus coins.
+    /// Handles smooth camera panning via Keyboard (WASD / Arrow keys).
+    /// Mouse click-and-drag panning and scroll-wheel zoom are intentionally disabled so the mouse
+    /// is dedicated cleanly to clicking stalls, stage, ticket booth, and dropped bonus coins.
     /// </summary>
     public class CameraPanningController : MonoBehaviour
     {
         [Header("Movement Speed")]
         public float moveSpeed = 900f;
-        public float dragSpeed = 1.0f; // Retained for Inspector serialization compatibility
+        [HideInInspector] public float dragSpeed = 1.0f; // Retained for Inspector serialization compatibility
         public float smoothTime = 0.08f;
 
-        [Header("Zoom Settings")]
-        public float minZoom = 250f;
-        public float maxZoom = 950f;
-        public float zoomSpeed = 80f;
+        [HideInInspector] public float minZoom = 250f;
+        [HideInInspector] public float maxZoom = 950f;
+        [HideInInspector] public float zoomSpeed = 80f;
 
         [Header("Bounds Box (Collider)")]
         public Collider2D boundsCollider;
@@ -84,7 +82,6 @@ namespace RoiRit.World
             if (cam == null) return;
 
             HandleKeyboardInput();
-            HandleZoomInput();
 
             Vector3 clampedPos = targetPos;
             if (boundsCollider != null)
@@ -119,27 +116,6 @@ namespace RoiRit.World
             {
                 Vector3 move = new Vector3(h, v, 0f).normalized * moveSpeed * Time.unscaledDeltaTime;
                 targetPos += move;
-            }
-        }
-
-        private void HandleZoomInput()
-        {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-                return;
-
-            float scroll = 0f;
-#if ENABLE_INPUT_SYSTEM
-            if (Mouse.current != null)
-                scroll = Mouse.current.scroll.ReadValue().y;
-#else
-            scroll = Input.GetAxis("Mouse ScrollWheel");
-#endif
-
-            if (Mathf.Abs(scroll) > 0.01f)
-            {
-                float targetSize = cam.orthographicSize - Mathf.Sign(scroll) * zoomSpeed;
-                cam.orthographicSize = Mathf.Clamp(targetSize, minZoom, maxZoom);
-                UpdateBounds();
             }
         }
     }
